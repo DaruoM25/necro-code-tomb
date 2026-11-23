@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "NecroSpec Gatekeeper (pre-commit)",
+      "description": "Before the agent runs a shell `git commit`, audits the staged changes with `necro check-staged`. Exit 1 blocks the commit: touched exported functions with CC >= 5 need a mirror test that references them, and functions with CC >= 20 need an EARS spec in .kiro/specs/<name>/requirements.md. Any other tool call passes immediately.",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_pwsh|executePwsh|execute_bash|executeBash|shell)$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent necro:gate"
+      },
+      "timeout": 120
+    }
+  ]
+}

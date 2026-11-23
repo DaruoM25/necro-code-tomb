@@ -1,0 +1,47 @@
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { ScanError, scanRepository } from "../engine/scan.js";
+import { writeState } from "../engine/stateExporter.js";
+import { loadState, type AppContext } from "./context.js";
+import { exorcise } from "./exorcise.js";
+import { HttpError, readJsonBody, sendJson } from "./http.js";
+import { parseExorciseRequest, parseScanRequest } from "./validation.js";
+
+export type Handler = (ctx: AppContext, req: IncomingMessage, res: ServerResponse) => Promise<void>;
+
+/** GET /state: the last necro-state.json, without recomputation. */
+const getState: Handler = async (ctx, _req, res) => {
+  const state = await loadState(ctx.stateFile);
+  if (state === null) {
+    throw new HttpError(404, "STATE_NOT_FOUND", "No necro-state.json found. Run POST /scan first.");
+  }
+  sendJson(res, 200, state);
+};
+
+/** POST /scan: recompute the Haunt Score and rewrite necro-state.json. */
+const postScan: Handler = async (ctx, req, res) => {
+  const asOfEpoch = parseScanRequest(await readJsonBody(req, false));
+  const state = await ctx.lock.run("SCAN_CONFLICT", async () => {
+    try {
+      const scanned = await scanRepository(ctx.repoRoot, asOfEpoch);
+      await writeState(ctx.stateFile, scanned);
+      return scanned;
+    } catch (error) {
+      if (error instanceof ScanError) throw new HttpError(409, "SCAN_CONFLICT", error.message);
+      throw error;
+    }
+  });
+  sendJson(res, 200, state);
+};
+
+/** POST /exorcise: create the local exorcism branch for one scanned file. */
+const postExorcise: Handler = async (ctx, req, res) => {
+  const filePath = parseExorciseRequest(await readJsonBody(req, true));
+  const result = await ctx.lock.run("OPERATION_IN_PROGRESS", () => exorcise(ctx, filePath));
+  sendJson(res, 201, result);
+};
+
+export const ROUTES: ReadonlyMap<string, ReadonlyMap<string, Handler>> = new Map([
+  ["/state", new Map([["GET", getState]])],
+  ["/scan", new Map([["POST", postScan]])],
+  ["/exorcise", new Map([["POST", postExorcise]])],
+]);

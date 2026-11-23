@@ -1,0 +1,339 @@
+openapi: 3.1.0
+info:
+  title: NecroSpec Local RPC API
+  version: 1.0.0
+  summary: Local bridge between the NecroCLI engine and the 3D/2D frontend.
+  description: |
+    Lightweight HTTP API served on `localhost:3030`. It runs entirely on the
+    developer's machine: no source code or token is sent to a remote server.
+
+    The Haunt Score is computed offline and deterministically:
+    `0.40 * f(Age) + 0.35 * g(Complexity) + 0.25 * Test_Penalty`.
+
+    The server MUST bind to the loopback interface only (`127.0.0.1`) and
+    reject (403) requests whose `Host` or `Origin` is not local (`localhost`,
+    `127.0.0.1` or `[::1]`). Local origins receive CORS headers, and
+    `OPTIONS` preflight requests answer 204.
+  license:
+    name: UNLICENSED
+    identifier: UNLICENSED
+servers:
+  - url: http://localhost:3030
+    description: Local NecroSpec server
+# No authentication on purpose: the server is loopback-only (see description).
+security: []
+tags:
+  - name: State
+    description: Read the canonical necro-state.json.
+  - name: Scan
+    description: Recompute the Haunt Score of the repository.
+  - name: Exorcism
+    description: Resurrect the intent of a file into a Kiro spec.
+paths:
+  /state:
+    get:
+      tags: [State]
+      operationId: getState
+      summary: Get the current necro-state.json
+      description: Returns the last state written by a scan, without recomputing anything.
+      responses:
+        "200":
+          description: Current state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NecroState"
+        "404":
+          description: No scan has been run yet.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: STATE_NOT_FOUND
+                message: No necro-state.json found. Run POST /scan first.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /scan:
+    post:
+      tags: [Scan]
+      operationId: runScan
+      summary: Trigger a new local scan
+      description: |
+        Analyzes Git history and AST complexity, then rewrites necro-state.json.
+        When `asOf` is omitted, the date of the HEAD commit is used so the same
+        repository always yields the same state.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScanRequest"
+            example:
+              asOf: "2026-01-01T00:00:00Z"
+      responses:
+        "200":
+          description: Scan completed; the new state is returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NecroState"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          description: |
+            Conflict. `code` is `SCAN_CONFLICT`: a scan or exorcism is already
+            running, or the repository has no commit and `asOf` is missing.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: SCAN_CONFLICT
+                message: Repository has no commit; provide asOf.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /exorcise:
+    post:
+      tags: [Exorcism]
+      operationId: exorcise
+      summary: Run the Kiro exorcism ritual on a file
+      description: |
+        Creates a local Git branch named `exorcism/<slug-of-filePath>`, checks it
+        out, and prepares `.kiro/specs/<slug>/target.json` for the target file.
+        The working tree must be clean (files written by NecroSpec itself, such
+        as the state file and `.kiro/specs/`, are ignored), and `filePath` must
+        be a scanned file of the repository. Only one scan or exorcism runs at a
+        time. No push is performed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExorciseRequest"
+            example:
+              filePath: src/engine/legacy.ts
+      responses:
+        "201":
+          description: Branch created and ritual started.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExorciseResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          description: The file is not part of the current state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: FILE_NOT_FOUND
+                message: src/missing.ts is not in necro-state.json.
+        "409":
+          description: |
+            Conflict. `code` is one of `BRANCH_CONFLICT` (branch already exists),
+            `DIRTY_WORKING_TREE`, `NO_COMMIT` or `OPERATION_IN_PROGRESS`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: BRANCH_CONFLICT
+                message: Branch exorcism/src-engine-legacy-ts already exists.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
+components:
+  responses:
+    BadRequest:
+      description: Malformed JSON body or invalid field.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: INVALID_REQUEST
+            message: filePath must be a relative path inside the repository.
+    Forbidden:
+      description: The Host or Origin header is not local (DNS rebinding and cross-site protection).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: FORBIDDEN_ORIGIN
+            message: Cross-origin requests are limited to local origins.
+    InternalError:
+      description: Unexpected local failure (Git, file system).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: INTERNAL_ERROR
+            message: Unexpected error.
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        message:
+          type: string
+    ScanRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        asOf:
+          type: string
+          format: date-time
+          description: Reference date for file age. Defaults to the HEAD commit date.
+    ExorciseRequest:
+      type: object
+      required: [filePath]
+      additionalProperties: false
+      properties:
+        filePath:
+          type: string
+          minLength: 1
+          maxLength: 1024
+          pattern: '^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\.\.(?:/|$)).+$'
+          description: |
+            POSIX-style path relative to the repository root, as listed in
+            necro-state.json. Absolute paths and `..` segments are rejected.
+          examples: [src/engine/legacy.ts]
+    ExorciseResult:
+      type: object
+      required: [filePath, branch, specDir]
+      additionalProperties: false
+      properties:
+        filePath:
+          type: string
+        branch:
+          type: string
+          description: Local Git branch that was created.
+          examples: [exorcism/src-engine-legacy-ts]
+        specDir:
+          type: string
+          description: Kiro spec directory for the file, relative to the repository root.
+          examples: [.kiro/specs/src-engine-legacy-ts]
+    NecroState:
+      type: object
+      required: [schemaVersion, asOf, repository, totalScore, summary, files]
+      additionalProperties: false
+      properties:
+        schemaVersion:
+          type: string
+          const: "1.0.0"
+        asOf:
+          type: string
+          format: date-time
+          description: Reference date used for every age computation.
+        repository:
+          type: string
+        totalScore:
+          $ref: "#/components/schemas/Score"
+          description: Mean of file scores weighted by line count.
+        summary:
+          $ref: "#/components/schemas/NecroSummary"
+        files:
+          type: array
+          description: Scored files, sorted by path.
+          items:
+            $ref: "#/components/schemas/FileHaunt"
+    Score:
+      type: integer
+      minimum: 0
+      maximum: 100
+    SubScore:
+      type: number
+      minimum: 0
+      maximum: 100
+    NecroSummary:
+      type: object
+      required: [fileCount, totalLines, untestedCount, maxScore]
+      additionalProperties: false
+      properties:
+        fileCount:
+          type: integer
+          minimum: 0
+        totalLines:
+          type: integer
+          minimum: 0
+        untestedCount:
+          type: integer
+          minimum: 0
+        maxScore:
+          $ref: "#/components/schemas/Score"
+    HauntBreakdown:
+      type: object
+      required: [age, complexity, testPenalty]
+      additionalProperties: false
+      properties:
+        age:
+          $ref: "#/components/schemas/SubScore"
+          description: "f(Age) = min(100, daysInactive / 365 * 50)"
+        complexity:
+          $ref: "#/components/schemas/SubScore"
+          description: "g(Complexity) = min(100, maxCC * 5)"
+        testPenalty:
+          type: number
+          enum: [0, 100]
+          description: 100 when no mirror .test.ts or .spec.ts file exists, else 0.
+    FileHaunt:
+      type: object
+      required:
+        - path
+        - score
+        - daysInactive
+        - maxCC
+        - avgCC
+        - functionCount
+        - lines
+        - commitCount
+        - authorCount
+        - hasTest
+        - breakdown
+      additionalProperties: false
+      properties:
+        path:
+          type: string
+          description: POSIX-style path relative to the repository root.
+        score:
+          $ref: "#/components/schemas/Score"
+        daysInactive:
+          type: integer
+          minimum: 0
+        maxCC:
+          type: integer
+          minimum: 0
+          description: Highest cyclomatic complexity among the file's functions.
+        avgCC:
+          type: number
+          minimum: 0
+        functionCount:
+          type: integer
+          minimum: 0
+        lines:
+          type: integer
+          minimum: 0
+        commitCount:
+          type: integer
+          minimum: 0
+        authorCount:
+          type: integer
+          minimum: 0
+        hasTest:
+          type: boolean
+        breakdown:
+          $ref: "#/components/schemas/HauntBreakdown"
