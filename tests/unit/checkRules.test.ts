@@ -22,6 +22,25 @@ describe("checkSource", () => {
   });
 });
 
+describe("browser JavaScript (JSDoc types)", () => {
+  it("flags {any} and {*} JSDoc types, but not look-alikes or plain comments", () => {
+    const text = [
+      "/** @type {any} */",
+      "let a;",
+      "/** @param {Array<any>} list */",
+      "/** @returns {*} */",
+      "/** @param {company} c @param {string} anyName */",
+      "// {any} in a line comment is not JSDoc",
+      "const s = '{any}';",
+    ].join("\n");
+    expect(checkSource("public/x.js", text).map((v) => v.split(":")[1])).toEqual(["1", "3", "4"]);
+  });
+
+  it("applies the line limit to JavaScript too", () => {
+    expect(checkSource("public/big.js", "let a;\n".repeat(MAX_LINES + 1))).toEqual([`public/big.js: ${MAX_LINES + 1} lines (max ${MAX_LINES})`]);
+  });
+});
+
 describe("repository compliance", () => {
   it("has no file over 200 lines and no any in src/, tests/ and scripts/", async () => {
     expect(await checkRules(process.cwd())).toEqual([]);

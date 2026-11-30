@@ -4,7 +4,7 @@ export interface HttpResult {
   readonly status: number;
   readonly headers: IncomingHttpHeaders;
   readonly text: string;
-  /** Parsed JSON body, or undefined when the body is empty. */
+  /** Parsed JSON body, or undefined when the body is empty or not JSON. */
   readonly json: unknown;
 }
 
@@ -13,6 +13,16 @@ export interface HttpOptions {
   readonly headers?: Readonly<Record<string, string>>;
   /** Raw string body; use JSON.stringify for JSON payloads. */
   readonly body?: string;
+}
+
+/** Parsed JSON body; undefined for an empty or non-JSON body (e.g. HTML). */
+function parseJson(text: string): unknown {
+  if (text === "") return undefined;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Minimal client that, unlike fetch, may set arbitrary Host and Origin headers. */
@@ -29,7 +39,7 @@ export function http(port: number, path: string, options: HttpOptions = {}): Pro
             status: res.statusCode ?? 0,
             headers: res.headers,
             text,
-            json: text === "" ? undefined : (JSON.parse(text) as unknown),
+            json: parseJson(text),
           });
         });
       },

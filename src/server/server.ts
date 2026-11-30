@@ -54,7 +54,7 @@ async function dispatch(
   if (handler === undefined) {
     throw new HttpError(405, "METHOD_NOT_ALLOWED", `${method} is not allowed on ${pathname}.`);
   }
-  await handler(ctx, req, res);
+  await handler(ctx, req, res, cors);
 }
 
 function createHandler(ctx: AppContext, onError: (error: unknown) => void) {

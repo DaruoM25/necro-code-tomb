@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" data-necro-app="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:3030; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>NecroSpec · Code Tomb (2D)</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="crypt-header">
+      <div class="crypt-header__brand">
+        <h1>NecroSpec <span>Code Tomb</span></h1>
+        <p class="crypt-header__repo">Cimetière <strong id="repository">…</strong> · état du <time id="as-of">…</time></p>
+      </div>
+      <button id="view-toggle" class="view-toggle" type="button" aria-pressed="false" aria-controls="view-2d view-3d">Vue 3D</button>
+    </header>
+
+    <p id="source-banner" class="source-banner" role="status" aria-live="polite">Invocation des données…</p>
+
+    <main id="view-2d">
+      <section class="stats" aria-label="Synthèse du cimetière">
+        <div class="stat">
+          <span class="stat__label">Haunt Score global</span>
+          <span id="total-score" class="stat__value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Stèles (fichiers)</span>
+          <span id="file-count" class="stat__value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Tests miroirs</span>
+          <span id="mirror-ratio" class="stat__value">—</span>
+        </div>
+      </section>
+
+      <form class="filters" aria-label="Filtres">
+        <label class="filters__zone">
+          Zone
+          <select id="zone-filter" name="zone">
+            <option value="all">Toutes les zones</option>
+          </select>
+        </label>
+        <fieldset class="filters__bands">
+          <legend>Malédiction</legend>
+          <label class="chip chip--healthy"><input type="checkbox" name="band" value="healthy" checked /> Sain (0–34)</label>
+          <label class="chip chip--aging"><input type="checkbox" name="band" value="aging" checked /> Vieillissant (35–75)</label>
+          <label class="chip chip--cursed"><input type="checkbox" name="band" value="cursed" checked /> Maudit (76–100)</label>
+        </fieldset>
+        <p class="filters__count"><span id="visible-count">0</span> stèle(s) affichée(s)</p>
+      </form>
+
+      <section id="tomb-grid" class="tomb-grid" aria-label="Stèles du cimetière"></section>
+    </main>
+
+    <section id="view-3d" class="view-3d" hidden aria-label="Crypte 3D">
+      <div id="crypt-3d-mount" class="view-3d__mount">
+        <p>La crypte 3D (Three.js) arrive en Phase 3.2.</p>
+        <p>Le tableau de bord 2D reste disponible à tout moment.</p>
+      </div>
+    </section>
+
+    <footer class="crypt-footer">
+      Analyse 100 % locale · Démon RPC <code>127.0.0.1:3030</code> · Repli automatique sur <code>necro-state.json</code>
+    </footer>
+  </body>
+</html>

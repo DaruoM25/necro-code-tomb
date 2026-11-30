@@ -59,6 +59,18 @@ describe("RPC server: /state, /scan and /exorcise (200, 201, 400, 404, 409)", ()
     expect(res.json).toMatchObject({ summary: { fileCount: 2 } });
   });
 
+  it("successful 200 responses carry CORS headers for the local dashboard origin", async () => {
+    const origin = { Origin: "http://127.0.0.1:5173" };
+    const state = await http(running.port, "/state", { headers: origin });
+    const scan = await postJson(running.port, "/scan", {}, origin);
+    for (const res of [state, scan]) {
+      expect(res.status).toBe(200);
+      expect(res.headers["access-control-allow-origin"]).toBe("http://127.0.0.1:5173");
+      expect(res.headers["vary"]).toBe("Origin");
+    }
+    expect((await http(running.port, "/state")).headers["access-control-allow-origin"]).toBeUndefined();
+  });
+
   it("POST /scan honours asOf", async () => {
     const res = await postJson(running.port, "/scan", { asOf: "2021-01-01T00:00:00Z" });
     expect(res.status).toBe(200);
@@ -116,8 +128,9 @@ describe("RPC server: /state, /scan and /exorcise (200, 201, 400, 404, 409)", ()
   });
 
   it("POST /exorcise -> 201: branch created and checked out, spec workspace prepared", async () => {
-    const res = await postJson(running.port, "/exorcise", { filePath: "src/legacy.ts" });
+    const res = await postJson(running.port, "/exorcise", { filePath: "src/legacy.ts" }, { Origin: "http://127.0.0.1:5173" });
     expect(res.status).toBe(201);
+    expect(res.headers["access-control-allow-origin"]).toBe("http://127.0.0.1:5173");
     expectConforms("ExorciseResult", res.json);
     expect(res.json).toEqual({
       filePath: "src/legacy.ts",

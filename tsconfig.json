@@ -15,5 +15,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "scripts", "fixtures", "vitest.config.ts"]
+  "include": ["src", "tests", "scripts", "fixtures", "vitest.config.ts"],
+  "exclude": ["tests/ui", "tests/pbt/dashboardModel.test.ts"]
 }
