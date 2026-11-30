@@ -28,7 +28,7 @@ const buttonOf = (path: string): HTMLButtonElement =>
 describe("boot with the daemon online", () => {
   it("renders header, zones and every tombstone sorted by score", async () => {
     const { fetchImpl } = fakeBackend({ daemon: STATE });
-    expect(await boot(doc, { fetchImpl })).toMatchObject({ source: "daemon" });
+    expect((await boot(doc, { fetchImpl })).loaded).toMatchObject({ source: "daemon" });
     expect(required(doc, "#total-score").textContent).toBe("60");
     expect(required(doc, "#file-count").textContent).toBe("5");
     expect(required(doc, "#mirror-ratio").textContent).toBe("20 % (1/5)");
@@ -94,7 +94,7 @@ describe("boot with the daemon online", () => {
 describe("boot without the daemon", () => {
   it("falls back to necro-state.json in read-only mode", async () => {
     const backend = fakeBackend({ fallback: STATE, exorcise: () => jsonResponse(201, CREATED) });
-    expect(await boot(doc, { fetchImpl: backend.fetchImpl })).toMatchObject({ source: "fallback" });
+    expect((await boot(doc, { fetchImpl: backend.fetchImpl })).loaded).toMatchObject({ source: "fallback" });
     expect(required(doc, "#source-banner").dataset["source"]).toBe("fallback");
     expect(required(doc, "#source-banner").textContent).toContain("Mode hors ligne (lecture seule)");
     const buttons = [...doc.querySelectorAll<HTMLButtonElement>("#tomb-grid button")];
@@ -106,7 +106,7 @@ describe("boot without the daemon", () => {
   });
 
   it("shows a fatal banner when no data source works", async () => {
-    expect(await boot(doc, { fetchImpl: fakeBackend({}).fetchImpl })).toBeNull();
+    expect((await boot(doc, { fetchImpl: fakeBackend({}).fetchImpl })).loaded).toBeNull();
     expect(required(doc, "#source-banner").dataset["source"]).toBe("error");
     expect(required(doc, "#source-banner").textContent).toContain("Aucune donnée disponible");
     expect(cards(doc)).toHaveLength(0);
@@ -115,7 +115,8 @@ describe("boot without the daemon", () => {
 
 describe("3D/2D toggle", () => {
   it("switches views and keeps aria-pressed in sync", async () => {
-    await boot(doc, { fetchImpl: fakeBackend({ daemon: STATE }).fetchImpl });
+    const loadCrypt = () => Promise.reject(new Error("not needed here"));
+    await boot(doc, { fetchImpl: fakeBackend({ daemon: STATE }).fetchImpl }, { loadCrypt });
     const toggle = required(doc, "#view-toggle");
     expect([toggle.getAttribute("aria-pressed"), required(doc, "#view-2d").hidden, required(doc, "#view-3d").hidden]).toEqual(["false", false, true]);
     toggle.click();

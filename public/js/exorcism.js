@@ -4,6 +4,23 @@
 /** @typedef {(filePath: string) => Promise<ExorciseOutcome>} Exorcist */
 
 /**
+ * Final "exorcised" look of a card: spectral class, locked button, branch name.
+ * @param {HTMLElement} card
+ * @param {HTMLButtonElement | null} button
+ * @param {{ branch: string, specDir: string }} result
+ */
+export function markExorcised(card, button, result) {
+  card.classList.remove("stele--failed");
+  card.classList.add("stele--exorcised");
+  if (button !== null) {
+    button.disabled = true;
+    button.textContent = "Exorcisé";
+  }
+  const status = card.querySelector(".stele__status");
+  if (status !== null) status.textContent = `Branche créée : ${result.branch} (spec : ${result.specDir})`;
+}
+
+/**
  * Runs the ritual for one card. The button stays locked while the request runs,
  * and for good after a success (the branch now exists).
  * @param {HTMLElement} card
@@ -22,9 +39,7 @@ export async function runRitual(card, button, exorcise) {
   const outcome = await exorcise(filePath);
   card.removeAttribute("aria-busy");
   if (outcome.ok) {
-    card.classList.add("stele--exorcised");
-    button.textContent = "Exorcisé";
-    if (status !== null) status.textContent = `Branche créée : ${outcome.branch} (spec : ${outcome.specDir})`;
+    markExorcised(card, button, outcome);
   } else {
     card.classList.add("stele--failed");
     button.disabled = false;

@@ -1,10 +1,13 @@
 // DOM rendering of the 2D dashboard. Untrusted text (file paths, server messages)
 // is only ever inserted with textContent, never parsed as HTML.
+import { markExorcised } from "./exorcism.js";
 import { ALL_ZONES, bandLabel, bandOf, fileNameOf, isExorcisable, zoneOf } from "./model.js";
 
 /** @typedef {import("./model.js").Stele} Stele */
 /** @typedef {import("./api.js").LoadedState} LoadedState */
 /** @typedef {ReturnType<typeof import("./model.js").summarize>} Summary */
+/** @typedef {import("./api.js").ExorciseOutcome} ExorciseOutcome */
+/** @typedef {{ canExorcise: boolean, exorcised?: ExorciseOutcome | undefined }} SteleOptions */
 
 /**
  * @param {Document} doc
@@ -94,7 +97,7 @@ const metric = (doc, term, value) => [el(doc, "dt", undefined, term), el(doc, "d
  * One tombstone card.
  * @param {Document} doc
  * @param {Stele} file
- * @param {{ canExorcise: boolean }} options
+ * @param {SteleOptions} options `exorcised` restores the result of a previous ritual
  * @returns {HTMLElement}
  */
 export function createStele(doc, file, options) {
@@ -118,14 +121,16 @@ export function createStele(doc, file, options) {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
 
-  card.append(badge, title, el(doc, "p", "stele__path", file.path), metrics, actionFor(doc, file, options), status);
+  const action = actionFor(doc, file, options);
+  card.append(badge, title, el(doc, "p", "stele__path", file.path), metrics, action, status);
+  if (options.exorcised?.ok === true) markExorcised(card, action instanceof HTMLButtonElement ? action : null, options.exorcised);
   return card;
 }
 
 /**
  * @param {Document} doc
  * @param {Stele} file
- * @param {{ canExorcise: boolean }} options
+ * @param {SteleOptions} options
  * @returns {HTMLElement}
  */
 function actionFor(doc, file, options) {
@@ -141,7 +146,7 @@ function actionFor(doc, file, options) {
 /**
  * @param {HTMLElement} grid
  * @param {readonly Stele[]} files
- * @param {{ canExorcise: boolean }} options
+ * @param {{ canExorcise: boolean, exorcised?: ReadonlyMap<string, ExorciseOutcome> }} options
  */
 export function renderGrid(grid, files, options) {
   const doc = grid.ownerDocument;
@@ -149,5 +154,7 @@ export function renderGrid(grid, files, options) {
     grid.replaceChildren(el(doc, "p", "tomb-grid__empty", "Aucune stèle ne correspond aux filtres."));
     return;
   }
-  grid.replaceChildren(...files.map((file) => createStele(doc, file, options)));
+  grid.replaceChildren(
+    ...files.map((file) => createStele(doc, file, { canExorcise: options.canExorcise, exorcised: options.exorcised?.get(file.path) })),
+  );
 }

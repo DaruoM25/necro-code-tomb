@@ -18,7 +18,7 @@ export default tseslint.config(
   },
   {
     // Browser code and its tests belong to the dedicated tsconfig.ui.json project.
-    files: ["public/**/*.js", "tests/ui/**/*.ts", "tests/pbt/dashboardModel.test.ts"],
+    files: ["public/**/*.js", "tests/ui/**/*.ts", "tests/pbt/dashboard*.test.ts"],
     languageOptions: {
       parserOptions: { projectService: false, project: ["./tsconfig.ui.json"], tsconfigRootDir: import.meta.dirname },
     },

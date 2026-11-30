@@ -1,0 +1,54 @@
+/* NecroSpec Code Tomb: 3D crypt view (canvas, tooltip, details panel). */
+.view-3d__mount {
+  position: relative;
+  overflow: hidden;
+}
+
+.crypt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 60vh;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+.crypt-canvas:active { cursor: grabbing; }
+
+.crypt-tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: 320px;
+  padding: 0.5rem 0.75rem;
+  pointer-events: none;
+  background: rgba(16, 19, 27, 0.92);
+  border: 1px solid var(--ectoplasm);
+  border-radius: 8px;
+  box-shadow: 0 0 18px rgba(125, 255, 178, 0.25);
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--text);
+}
+.crypt-tooltip p { margin: 0; }
+.crypt-tooltip p:first-child { font-weight: 700; color: var(--ectoplasm); word-break: break-all; }
+
+.crypt-panel {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  right: 1rem;
+  width: min(340px, calc(100% - 2rem));
+  text-align: left;
+}
+.crypt-panel__close {
+  display: block;
+  margin: 0 0 0.5rem auto;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+}

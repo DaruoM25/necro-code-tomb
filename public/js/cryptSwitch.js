@@ -1,0 +1,82 @@
+// 2D/3D toggle: lazy loading of the Three.js crypt, without page reload.
+import { required } from "./view.js";
+
+/** @typedef {typeof import("./3d/crypt.js")} CryptModule */
+/** @typedef {import("./3d/crypt.js").CryptOptions} CryptOptions */
+/** @typedef {import("./3d/crypt.js").CryptHandle} CryptHandle */
+/** @typedef {() => Promise<CryptModule>} CryptLoader */
+
+/** Default loader: Three.js is only downloaded on the first switch to 3D. */
+export const loadCryptModule = /** @type {CryptLoader} */ (() => import("./3d/crypt.js"));
+
+/**
+ * @typedef {object} CryptSwitch
+ * @property {(path: string) => void} illuminate lights a tombstone if the crypt is mounted
+ * @property {() => Promise<void>} settled resolves once a pending 3D mount is finished
+ */
+
+/**
+ * @param {unknown} error
+ * @returns {string}
+ */
+const reason = (error) => (error instanceof Error ? error.message : String(error));
+
+/**
+ * Wires the header toggle. `mountOptions` returns null while no state is loaded.
+ * @param {ParentNode} root
+ * @param {{ load: CryptLoader, mountOptions: () => CryptOptions | null }} options
+ * @returns {CryptSwitch}
+ */
+export function wireViewToggle(root, options) {
+  const toggle = required(root, "#view-toggle");
+  const view2d = required(root, "#view-2d");
+  const view3d = required(root, "#view-3d");
+  const mount = required(root, "#crypt-3d-mount");
+  /** @type {CryptHandle | null} */
+  let crypt = null;
+  /** @type {Promise<void>} */
+  let pending = Promise.resolve();
+  let failed = false;
+
+  const in3d = () => toggle.getAttribute("aria-pressed") === "true";
+
+  /** @param {string} message */
+  const say = (message) => mount.replaceChildren(Object.assign(mount.ownerDocument.createElement("p"), { textContent: message }));
+
+  const ensureCrypt = async () => {
+    if (crypt !== null || failed) return;
+    const mountOptions = options.mountOptions();
+    if (mountOptions === null) {
+      say("Aucune donnée à afficher : la crypte 3D attend un état valide.");
+      return;
+    }
+    say("Invocation de la crypte…");
+    try {
+      const module = await options.load();
+      crypt = module.mountCrypt(mount, mountOptions);
+    } catch (error) {
+      failed = true;
+      say(`La crypte 3D n'a pas pu démarrer (${reason(error)}). Le tableau de bord 2D reste disponible.`);
+    }
+  };
+
+  toggle.addEventListener("click", () => {
+    const show3d = !in3d();
+    toggle.setAttribute("aria-pressed", String(show3d));
+    toggle.textContent = show3d ? "Vue 2D" : "Vue 3D";
+    view2d.hidden = show3d;
+    view3d.hidden = !show3d;
+    if (!show3d) {
+      crypt?.hide();
+      return;
+    }
+    pending = pending.then(ensureCrypt).then(() => {
+      if (in3d()) crypt?.show();
+    });
+  });
+
+  return {
+    illuminate: (path) => void crypt?.illuminate(path),
+    settled: () => pending,
+  };
+}

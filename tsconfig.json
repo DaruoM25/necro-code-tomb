@@ -13,8 +13,9 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
   "include": ["src", "tests", "scripts", "fixtures", "vitest.config.ts"],
-  "exclude": ["tests/ui", "tests/pbt/dashboardModel.test.ts"]
+  "exclude": ["tests/ui", "tests/pbt/dashboard*.test.ts"]
 }

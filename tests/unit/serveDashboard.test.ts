@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
-  CSP,
+  VENDOR_FILES,
   isLocalHostHeader,
   resolveRequestPath,
   startDashboardServer,
@@ -42,15 +42,18 @@ describe("isLocalHostHeader", () => {
 describe("startDashboardServer (real HTTP)", () => {
   let root = "";
   let outside = "";
+  let vendor = "";
   let running: DashboardServer;
   let symlinkCreated = false;
 
   beforeAll(async () => {
     root = await mkdtemp(join(tmpdir(), "necro-ui-"));
     outside = await mkdtemp(join(tmpdir(), "necro-ui-outside-"));
+    vendor = await mkdtemp(join(tmpdir(), "necro-ui-vendor-"));
+    for (const name of ["three.module.js", "three.core.js", "three.cjs", "three.webgpu.js"]) await writeFile(join(vendor, name), `// ${name}\n`);
     await mkdir(join(root, "js"));
     await mkdir(join(root, "empty-dir"));
-    await writeFile(join(root, "index.html"), "<!doctype html><title>tomb</title>");
+    await writeFile(join(root, "index.html"), '<!doctype html><script type="importmap">{"imports":{}}</script><title>tomb</title>');
     await writeFile(join(root, "js", "app.js"), "export {};\n");
     await writeFile(join(root, "style.css"), "body{}\n");
     await writeFile(join(root, "necro-state.json"), "{}\n");
@@ -62,12 +65,13 @@ describe("startDashboardServer (real HTTP)", () => {
     } catch {
       symlinkCreated = false; // Windows without symlink privilege
     }
-    running = await startDashboardServer({ root, port: 0 });
+    running = await startDashboardServer({ root, vendorRoot: vendor, port: 0 });
   });
   afterAll(async () => {
     await running.close();
     await rm(root, { recursive: true, force: true });
     await rm(outside, { recursive: true, force: true });
+    await rm(vendor, { recursive: true, force: true });
   });
 
   it("listens on the IPv4 loopback interface only", () => {
@@ -75,7 +79,7 @@ describe("startDashboardServer (real HTTP)", () => {
   });
 
   it.each([
-    ["/", "text/html; charset=utf-8", "<!doctype html><title>tomb</title>"],
+    ["/", "text/html; charset=utf-8", '<!doctype html><script type="importmap">{"imports":{}}</script><title>tomb</title>'],
     ["/js/app.js", "text/javascript; charset=utf-8", "export {};\n"],
     ["/style.css", "text/css; charset=utf-8", "body{}\n"],
     ["/necro-state.json", "application/json; charset=utf-8", "{}\n"],
@@ -90,11 +94,38 @@ describe("startDashboardServer (real HTTP)", () => {
     for (const path of ["/", "/missing.js"]) {
       const res = await http(running.port, path);
       expect(res.headers).toMatchObject({
-        "content-security-policy": CSP,
+        "content-security-policy": running.csp,
         "x-content-type-options": "nosniff",
         "cache-control": "no-store",
         "referrer-policy": "no-referrer",
       });
+    }
+  });
+
+  it("derives the CSP header from index.html, authorising its import map by hash only", () => {
+    expect(running.csp).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/]+=*';/);
+    expect(running.csp).not.toContain("unsafe");
+    expect(running.csp).toContain("frame-ancestors 'none'");
+  });
+
+  it.each(Object.keys(VENDOR_FILES))("serves the whitelisted vendor file %s as JavaScript", async (url) => {
+    const res = await http(running.port, url);
+    expect([res.status, res.headers["content-type"], res.text]).toEqual([200, "text/javascript; charset=utf-8", `// ${VENDOR_FILES[url] ?? ""}\n`]);
+  });
+
+  it.each(["/vendor/three/three.cjs", "/vendor/three/three.webgpu.js", "/vendor/three/", "/vendor", "/vendor/three/../three/three.core.js", "/vendor/three/%2e%2e/package.json", "/vendor/three/three.module.js/"])(
+    "refuses non-whitelisted vendor path %s",
+    async (url) => {
+      expect((await http(running.port, url)).status).toBe(404);
+    },
+  );
+
+  it("returns 404 for vendor files when the vendor directory is missing", async () => {
+    const bare = await startDashboardServer({ root, vendorRoot: join(root, "no-such-dir"), port: 0 });
+    try {
+      expect((await http(bare.port, "/vendor/three/three.module.js")).status).toBe(404);
+    } finally {
+      await bare.close();
     }
   });
 

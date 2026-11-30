@@ -1,7 +1,8 @@
 /**
- * Read-only static server for the 2D fallback dashboard (`npm run ui`).
- * Listens on 127.0.0.1 only, serves GET/HEAD from `public/`, refuses any path
- * that leaves the root (including through symbolic links) and non-local Host
+ * Read-only static server for the 2D/3D dashboard (`npm run ui`).
+ * Listens on 127.0.0.1 only, serves GET/HEAD from `public/` plus a two-file
+ * whitelist of the local Three.js build under /vendor/three/. Refuses any path
+ * that leaves its root (including through symbolic links) and non-local Host
  * headers. Only Node built-ins are imported so it runs with --experimental-strip-types.
  */
 import { readFile, realpath, stat } from "node:fs/promises";
@@ -10,9 +11,12 @@ import type { AddressInfo } from "node:net";
 import { extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { buildCsp } from "./dashboardCsp.ts";
 
 export const UI_HOST = "127.0.0.1";
 export const UI_DEFAULT_PORT = 5173;
+const PROJECT_ROOT = fileURLToPath(new URL("..", import.meta.url));
+export const DEFAULT_VENDOR_ROOT = join(PROJECT_ROOT, "node_modules", "three", "build");
 
 export const MIME_TYPES: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",
@@ -24,23 +28,34 @@ export const MIME_TYPES: Readonly<Record<string, string>> = {
   ".ico": "image/x-icon",
 };
 
-/** Mirrors the meta CSP of index.html and adds what only a header can express. */
-export const CSP =
-  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
-  "connect-src 'self' http://127.0.0.1:3030; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+/** Exact URL -> file name whitelist of the vendored Three.js build (nothing else is reachable). */
+export const VENDOR_FILES: Readonly<Record<string, string>> = {
+  "/vendor/three/three.module.js": "three.module.js",
+  "/vendor/three/three.core.js": "three.core.js",
+};
 
 const LOCAL_HOSTNAMES: ReadonlySet<string> = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 export interface DashboardServer {
   readonly server: Server;
   readonly port: number;
+  /** Content-Security-Policy header sent with every response. */
+  readonly csp: string;
   close(): Promise<void>;
 }
 
 export interface DashboardOptions {
   readonly root: string;
+  /** Directory holding the whitelisted Three.js files (default: node_modules/three/build). */
+  readonly vendorRoot?: string;
   /** 0 asks the OS for a free port (tests). */
   readonly port?: number;
+}
+
+interface Roots {
+  readonly site: string;
+  readonly vendor: string | null;
+  readonly csp: string;
 }
 
 export function isLocalHostHeader(host: string | undefined): boolean {
@@ -74,20 +89,17 @@ export function resolveRequestPath(root: string, url: string): string | null {
   return rel === "" || rel.startsWith("..") || isAbsolute(rel) ? null : target;
 }
 
-function send(res: ServerResponse, status: number, body: string | Buffer, type: string, head: boolean): void {
+function send(res: ServerResponse, status: number, body: string | Buffer, type: string, head: boolean, csp: string): void {
   res.writeHead(status, {
     "Content-Type": type,
     "Content-Length": Buffer.byteLength(body),
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": CSP,
+    "Content-Security-Policy": csp,
   });
   res.end(head ? undefined : body);
 }
-
-const text = (res: ServerResponse, status: number, message: string, head: boolean): void =>
-  send(res, status, `${message}\n`, "text/plain; charset=utf-8", head);
 
 /** Real path of an existing regular file inside `realRoot`, or null. */
 async function servableFile(realRoot: string, candidate: string): Promise<string | null> {
@@ -100,27 +112,49 @@ async function servableFile(realRoot: string, candidate: string): Promise<string
   }
 }
 
-async function handle(realRoot: string, req: IncomingMessage, res: ServerResponse): Promise<void> {
+/** /vendor/ URLs are matched exactly against the whitelist; any other /vendor/ path is refused. */
+async function locate(roots: Roots, url: string): Promise<string | null> {
+  const rawPath = url.split(/[?#]/)[0] ?? "";
+  if (rawPath === "/vendor" || rawPath.startsWith("/vendor/")) {
+    const name = VENDOR_FILES[rawPath];
+    return name === undefined || roots.vendor === null ? null : servableFile(roots.vendor, join(roots.vendor, name));
+  }
+  const candidate = resolveRequestPath(roots.site, url);
+  return candidate === null ? null : servableFile(roots.site, candidate);
+}
+
+async function handle(roots: Roots, req: IncomingMessage, res: ServerResponse): Promise<void> {
   const method = req.method ?? "GET";
   const head = method === "HEAD";
-  if (!isLocalHostHeader(req.headers.host)) return text(res, 403, "Forbidden host", head);
+  const text = (status: number, message: string, withBody: boolean): void =>
+    send(res, status, `${message}\n`, "text/plain; charset=utf-8", !withBody, roots.csp);
+  if (!isLocalHostHeader(req.headers.host)) return text(403, "Forbidden host", !head);
   if (method !== "GET" && !head) {
     res.setHeader("Allow", "GET, HEAD");
-    return text(res, 405, "Method not allowed", false);
+    return text(405, "Method not allowed", true);
   }
-  const candidate = resolveRequestPath(realRoot, req.url ?? "/");
-  const file = candidate === null ? null : await servableFile(realRoot, candidate);
+  const file = await locate(roots, req.url ?? "/");
   const type = file === null ? undefined : MIME_TYPES[extname(file).toLowerCase()];
-  if (file === null || type === undefined) return text(res, 404, "Not found", head);
-  send(res, 200, await readFile(file), type, head);
+  if (file === null || type === undefined) return text(404, "Not found", !head);
+  send(res, 200, await readFile(file), type, head, roots.csp);
+}
+
+async function realOrNull(path: string): Promise<string | null> {
+  try {
+    return await realpath(path);
+  } catch {
+    return null;
+  }
 }
 
 /** Starts the dashboard server on 127.0.0.1 and resolves once it is listening. */
 export async function startDashboardServer(options: DashboardOptions): Promise<DashboardServer> {
-  const realRoot = await realpath(resolve(options.root));
+  const site = await realpath(resolve(options.root));
+  const html = await readFile(join(site, "index.html"), "utf8").catch(() => "");
+  const roots: Roots = { site, vendor: await realOrNull(resolve(options.vendorRoot ?? DEFAULT_VENDOR_ROOT)), csp: buildCsp(html) };
   const server = createServer((req, res) => {
-    handle(realRoot, req, res).catch(() => {
-      if (!res.headersSent) text(res, 500, "Internal error", false);
+    handle(roots, req, res).catch(() => {
+      if (!res.headersSent) send(res, 500, "Internal error\n", "text/plain; charset=utf-8", false, roots.csp);
     });
   });
   await new Promise<void>((done, fail) => {
@@ -131,24 +165,19 @@ export async function startDashboardServer(options: DashboardOptions): Promise<D
     });
   });
   const { port } = server.address() as AddressInfo;
-  return {
-    server,
-    port,
-    close: () =>
-      new Promise<void>((done, fail) => {
-        server.close((error) => (error ? fail(error) : done()));
-        server.closeAllConnections();
-      }),
-  };
+  const close = (): Promise<void> =>
+    new Promise<void>((done, fail) => {
+      server.close((error) => (error ? fail(error) : done()));
+      server.closeAllConnections();
+    });
+  return { server, port, csp: roots.csp, close };
 }
 
 const entry = process.argv[1];
 if (entry !== undefined && import.meta.url === pathToFileURL(entry).href) {
-  const { values } = parseArgs({
-    options: { port: { type: "string", default: String(UI_DEFAULT_PORT) }, root: { type: "string" } },
-  });
+  const { values } = parseArgs({ options: { port: { type: "string", default: String(UI_DEFAULT_PORT) }, root: { type: "string" } } });
   const port = Number(values.port);
-  const root = values.root ?? join(fileURLToPath(new URL("..", import.meta.url)), "public");
+  const root = values.root ?? join(PROJECT_ROOT, "public");
   if (!Number.isInteger(port) || port < 1 || port > 65_535) {
     process.stderr.write(`necro-ui: invalid --port ${values.port}\n`);
     process.exitCode = 2;

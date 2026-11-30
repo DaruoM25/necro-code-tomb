@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["public/**/*.js", "tests/ui/**/*.ts", "tests/pbt/dashboardModel.test.ts"]
+  "include": ["public/**/*.js", "tests/ui/**/*.ts", "tests/pbt/dashboard*.test.ts"]
 }

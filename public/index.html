@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:3030; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'sha256-ww+TdwEdJLBiuFnYBT0Pn+YQ2th1b32RFhR3+8OpiJE='; style-src 'self'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:3030; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <title>NecroSpec · Code Tomb (2D)</title>
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./crypt.css" />
+    <script type="importmap">{"imports":{"three":"/vendor/three/three.module.js"}}</script>
     <script type="module" src="./app.js"></script>
   </head>
   <body>
@@ -60,8 +62,7 @@
 
     <section id="view-3d" class="view-3d" hidden aria-label="Crypte 3D">
       <div id="crypt-3d-mount" class="view-3d__mount">
-        <p>La crypte 3D (Three.js) arrive en Phase 3.2.</p>
-        <p>Le tableau de bord 2D reste disponible à tout moment.</p>
+        <p>Invocation de la crypte…</p>
       </div>
     </section>
 

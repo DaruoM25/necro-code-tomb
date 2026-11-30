@@ -12,18 +12,23 @@
 * `src/engine/sourceFiles.ts` & `scan.ts`: Recursive directory traversal and CLI scan orchestrator.
 * `src/server/`: Lightweight local RPC server on `127.0.0.1:3030` conforming to `docs/openapi.yaml` (routes `/state`, `/scan`, `/exorcise`, loopback-only with 403 DNS rebinding protection).
 * Phase 2 Gatekeeper: `src/engine/gatekeeper.ts`, `stagedSnapshot.ts`, `functionRanges.ts`, `gitExec.ts`, `scripts/gateHook.ts`, `.kiro/hooks/pre-commit.json` and the `necro check-staged` command (exit 0 = OK, 1 = blocked).
-* `fixtures/`: Calibrated test fixtures (`healthyService.ts` = 7, `agingModule.ts` = 54, `cursedLegacySpaghetti.ts` = 90).
-
-## 2. Active Scope — Phase 3.1: 2D Fallback Dashboard
+* Phase 3.1 2D dashboard: `public/index.html`, `public/style.css`, `public/app.js`, `public/js/` (`model.js`, `api.js`, `vie## 2. Active Scope ? Phase 3.2: 3D Immersive Crypt (Three.js)
 
 > During current tasks, focus interventions EXCLUSIVELY on:
 
-* `public/index.html`, `public/style.css`, `public/app.js`: Zero-framework dashboard shell (strict CSP, cyber-necro dark theme, 3D/2D toggle placeholder).
-* `public/js/model.js`: Pure view-model logic (score bands 0–34 / 35–75 / 76–100, zones, filters, stats).
-* `public/js/api.js`: `GET /state` on `127.0.0.1:3030` with automatic fallback to `public/necro-state.json`; `POST /exorcise`.
-* `public/js/view.js` & `public/js/exorcism.js`: DOM rendering (textContent only) and the exorcism ritual flow.
-* `scripts/serveDashboard.ts`: Read-only static server for `public/` on `127.0.0.1:5173` (`npm run ui`).
-* `tsconfig.ui.json`: Strict JSDoc type-checking of the browser code and its tests (`tests/ui/`, `tests/pbt/dashboardModel.test.ts`).
+* `public/js/3d/layout.js`: Pure, deterministic placement and sizing of tombstones (one aisle per zone).
+* `public/js/3d/scene.js`: WebGL renderer, perspective camera, `THREE.FogExp2`, ambient and spectral lights, pausable render loop.
+* `public/js/3d/tombs.js`: Procedural tombstones by score band (green 0?34, orange 35?75, red 76?100) and spectral illumination.
+* `public/js/3d/interaction.js`: Raycaster hover tooltip and click details panel (reusing `createStele` and `runRitual`).
+* `public/js/3d/controls.js`: Home-made orbit camera with inertia, bounded angles and `prefers-reduced-motion` support.
+* `public/js/3d/crypt.js`: 3D entry point (`mountCrypt`), lazily imported by `public/app.js` on the first switch to 3D.
+* `scripts/dashboardCsp.ts` and the `/vendor/three/` route of `scripts/serveDashboard.ts` (whitelist: `three.module.js`, `three.core.js`), with the import map authorised by its SHA-256 hash in the CSP.
+
+## 3. Future Scope
+
+* To be defined after Phase 3.2.
+
+ browser code and its tests (`tests/ui/`, `tests/pbt/dashboardModel.test.ts`).
 
 ## 3. Future Scope — Phase 3.2: 3D Code Tomb
 
