@@ -104,7 +104,9 @@ paths:
       summary: Run the Kiro exorcism ritual on a file
       description: |
         Creates a local Git branch named `exorcism/<slug-of-filePath>`, checks it
-        out, and prepares `.kiro/specs/<slug>/target.json` for the target file.
+        out, and prepares `.kiro/specs/<slug>/target.json` and a deterministic
+        EARS skeleton `.kiro/specs/<slug>/requirements.md` (never overwritten if
+        it already exists) for the target file.
         The working tree must be clean (files written by NecroSpec itself, such
         as the state file and `.kiro/specs/`, are ignored), and `filePath` must
         be a scanned file of the repository. Only one scan or exorcism runs at a

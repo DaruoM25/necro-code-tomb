@@ -1,4 +1,4 @@
-import { access, mkdir, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { computeFileHaunt } from "../engine/hauntScore.js";
@@ -45,15 +45,20 @@ describe("exorcise (direct, without HTTP)", () => {
     const before = git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).trim();
     await expect(exorcise(ctx, "src/a.ts")).rejects.toBeInstanceOf(Error);
     await expect(access(join(repo, ".kiro", "specs", "src-a-ts", "target.json"))).rejects.toThrow();
+    await expect(access(join(repo, ".kiro", "specs", "src-a-ts", "requirements.md"))).rejects.toThrow();
     expect(git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).trim()).toBe(before);
     await removeDir(join(repo, ".git", "refs", "heads", "exorcism"));
   });
 
-  it("keeps the working branch history intact on success (no commit is made)", async () => {
+  it("keeps the working branch history intact on success and never overwrites an existing spec", async () => {
     const head = git(repo, ["rev-parse", "HEAD"]).trim();
-    await mkdir(join(repo, ".kiro"), { recursive: true });
+    await mkdir(join(repo, ".kiro", "specs", "src-a-ts"), { recursive: true });
+    const refined = "# Refined by Kiro\n- WHEN x THEN the system SHALL y.\n";
+    await writeFile(join(repo, ".kiro", "specs", "src-a-ts", "requirements.md"), refined);
     const result = await exorcise(ctx, "src/a.ts");
     expect(result.branch).toBe("exorcism/src-a-ts");
     expect(git(repo, ["rev-parse", "HEAD"]).trim()).toBe(head);
+    expect(await readFile(join(repo, ".kiro", "specs", "src-a-ts", "requirements.md"), "utf8")).toBe(refined);
+    await access(join(repo, ".kiro", "specs", "src-a-ts", "target.json"));
   });
 });

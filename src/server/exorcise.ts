@@ -4,6 +4,7 @@ import { git, gitSucceeds } from "../engine/gitExec.js";
 import type { FileHaunt } from "../engine/types.js";
 import { loadState, type AppContext } from "./context.js";
 import { HttpError } from "./http.js";
+import { REQUIREMENTS_FILE, renderRequirementsSkeleton } from "./specTemplate.js";
 
 const SPECS_DIR = ".kiro/specs";
 const BRANCH_PREFIX = "exorcism/";
@@ -43,6 +44,17 @@ export async function isWorkingTreeClean(ctx: AppContext): Promise<boolean> {
   return status.trim() === "";
 }
 
+/** Writes `content` only if `path` does not exist; returns whether it was created. */
+async function writeIfAbsent(path: string, content: string): Promise<boolean> {
+  try {
+    await writeFile(path, content, { encoding: "utf8", flag: "wx" });
+    return true;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "EEXIST") return false;
+    throw error;
+  }
+}
+
 function targetDescriptor(file: FileHaunt, asOf: string): string {
   const { path, score, maxCC, daysInactive, hasTest, breakdown } = file;
   return `${JSON.stringify({ filePath: path, stateAsOf: asOf, score, maxCC, daysInactive, hasTest, breakdown }, null, 2)}\n`;
@@ -50,7 +62,9 @@ function targetDescriptor(file: FileHaunt, asOf: string): string {
 
 /**
  * Creates the local branch `exorcism/<slug>`, checks it out and prepares
- * `.kiro/specs/<slug>/target.json`. Never pushes anything.
+ * `.kiro/specs/<slug>/target.json` plus an EARS `requirements.md` skeleton.
+ * An existing requirements.md (e.g. already refined by Kiro) is never overwritten.
+ * Never commits or pushes anything.
  */
 export async function exorcise(ctx: AppContext, filePath: string): Promise<ExorciseResult> {
   const state = await loadState(ctx.stateFile);
@@ -74,12 +88,15 @@ export async function exorcise(ctx: AppContext, filePath: string): Promise<Exorc
 
   const specDir = `${SPECS_DIR}/${slug}`;
   const descriptor = join(ctx.repoRoot, specDir, "target.json");
+  const requirements = join(ctx.repoRoot, specDir, REQUIREMENTS_FILE);
   await mkdir(dirname(descriptor), { recursive: true });
   await writeFile(descriptor, targetDescriptor(file, state.asOf), "utf8");
+  const createdSpec = await writeIfAbsent(requirements, renderRequirementsSkeleton(file, slug));
   try {
     await git(ctx.repoRoot, ["switch", "-c", branch]);
   } catch (error) {
     await rm(descriptor, { force: true });
+    if (createdSpec) await rm(requirements, { force: true });
     throw error;
   }
   return { filePath, branch, specDir };

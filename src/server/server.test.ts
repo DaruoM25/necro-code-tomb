@@ -127,6 +127,11 @@ describe("RPC server: /state, /scan and /exorcise (200, 201, 400, 404, 409)", ()
     expect(git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).trim()).toBe("exorcism/src-legacy-ts");
     const target: unknown = JSON.parse(await readFile(join(repo, ".kiro/specs/src-legacy-ts/target.json"), "utf8"));
     expect(target).toMatchObject({ filePath: "src/legacy.ts", hasTest: false, maxCC: 9 });
+    const spec = await readFile(join(repo, ".kiro/specs/src-legacy-ts/requirements.md"), "utf8");
+    expect(spec.split("\n")[0]).toBe("# Requirements Specification: src-legacy-ts");
+    expect(spec).toContain("- File: `src/legacy.ts`");
+    expect(spec).toContain("- Max Cyclomatic Complexity (maxCC): `9`");
+    expect(spec).toContain("WHEN an operation is invoked on `legacy.ts` THEN the system SHALL preserve transactional atomicity.");
   });
 
   it("POST /exorcise -> 409 BRANCH_CONFLICT when the branch already exists", async () => {
