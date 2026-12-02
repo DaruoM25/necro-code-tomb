@@ -13,6 +13,7 @@ import { bandOf, zoneOf } from "../model.js";
  * @property {number} x
  * @property {number} z
  * @property {number} width base width, grows with maxCC
+ * @property {number} footprint ground diameter actually occupied (mausoleums are wider)
  * @property {number} height grows with the Haunt Score
  * @property {number} tilt signed lean in radians, magnitude grows with inactivity
  */
@@ -20,12 +21,12 @@ import { bandOf, zoneOf } from "../model.js";
 /**
  * @typedef {object} CryptLayout
  * @property {TombPlacement[]} tombs sorted by zone then path
- * @property {{ zone: string, z: number }[]} aisles one per zone, in display order
+ * @property {{ zone: string, z: number, entranceX: number }[]} aisles one per zone, with the x of its entrance (zone marker)
  * @property {number} radius distance from the origin enclosing every tombstone
  */
 
 export const LAYOUT = Object.freeze({
-  spacing: 2.6,
+  spacing: 3.2,
   perRow: 8,
   aisleGap: 1.8,
   minHeight: 0.8,
@@ -35,6 +36,9 @@ export const LAYOUT = Object.freeze({
   maxTilt: 0.35,
   tiltDays: 730,
   ccCap: 40,
+  mausoleumScale: 1.3,
+  /** Distance between the first tombstone of an aisle and its zone marker, in spacings. */
+  entranceGap: 0.85,
 });
 
 /**
@@ -59,6 +63,16 @@ export function tombHeight(score) {
  */
 export function tombWidth(maxCC) {
   return LAYOUT.baseWidth + (clamp(maxCC, 0, LAYOUT.ccCap) / LAYOUT.ccCap) * LAYOUT.extraWidth;
+}
+
+/**
+ * Ground diameter of a tomb: mausoleums (cursed band) are wider than steles.
+ * @param {BandId} band
+ * @param {number} width
+ * @returns {number}
+ */
+export function tombFootprint(band, width) {
+  return band === "cursed" ? width * LAYOUT.mausoleumScale : width;
 }
 
 /**
@@ -95,24 +109,27 @@ export function placeTombs(files) {
 
   /** @type {TombPlacement[]} */
   const tombs = [];
-  /** @type {{ zone: string, z: number }[]} */
+  /** @type {{ zone: string, z: number, entranceX: number }[]} */
   const aisles = [];
   let row = 0;
   for (const zone of [...zones.keys()].sort(byText)) {
     const members = zones.get(zone) ?? [];
     const z0 = row * LAYOUT.spacing + aisles.length * LAYOUT.aisleGap;
-    aisles.push({ zone, z: z0 });
+    const columns = Math.min(LAYOUT.perRow, members.length);
+    aisles.push({ zone, z: z0, entranceX: (-(columns - 1) / 2 - LAYOUT.entranceGap) * LAYOUT.spacing });
     members.forEach((file, index) => {
       const column = index % LAYOUT.perRow;
-      const columns = Math.min(LAYOUT.perRow, members.length);
+      const band = bandOf(file.score);
+      const width = tombWidth(file.maxCC);
       tombs.push({
         path: file.path,
         zone,
-        band: bandOf(file.score),
+        band,
         score: file.score,
         x: (column - (columns - 1) / 2) * LAYOUT.spacing,
         z: z0 + Math.floor(index / LAYOUT.perRow) * LAYOUT.spacing,
-        width: tombWidth(file.maxCC),
+        width,
+        footprint: tombFootprint(band, width),
         height: tombHeight(file.score),
         tilt: tombTilt(file.daysInactive, index),
       });
@@ -124,6 +141,7 @@ export function placeTombs(files) {
   const shift = zs.length === 0 ? 0 : (Math.min(...zs) + Math.max(...zs)) / 2;
   for (const tomb of tombs) tomb.z -= shift;
   for (const aisle of aisles) aisle.z -= shift;
-  const radius = tombs.reduce((max, tomb) => Math.max(max, Math.hypot(tomb.x, tomb.z) + tomb.width), 0);
+  const tombReach = tombs.reduce((max, tomb) => Math.max(max, Math.hypot(tomb.x, tomb.z) + tomb.footprint), 0);
+  const radius = aisles.reduce((max, aisle) => Math.max(max, Math.hypot(aisle.entranceX, aisle.z) + 1), tombReach);
   return { tombs, aisles, radius };
 }

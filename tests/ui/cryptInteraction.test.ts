@@ -3,9 +3,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import type { ExorciseOutcome } from "../../public/js/api.js";
 import { attachInteraction } from "../../public/js/3d/interaction.js";
-import { placeTombs } from "../../public/js/3d/layout.js";
-import { buildTombs } from "../../public/js/3d/tombs.js";
-import { steleOf } from "./cryptHarness.js";
+import { steleOf, tombField } from "./cryptHarness.js";
 
 const FILES = [steleOf("src/cursed.ts", 90), steleOf("src/aging.ts", 54), steleOf("lib/healthy.ts", 7)];
 const CENTRE = { clientX: 400, clientY: 300 };
@@ -18,7 +16,7 @@ function setup(target: string, overrides: { canExorcise?: boolean; outcome?: Exo
   canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 800, height: 600, right: 800, bottom: 600, x: 0, y: 0, toJSON: () => ({}) });
   const tooltip = document.querySelector<HTMLElement>(".tip") as HTMLElement;
   const panel = document.querySelector<HTMLElement>(".panel") as HTMLElement;
-  const tombs = buildTombs(placeTombs(FILES));
+  const { tombs } = tombField(FILES);
   const aim = tombs.byPath.get(target)?.group.position ?? new THREE.Vector3();
   const camera = new THREE.PerspectiveCamera(55, 800 / 600, 0.1, 250);
   camera.position.set(aim.x, 1.5, aim.z + 7);

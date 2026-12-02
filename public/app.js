@@ -105,6 +105,8 @@ export async function boot(doc, api = {}, deps = {}) {
     view.illuminate(outcome.filePath);
   });
   refresh();
+  // The user may have switched to 3D before the state arrived.
+  view.retry();
   return { loaded, view };
 }
 

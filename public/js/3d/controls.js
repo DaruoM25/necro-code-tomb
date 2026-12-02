@@ -18,7 +18,8 @@ export const LIMITS = Object.freeze({
   polarMin: 0.25,
   polarMax: 1.35,
   distanceMin: 4,
-  distanceMax: 60,
+  /** Kept within the night fog range: farther, the crypt would vanish in the dark. */
+  distanceMax: 42,
   targetRadius: 40,
   rotateSpeed: 0.005,
   zoomSpeed: 0.0015,

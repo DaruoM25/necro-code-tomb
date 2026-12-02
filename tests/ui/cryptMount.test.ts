@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { ExorciseOutcome } from "../../public/js/api.js";
 import { mountCrypt } from "../../public/js/3d/crypt.js";
@@ -36,7 +37,7 @@ function mount(overrides: Partial<Parameters<typeof mountCrypt>[1]> = {}) {
 describe("mountCrypt", () => {
   it("mounts an accessible canvas, a hidden tooltip and a hidden panel", () => {
     const { handle } = mount();
-    expect([...container.children].map((c) => c.className)).toEqual(["crypt-canvas", "crypt-tooltip", "crypt-panel"]);
+    expect([...container.children].map((c) => c.className)).toEqual(["crypt-canvas", "crypt-tooltip", "crypt-panel", "crypt-weather"]);
     expect(handle.canvas.tabIndex).toBe(0);
     expect(handle.canvas.getAttribute("aria-label")).toContain("Crypte 3D");
     expect(container.querySelector<HTMLElement>(".crypt-tooltip")?.hidden).toBe(true);
@@ -77,6 +78,40 @@ describe("mountCrypt", () => {
       }),
     ).toThrow("WebGL context unavailable");
     expect(container.textContent).toBe("placeholder");
+  });
+
+  it("states the session weather, then the projection after an exorcism", () => {
+    const { handle } = mount();
+    const label = container.querySelector(".crypt-weather");
+    expect(label?.getAttribute("role")).toBe("status");
+    expect(label?.textContent).toBe("Nuit noire de sang · 1 tombe maudite à exorciser · Haunt Score réel 50");
+    handle.illuminate("src/aging.ts");
+    expect(label?.textContent).toBe("Nuit noire de sang · 1 tombe maudite à exorciser · Haunt Score réel 50 · Projection après exorcismes : 32");
+    handle.illuminate("src/cursed.ts");
+    expect(label?.textContent).toBe("Crépuscule doré · Haunt Score réel 50 · Projection après exorcismes : 2");
+  });
+
+  it("sizes the renderer from the canvas box, only when it changes (no ResizeObserver feedback loop)", () => {
+    const { handle, renderer } = mount();
+    const box = { width: 800, height: 400 };
+    Object.defineProperty(handle.canvas, "clientWidth", { get: () => box.width });
+    Object.defineProperty(handle.canvas, "clientHeight", { get: () => box.height });
+    Object.defineProperty(container, "clientHeight", { get: () => 9999 });
+    handle.show();
+    handle.hide();
+    handle.show();
+    expect(renderer.sizes).toEqual([[800, 400]]);
+    box.width = 1000;
+    handle.show();
+    expect(renderer.sizes).toEqual([[800, 400], [1000, 400]]);
+  });
+
+  it("keeps the stage size independent of its content in crypt.css", () => {
+    const css = readFileSync("public/crypt.css", "utf8");
+    const rule = (selector: string) => new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+    expect(rule(".view-3d__mount")).toMatch(/\bheight:\s*max\(/);
+    expect(rule(".crypt-canvas")).toMatch(/position:\s*absolute/);
+    expect(rule(".crypt-weather")).toMatch(/position:\s*absolute/);
   });
 
   it("cleans up on dispose", () => {

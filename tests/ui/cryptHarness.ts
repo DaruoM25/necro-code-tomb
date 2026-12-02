@@ -1,3 +1,8 @@
+import * as THREE from "three";
+import type { CanvasFactory, EpitaphContext } from "../../public/js/3d/epitaphs.js";
+import { placeTombs } from "../../public/js/3d/layout.js";
+import { createLightPool } from "../../public/js/3d/lights.js";
+import { buildTombs } from "../../public/js/3d/tombs.js";
 import type { RendererLike } from "../../public/js/3d/scene.js";
 
 /** Records what the crypt asks the GPU to do, without any WebGL context. */
@@ -42,6 +47,37 @@ export function manualFrames(): {
     },
     pending: () => queue.size,
   };
+}
+
+/** 2D canvas double for epitaphs: records every drawn line. */
+export function fakeCanvasFactory(): { create: CanvasFactory; texts: string[] } {
+  const texts: string[] = [];
+  const ctx: EpitaphContext = {
+    font: "",
+    fillStyle: "",
+    textAlign: "start",
+    textBaseline: "alphabetic",
+    shadowColor: "",
+    shadowBlur: 0,
+    clearRect: () => undefined,
+    fillText: (text: string) => void texts.push(text),
+  };
+  return { create: () => ({ width: 0, height: 0, getContext: () => ctx }), texts };
+}
+
+/** A complete tomb field (fixed light pool, fake 2D canvas) for a list of files. */
+export function tombField(files: ReadonlyArray<ReturnType<typeof steleOf>>, options: { canvas?: boolean } = {}) {
+  const scene = new THREE.Scene();
+  const pool = createLightPool(scene);
+  const layout = placeTombs(files);
+  const canvas = fakeCanvasFactory();
+  const tombs = buildTombs(layout, {
+    files: new Map(files.map((f) => [f.path, f])),
+    pool,
+    canvasFactory: options.canvas === false ? () => null : canvas.create,
+  });
+  scene.add(tombs.group);
+  return { scene, pool, layout, tombs, texts: canvas.texts };
 }
 
 export const steleOf = (path: string, score: number, extra: Partial<{ daysInactive: number; maxCC: number; hasTest: boolean }> = {}) => ({

@@ -71,6 +71,24 @@ describe("2D/3D switch", () => {
     expect(mount().textContent).toContain("(module introuvable)");
   });
 
+  it("mounts the crypt as soon as the data arrives when 3D was chosen during loading", async () => {
+    const fake = realCrypt();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const { fetchImpl } = fakeBackend({ daemon: STATE });
+    const slow: typeof fetchImpl = (url, init) => (url.endsWith("/state") ? gate.then(() => fetchImpl(url, init)) : fetchImpl(url, init));
+    const booting = boot(doc, { fetchImpl: slow }, fake);
+    toggle().click();
+    await flush();
+    expect(mount().textContent).toBe("Aucune donnée à afficher : la crypte 3D attend un état valide.");
+    release();
+    const { view } = await booting;
+    await view.settled();
+    expect(mount().querySelector("canvas.crypt-canvas")).not.toBeNull();
+    expect(fake.loads()).toBe(1);
+    expect(fake.frames.pending()).toBe(1);
+  });
+
   it("explains that the crypt needs data when no state could be loaded", async () => {
     const fake = realCrypt();
     const { view } = await boot(doc, { fetchImpl: fakeBackend({}).fetchImpl }, fake);

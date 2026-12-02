@@ -1,9 +1,15 @@
 // Entry point of the 3D crypt, lazily imported by app.js on the first switch to 3D.
 import { applyInput, cameraPosition, initialOrbit, LIMITS, stepCamera } from "./controls.js";
 import { attachControls } from "./input.js";
+import { createAtmosphere } from "./atmosphere.js";
+import { browserCanvas } from "./epitaphs.js";
+import { buildGround } from "./ground.js";
 import { attachInteraction } from "./interaction.js";
+import { spreadGroundLights } from "./lights.js";
+import { seededRandom } from "./random.js";
 import { placeTombs } from "./layout.js";
 import { createScene } from "./scene.js";
+import { attachTorch, buildTorchFlame, createTorch } from "./torch.js";
 import { buildTombs } from "./tombs.js";
 
 /** @typedef {import("../model.js").TombState} TombState */
@@ -22,6 +28,7 @@ import { buildTombs } from "./tombs.js";
  * @property {SceneOptions["requestFrame"]} [requestFrame]
  * @property {SceneOptions["cancelFrame"]} [cancelFrame]
  * @property {boolean} [reducedMotion]
+ * @property {import("./epitaphs.js").CanvasFactory} [canvasFactory] canvas used to draw epitaphs (injectable in tests)
  */
 
 /**
@@ -62,10 +69,18 @@ export function mountCrypt(container, options) {
   if (options.cancelFrame !== undefined) sceneOptions.cancelFrame = options.cancelFrame;
   const crypt = createScene(sceneOptions);
 
-  const layout = placeTombs(options.state.files);
-  const tombs = buildTombs(layout);
-  crypt.scene.add(tombs.group);
-  for (const file of options.state.files) if (options.exorcisedOutcome(file.path)?.ok === true) tombs.illuminate(file.path);
+  const files = options.state.files;
+  const canvasFactory = options.canvasFactory ?? browserCanvas;
+  const layout = placeTombs(files);
+  const tombs = buildTombs(layout, { files: new Map(files.map((file) => [file.path, file])), pool: crypt.pool, canvasFactory });
+  const ground = buildGround(layout, seededRandom(`ground:${options.state.repository}`), canvasFactory, crypt.pool.pumpkins);
+  spreadGroundLights(crypt.pool.ground, layout.aisles);
+  crypt.scene.add(ground.group, tombs.group);
+  for (const file of files) if (options.exorcisedOutcome(file.path)?.ok === true) tombs.illuminate(file.path);
+  const atmosphere = createAtmosphere({ files, totalScore: options.state.totalScore, isExorcised: tombs.isIlluminated, reducedMotion });
+  const flame = buildTorchFlame();
+  crypt.scene.add(flame.group);
+  const torch = createTorch(crypt.pool.torch, { reducedMotion, flame });
 
   const tooltip = element(doc, "div", "crypt-tooltip");
   tooltip.setAttribute("role", "tooltip");
@@ -73,16 +88,39 @@ export function mountCrypt(container, options) {
   const panel = element(doc, "aside", "crypt-panel");
   panel.setAttribute("aria-label", "Détails de la stèle");
   panel.hidden = true;
-  container.replaceChildren(canvas, tooltip, panel);
+  const weatherLabel = element(doc, "p", "crypt-weather");
+  weatherLabel.setAttribute("role", "status");
+  weatherLabel.setAttribute("aria-live", "polite");
+  const describeSky = () => (weatherLabel.textContent = atmosphere.describe());
+  describeSky();
+  container.replaceChildren(canvas, tooltip, panel, weatherLabel);
+  /** @param {string} path */
+  const purify = (path) => {
+    const lit = tombs.illuminate(path);
+    atmosphere.refresh();
+    describeSky();
+    return lit;
+  };
 
   const targetRadius = Math.max(layout.radius, 6);
-  let orbit = initialOrbit(Math.min(LIMITS.distanceMax, targetRadius * 1.6 + 6));
+  // Close enough that the nearest tombs stand out of the night fog.
+  let orbit = initialOrbit(Math.min(LIMITS.distanceMax, targetRadius * 0.95 + 6));
   const place = () => {
     const position = cameraPosition(orbit);
     crypt.camera.position.set(position.x, position.y, position.z);
     crypt.camera.lookAt(orbit.targetX, 0, orbit.targetZ);
   };
   place();
+  /** @param {number} dt @param {number} time */
+  const animate = (dt, time) => {
+    const weather = atmosphere.step(dt);
+    crypt.applyWeather(weather);
+    torch.update(time, dt, weather.torch, { x: orbit.targetX, z: orbit.targetZ });
+    tombs.tick(time, { torch: torch.position(), darkness: weather.darkness, reducedMotion });
+    ground.tick(time, weather, reducedMotion);
+  };
+  animate(0, 0);
+  const detachTorch = attachTorch(canvas, crypt.camera, torch);
   const detachControls = attachControls(canvas, (input) => {
     orbit = applyInput(orbit, input, { reducedMotion, targetRadius });
     if (reducedMotion) place();
@@ -93,17 +131,26 @@ export function mountCrypt(container, options) {
     panel,
     camera: crypt.camera,
     tombs,
-    files: new Map(options.state.files.map((file) => [file.path, file])),
+    files: new Map(files.map((file) => [file.path, file])),
     canExorcise: options.canExorcise,
     exorcise: options.exorcise,
     exorcisedOutcome: options.exorcisedOutcome,
     onExorcised: (outcome) => {
-      if (outcome.ok) tombs.illuminate(outcome.filePath);
+      if (outcome.ok) purify(outcome.filePath);
       options.onExorcised(outcome);
     },
   });
 
-  const resize = () => crypt.resize(container.clientWidth, container.clientHeight);
+  // Size from the canvas box (fixed by CSS), only when it really changes: sizing from the
+  // container let the renderer grow its own parent, an endless ResizeObserver loop.
+  let size = { width: 0, height: 0 };
+  const resize = () => {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (width === size.width && height === size.height) return;
+    size = { width, height };
+    crypt.resize(width, height);
+  };
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   observer?.observe(container);
 
@@ -114,14 +161,15 @@ export function mountCrypt(container, options) {
       crypt.start((dt, time) => {
         orbit = stepCamera(orbit, dt, { targetRadius });
         place();
-        if (!reducedMotion) tombs.tick(time);
+        animate(dt, time);
       });
     },
     hide: () => crypt.stop(),
-    illuminate: (path) => tombs.illuminate(path),
+    illuminate: purify,
     dispose() {
       observer?.disconnect();
       detachControls();
+      detachTorch();
       detachInteraction();
       tombs.dispose();
       crypt.dispose();

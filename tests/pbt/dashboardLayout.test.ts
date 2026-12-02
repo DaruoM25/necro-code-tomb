@@ -29,13 +29,15 @@ describe("crypt layout properties", () => {
     );
   });
 
-  it("never lets two tombstone bases overlap", () => {
+  it("never lets two tomb footprints, or a tomb and a zone marker, overlap", () => {
     fc.assert(
       fc.property(filesArb, (files) => {
-        const { tombs } = placeTombs(files);
-        return tombs.every((a, i) =>
-          tombs.every((b, j) => j <= i || Math.hypot(a.x - b.x, a.z - b.z) >= (a.width + b.width) / 2 + 0.5),
+        const { tombs, aisles } = placeTombs(files);
+        const tombsApart = tombs.every((a, i) =>
+          tombs.every((b, j) => j <= i || Math.hypot(a.x - b.x, a.z - b.z) >= (a.footprint + b.footprint) / 2 + 0.5),
         );
+        const markersApart = aisles.every((m) => tombs.every((t) => Math.hypot(t.x - m.entranceX, t.z - m.z) >= t.footprint / 2 + 0.8));
+        return tombsApart && markersApart;
       }),
       { numRuns: 200 },
     );

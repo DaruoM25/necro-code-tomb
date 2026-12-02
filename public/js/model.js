@@ -8,6 +8,7 @@
  * @property {number} daysInactive
  * @property {number} maxCC
  * @property {boolean} hasTest
+ * @property {number} [lines] line count, used to weight the weather projection
  */
 
 /**

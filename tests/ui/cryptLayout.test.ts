@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LAYOUT, placeTombs, tombHeight, tombTilt, tombWidth } from "../../public/js/3d/layout.js";
+import { LAYOUT, placeTombs, tombFootprint, tombHeight, tombTilt, tombWidth } from "../../public/js/3d/layout.js";
 
 const stele = (path: string, score: number, daysInactive = 0, maxCC = 0) => ({ path, score, daysInactive, maxCC, hasTest: false });
 
@@ -16,6 +16,12 @@ describe("tomb dimensions", () => {
     expect(tombWidth(0)).toBe(LAYOUT.baseWidth);
     expect(tombWidth(LAYOUT.ccCap)).toBeCloseTo(LAYOUT.baseWidth + LAYOUT.extraWidth, 10);
     expect(tombWidth(1000)).toBe(tombWidth(LAYOUT.ccCap));
+  });
+
+  it("gives mausoleums a wider footprint than steles", () => {
+    expect(tombFootprint("healthy", 1)).toBe(1);
+    expect(tombFootprint("aging", 1)).toBe(1);
+    expect(tombFootprint("cursed", 1)).toBe(LAYOUT.mausoleumScale);
   });
 
   it("leans with inactivity, alternating direction", () => {
@@ -52,8 +58,18 @@ describe("placeTombs", () => {
     expect(rows[1]! - rows[0]!).toBeCloseTo(LAYOUT.spacing, 10);
   });
 
+  it("puts each zone marker at the head of its aisle, before the first tombstone", () => {
+    const layout = placeTombs([stele("src/a.ts", 10), stele("src/b.ts", 80), stele("src/c.ts", 50), stele("lib/x.ts", 5)]);
+    for (const aisle of layout.aisles) {
+      const members = layout.tombs.filter((t) => t.zone === aisle.zone);
+      expect(aisle.entranceX).toBeCloseTo(Math.min(...members.map((t) => t.x)) - LAYOUT.entranceGap * LAYOUT.spacing, 10);
+    }
+    expect(layout.tombs.find((t) => t.path === "src/b.ts")?.footprint).toBeCloseTo(tombWidth(0) * LAYOUT.mausoleumScale, 10);
+  });
+
   it("encloses every tomb in the radius", () => {
     const layout = placeTombs([stele("a/x.ts", 10), stele("b/y.ts", 80, 900, 50), stele("c/z.ts", 50)]);
-    expect(layout.tombs.every((t) => Math.hypot(t.x, t.z) + t.width <= layout.radius + 1e-9)).toBe(true);
+    expect(layout.tombs.every((t) => Math.hypot(t.x, t.z) + t.footprint <= layout.radius + 1e-9)).toBe(true);
+    expect(layout.aisles.every((a) => Math.hypot(a.entranceX, a.z) <= layout.radius)).toBe(true);
   });
 });
