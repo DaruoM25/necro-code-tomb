@@ -1,7 +1,7 @@
 // Epitaphs: floating spectral sprites above steles, engravings on mausoleum pediments.
 // Text is drawn with fillText on a 2D canvas (never parsed as HTML).
 import * as THREE from "three";
-import { bandLabel, bandOf, fileNameOf } from "../model.js";
+import { fileNameOf } from "../model.js";
 
 /** @typedef {import("../model.js").Stele} Stele */
 
@@ -22,11 +22,12 @@ export const EPITAPH = Object.freeze({ maxChars: 22, width: 256, height: 64, rev
 export const truncate = (text, max) => (text.length <= max ? text : `${text.slice(0, max - 1)}…`);
 
 /**
+ * Language-neutral (textures are drawn once): file name and score; the band shows through the colour.
  * @param {Stele} file
  * @returns {[string, string]}
  */
 export function epitaphLines(file) {
-  return [truncate(fileNameOf(file.path), EPITAPH.maxChars), `Haunt ${file.score} · ${bandLabel(bandOf(file.score))}`];
+  return [truncate(fileNameOf(file.path), EPITAPH.maxChars), `Haunt ${file.score}/100`];
 }
 
 /**

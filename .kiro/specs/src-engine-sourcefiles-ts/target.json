@@ -1,0 +1,13 @@
+{
+  "filePath": "src/engine/sourceFiles.ts",
+  "stateAsOf": "2026-06-01T00:00:00.000Z",
+  "score": 39,
+  "maxCC": 8,
+  "daysInactive": 0,
+  "hasTest": false,
+  "breakdown": {
+    "age": 0,
+    "complexity": 40,
+    "testPenalty": 100
+  }
+}

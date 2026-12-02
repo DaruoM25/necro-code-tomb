@@ -1,8 +1,9 @@
 // Raycasting on the tombstones: hover tooltip, click details panel and exorcism ritual.
 import * as THREE from "three";
-import { bandLabel, bandOf, fileNameOf, zoneOf } from "../model.js";
+import { createAutopsy } from "../cards.js";
 import { runRitual } from "../exorcism.js";
-import { createStele } from "../view.js";
+import { t } from "../i18n.js";
+import { bandLabel, bandOf, fileNameOf, zoneOf } from "../model.js";
 
 /** @typedef {import("../model.js").Stele} Stele */
 /** @typedef {import("../exorcism.js").Exorcist} Exorcist */
@@ -56,8 +57,8 @@ export function tooltipLines(file) {
   const band = bandOf(file.score);
   return [
     fileNameOf(file.path),
-    `Zone ${zoneOf(file.path)} · ${file.daysInactive} j d'inactivité · maxCC ${file.maxCC}`,
-    `Haunt Score ${file.score}/100 · ${bandLabel(band)}`,
+    t("tooltip.metrics", { zone: zoneOf(file.path), days: file.daysInactive, cc: file.maxCC }),
+    t("tooltip.score", { score: file.score, band: bandLabel(band) }),
   ];
 }
 
@@ -119,8 +120,8 @@ export function attachInteraction(options) {
 
   /** @param {Stele} file */
   const openPanel = (file) => {
-    const card = createStele(doc, file, { canExorcise: options.canExorcise, exorcised: options.exorcisedOutcome(file.path) });
-    const close = Object.assign(doc.createElement("button"), { type: "button", className: "crypt-panel__close", textContent: "Fermer" });
+    const card = createAutopsy(doc, file, { canExorcise: options.canExorcise, exorcised: options.exorcisedOutcome(file.path) });
+    const close = Object.assign(doc.createElement("button"), { type: "button", className: "crypt-panel__close", textContent: t("crypt.close") });
     close.addEventListener("click", closePanel);
     const button = card.querySelector('button[data-action="exorcise"]');
     if (button instanceof HTMLButtonElement) {
@@ -157,6 +158,7 @@ export function attachInteraction(options) {
   canvas.addEventListener("click", onClick);
   doc.addEventListener("keydown", onKey);
   return () => {
+    closePanel();
     canvas.removeEventListener("pointermove", onMove);
     canvas.removeEventListener("pointerleave", hideTooltip);
     canvas.removeEventListener("pointerdown", onDown);

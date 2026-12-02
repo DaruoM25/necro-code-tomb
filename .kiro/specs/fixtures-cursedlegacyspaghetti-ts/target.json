@@ -1,0 +1,13 @@
+{
+  "filePath": "fixtures/cursedLegacySpaghetti.ts",
+  "stateAsOf": "2026-06-01T00:00:00.000Z",
+  "score": 90,
+  "maxCC": 34,
+  "daysInactive": 547,
+  "hasTest": false,
+  "breakdown": {
+    "age": 74.93150684931507,
+    "complexity": 100,
+    "testPenalty": 100
+  }
+}

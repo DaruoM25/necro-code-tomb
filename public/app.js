@@ -1,7 +1,9 @@
 // Entry point of the dashboard: wires data, filters, ritual, shared exorcism state and the 2D/3D toggle.
-import { loadState, postExorcise } from "./js/api.js";
+import { NoDataError, loadState, postExorcise } from "./js/api.js";
 import { loadCryptModule, wireViewToggle } from "./js/cryptSwitch.js";
 import { attachExorcism } from "./js/exorcism.js";
+import { onLanguageChange } from "./js/i18n.js";
+import { wireLanguageSwitch } from "./js/language.js";
 import { ALL_ZONES, filterFiles, summarize, zonesOf } from "./js/model.js";
 import { renderFatal, renderGrid, renderSource, renderSummary, renderZoneOptions, required } from "./js/view.js";
 
@@ -49,6 +51,7 @@ export async function boot(doc, api = {}, deps = {}) {
   const grid = required(doc, "#tomb-grid");
   const counter = required(doc, "#visible-count");
   const zoneSelect = required(doc, "#zone-filter");
+  wireLanguageSwitch(doc);
   /** Exorcisms of this session, shared by the 2D grid and the 3D crypt. */
   /** @type {Map<string, ExorciseOutcome>} */
   const exorcised = new Map();
@@ -80,7 +83,9 @@ export async function boot(doc, api = {}, deps = {}) {
   try {
     loaded = await loadState(api);
   } catch (error) {
-    renderFatal(banner, error instanceof Error ? error.message : String(error));
+    const fatal = error instanceof NoDataError ? error.detail : error instanceof Error ? error.message : String(error);
+    renderFatal(banner, fatal);
+    onLanguageChange(() => renderFatal(banner, fatal));
     grid.replaceChildren();
     counter.textContent = "0";
     return { loaded: null, view };
@@ -105,6 +110,13 @@ export async function boot(doc, api = {}, deps = {}) {
     view.illuminate(outcome.filePath);
   });
   refresh();
+  const current = loaded;
+  onLanguageChange(() => {
+    renderSource(banner, current);
+    renderSummary(doc, summarize(state));
+    if (zoneSelect instanceof HTMLSelectElement) renderZoneOptions(zoneSelect, zonesOf(state.files));
+    refresh();
+  });
   // The user may have switched to 3D before the state arrived.
   view.retry();
   return { loaded, view };

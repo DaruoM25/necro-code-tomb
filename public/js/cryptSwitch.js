@@ -1,10 +1,12 @@
 // 2D/3D toggle: lazy loading of the Three.js crypt, without page reload.
+import { onLanguageChange, t, translate } from "./i18n.js";
 import { required } from "./view.js";
 
 /** @typedef {typeof import("./3d/crypt.js")} CryptModule */
 /** @typedef {import("./3d/crypt.js").CryptOptions} CryptOptions */
 /** @typedef {import("./3d/crypt.js").CryptHandle} CryptHandle */
 /** @typedef {() => Promise<CryptModule>} CryptLoader */
+/** @typedef {import("./i18n.js").Message} Message */
 
 /** Default loader: Three.js is only downloaded on the first switch to 3D. */
 export const loadCryptModule = /** @type {CryptLoader} */ (() => import("./3d/crypt.js"));
@@ -40,31 +42,43 @@ export function wireViewToggle(root, options) {
   let failed = false;
 
   const in3d = () => toggle.getAttribute("aria-pressed") === "true";
+  /** @type {Message | null} message currently shown in place of the crypt */
+  let shown = null;
 
-  /** @param {string} message */
-  const say = (message) => mount.replaceChildren(Object.assign(mount.ownerDocument.createElement("p"), { textContent: message }));
+  /** @param {Message} message */
+  const say = (message) => {
+    shown = message;
+    mount.replaceChildren(Object.assign(mount.ownerDocument.createElement("p"), { textContent: translate(message) }));
+  };
+  const labelToggle = () => (toggle.textContent = t(in3d() ? "view.to2d" : "view.to3d"));
+  labelToggle();
+  onLanguageChange(() => {
+    labelToggle();
+    if (crypt === null && shown !== null) say(shown);
+  });
 
   const ensureCrypt = async () => {
     if (crypt !== null || failed) return;
     const mountOptions = options.mountOptions();
     if (mountOptions === null) {
-      say("Aucune donnée à afficher : la crypte 3D attend un état valide.");
+      say({ key: "crypt.noData" });
       return;
     }
-    say("Invocation de la crypte…");
+    say({ key: "crypt.loading" });
     try {
       const module = await options.load();
       crypt = module.mountCrypt(mount, mountOptions);
+      shown = null;
     } catch (error) {
       failed = true;
-      say(`La crypte 3D n'a pas pu démarrer (${reason(error)}). Le tableau de bord 2D reste disponible.`);
+      say({ key: "crypt.failed", params: { reason: reason(error) } });
     }
   };
 
   toggle.addEventListener("click", () => {
     const show3d = !in3d();
     toggle.setAttribute("aria-pressed", String(show3d));
-    toggle.textContent = show3d ? "Vue 2D" : "Vue 3D";
+    labelToggle();
     view2d.hidden = show3d;
     view3d.hidden = !show3d;
     if (!show3d) {

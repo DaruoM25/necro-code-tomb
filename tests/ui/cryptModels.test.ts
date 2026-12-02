@@ -94,7 +94,7 @@ describe("buildMausoleum", () => {
 
 describe("epitaphs", () => {
   it("composes the name (truncated) and the score with its band", () => {
-    expect(epitaphLines(steleOf("src/engine/legacy.ts", 90))).toEqual(["legacy.ts", "Haunt 90 · Maudit"]);
+    expect(epitaphLines(steleOf("src/engine/legacy.ts", 90))).toEqual(["legacy.ts", "Haunt 90/100"]);
     expect(epitaphLines(steleOf("src/aVeryLongFileNameForTheCrypt.ts", 40))[0]).toHaveLength(EPITAPH.maxChars);
     expect(truncate("abc", 3)).toBe("abc");
     expect(truncate("abcd", 3)).toBe("ab…");

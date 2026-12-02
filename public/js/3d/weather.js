@@ -20,7 +20,7 @@
  * moonlight so silhouettes stay readable, and leaves the rest to the cursor torch.
  */
 export const PRESETS = Object.freeze({
-  dusk: { sky: 0x3b2418, fog: { color: 0x3b2418, density: 0.028 }, ambient: { color: 0xffc89a, intensity: 0.5 }, sun: { color: 0xffa94d, intensity: 0.85 }, spectral: 0.25, torch: 0.3, darkness: 0.3 },
+  dusk: { sky: 0x6a4424, fog: { color: 0x6a4424, density: 0.022 }, ambient: { color: 0xffd2a0, intensity: 0.45 }, sun: { color: 0xffb54a, intensity: 1.6 }, spectral: 0.2, torch: 0.3, darkness: 0.2 },
   dawn: { sky: 0x221520, fog: { color: 0x221520, density: 0.038 }, ambient: { color: 0xc8a0b4, intensity: 0.2 }, sun: { color: 0xff9a6a, intensity: 0.32 }, spectral: 0.6, torch: 0.7, darkness: 0.65 },
   night: { sky: 0x060205, fog: { color: 0x060205, density: 0.05 }, ambient: { color: 0x2a1420, intensity: 0.05 }, sun: { color: 0x6a5a8a, intensity: 0.08 }, spectral: 1, torch: 1, darkness: 1 },
 });

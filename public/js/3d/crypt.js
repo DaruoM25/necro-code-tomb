@@ -1,6 +1,7 @@
 // Entry point of the 3D crypt, lazily imported by app.js on the first switch to 3D.
 import { applyInput, cameraPosition, initialOrbit, LIMITS, stepCamera } from "./controls.js";
 import { attachControls } from "./input.js";
+import { onLanguageChange, t } from "../i18n.js";
 import { createAtmosphere } from "./atmosphere.js";
 import { browserCanvas } from "./epitaphs.js";
 import { buildGround } from "./ground.js";
@@ -9,7 +10,8 @@ import { spreadGroundLights } from "./lights.js";
 import { seededRandom } from "./random.js";
 import { placeTombs } from "./layout.js";
 import { createScene } from "./scene.js";
-import { attachTorch, buildTorchFlame, createTorch } from "./torch.js";
+import { buildTorchFlame } from "./flame.js";
+import { attachTorch, createTorch } from "./torch.js";
 import { buildTombs } from "./tombs.js";
 
 /** @typedef {import("../model.js").TombState} TombState */
@@ -60,7 +62,7 @@ export function mountCrypt(container, options) {
   const reducedMotion = options.reducedMotion ?? doc.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   const canvas = /** @type {HTMLCanvasElement} */ (element(doc, "canvas", "crypt-canvas"));
   canvas.tabIndex = 0;
-  canvas.setAttribute("aria-label", "Crypte 3D : glisser pour tourner, molette pour zoomer, flèches pour se déplacer, clic sur une stèle pour l'inspecter");
+  canvas.setAttribute("aria-label", t("crypt.canvas"));
 
   /** @type {SceneOptions} */
   const sceneOptions = { canvas, reducedMotion };
@@ -80,13 +82,13 @@ export function mountCrypt(container, options) {
   const atmosphere = createAtmosphere({ files, totalScore: options.state.totalScore, isExorcised: tombs.isIlluminated, reducedMotion });
   const flame = buildTorchFlame();
   crypt.scene.add(flame.group);
-  const torch = createTorch(crypt.pool.torch, { reducedMotion, flame });
+  const torch = createTorch(crypt.pool.torch, { reducedMotion, flame, camera: crypt.camera });
 
   const tooltip = element(doc, "div", "crypt-tooltip");
   tooltip.setAttribute("role", "tooltip");
   tooltip.hidden = true;
   const panel = element(doc, "aside", "crypt-panel");
-  panel.setAttribute("aria-label", "Détails de la stèle");
+  panel.setAttribute("aria-label", t("crypt.panel"));
   panel.hidden = true;
   const weatherLabel = element(doc, "p", "crypt-weather");
   weatherLabel.setAttribute("role", "status");
@@ -94,6 +96,14 @@ export function mountCrypt(container, options) {
   const describeSky = () => (weatherLabel.textContent = atmosphere.describe());
   describeSky();
   container.replaceChildren(canvas, tooltip, panel, weatherLabel);
+  const stopTranslating = onLanguageChange(() => {
+    canvas.setAttribute("aria-label", t("crypt.canvas"));
+    panel.setAttribute("aria-label", t("crypt.panel"));
+    panel.hidden = true;
+    panel.replaceChildren();
+    tooltip.hidden = true;
+    describeSky();
+  });
   /** @param {string} path */
   const purify = (path) => {
     const lit = tombs.illuminate(path);
@@ -168,6 +178,7 @@ export function mountCrypt(container, options) {
     illuminate: purify,
     dispose() {
       observer?.disconnect();
+      stopTranslating();
       detachControls();
       detachTorch();
       detachInteraction();

@@ -83,7 +83,8 @@ export function createScene(options) {
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 250);
   const ambient = new THREE.AmbientLight(0xffffff, 0);
   const sun = new THREE.DirectionalLight(0xffffff, 0);
-  sun.position.set(-10, 16, 8);
+  // Low on the horizon: a raking light that draws long shadows of relief on steles and flagstones.
+  sun.position.set(-18, 7, 6);
   scene.add(ambient, sun);
   const pool = createLightPool(scene);
 

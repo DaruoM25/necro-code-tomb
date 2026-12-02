@@ -18,56 +18,61 @@
     <header class="crypt-header">
       <div class="crypt-header__brand">
         <h1>NecroSpec <span>Code Tomb</span></h1>
-        <p class="crypt-header__repo">Cimetière <strong id="repository">…</strong> · état du <time id="as-of">…</time></p>
+        <p class="crypt-header__repo"><span data-i18n="header.cemetery">Cimetière</span> <strong id="repository">…</strong> · <span data-i18n="header.stateOf">état du</span> <time id="as-of">…</time></p>
       </div>
-      <button id="view-toggle" class="view-toggle" type="button" aria-pressed="false" aria-controls="view-2d view-3d">Vue 3D</button>
+      <div class="crypt-header__actions">
+        <nav class="lang-switch" aria-label="Langue" data-i18n-aria="lang.label">
+          <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ar" lang="ar" aria-pressed="false">AR</button>
+        </nav>
+        <button id="view-toggle" class="view-toggle" type="button" aria-pressed="false" aria-controls="view-2d view-3d">Vue 3D</button>
+      </div>
     </header>
 
-    <p id="source-banner" class="source-banner" role="status" aria-live="polite">Invocation des données…</p>
+    <p id="source-banner" class="source-banner" role="status" aria-live="polite" data-i18n="banner.loading">Invocation des données…</p>
 
     <main id="view-2d">
-      <section class="stats" aria-label="Synthèse du cimetière">
+      <section class="stats" aria-label="Synthèse du cimetière" data-i18n-aria="aria.summary">
         <div class="stat">
-          <span class="stat__label">Haunt Score global</span>
+          <span class="stat__label" data-i18n="stats.score">Haunt Score global</span>
           <span id="total-score" class="stat__value">—</span>
         </div>
         <div class="stat">
-          <span class="stat__label">Stèles (fichiers)</span>
+          <span class="stat__label" data-i18n="stats.files">Stèles (fichiers)</span>
           <span id="file-count" class="stat__value">—</span>
         </div>
         <div class="stat">
-          <span class="stat__label">Tests miroirs</span>
+          <span class="stat__label" data-i18n="stats.mirror">Tests miroirs</span>
           <span id="mirror-ratio" class="stat__value">—</span>
         </div>
       </section>
 
-      <form class="filters" aria-label="Filtres">
+      <form class="filters" aria-label="Filtres" data-i18n-aria="aria.filters">
         <label class="filters__zone">
-          Zone
+          <span data-i18n="filters.zone">Zone</span>
           <select id="zone-filter" name="zone">
-            <option value="all">Toutes les zones</option>
+            <option value="all" data-i18n="filters.allZones">Toutes les zones</option>
           </select>
         </label>
         <fieldset class="filters__bands">
-          <legend>Malédiction</legend>
-          <label class="chip chip--healthy"><input type="checkbox" name="band" value="healthy" checked /> Sain (0–34)</label>
-          <label class="chip chip--aging"><input type="checkbox" name="band" value="aging" checked /> Vieillissant (35–75)</label>
-          <label class="chip chip--cursed"><input type="checkbox" name="band" value="cursed" checked /> Maudit (76–100)</label>
+          <legend data-i18n="filters.curse">Malédiction</legend>
+          <label class="chip chip--healthy"><input type="checkbox" name="band" value="healthy" checked /> <span data-i18n="band.healthy">Sain</span> (0–34)</label>
+          <label class="chip chip--aging"><input type="checkbox" name="band" value="aging" checked /> <span data-i18n="band.aging">Vieillissant</span> (35–75)</label>
+          <label class="chip chip--cursed"><input type="checkbox" name="band" value="cursed" checked /> <span data-i18n="band.cursed">Maudit</span> (76–100)</label>
         </fieldset>
-        <p class="filters__count"><span id="visible-count">0</span> stèle(s) affichée(s)</p>
+        <p class="filters__count"><span id="visible-count">0</span> <span data-i18n="filters.visible">stèle(s) affichée(s)</span></p>
       </form>
 
-      <section id="tomb-grid" class="tomb-grid" aria-label="Stèles du cimetière"></section>
+      <section id="tomb-grid" class="tomb-grid" aria-label="Stèles du cimetière" data-i18n-aria="aria.grid"></section>
     </main>
 
-    <section id="view-3d" class="view-3d" hidden aria-label="Crypte 3D">
+    <section id="view-3d" class="view-3d" hidden aria-label="Crypte 3D" data-i18n-aria="aria.crypt">
       <div id="crypt-3d-mount" class="view-3d__mount">
-        <p>Invocation de la crypte…</p>
+        <p data-i18n="crypt.loading">Invocation de la crypte…</p>
       </div>
     </section>
 
-    <footer class="crypt-footer">
-      Analyse 100 % locale · Démon RPC <code>127.0.0.1:3030</code> · Repli automatique sur <code>necro-state.json</code>
-    </footer>
+    <footer class="crypt-footer" data-i18n="footer.text">Analyse 100 % locale · Démon RPC 127.0.0.1:3030 · Repli automatique sur necro-state.json</footer>
   </body>
 </html>

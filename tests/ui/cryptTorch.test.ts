@@ -3,7 +3,8 @@ import fc from "fast-check";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { POOL_SIZES, TORCH_LIGHT, createLightPool } from "../../public/js/3d/lights.js";
-import { FLAME, TORCH, attachTorch, buildTorchFlame, createTorch, flicker, groundPoint } from "../../public/js/3d/torch.js";
+import { FLAME, STEADY_FLAME, buildTorchFlame, flameColor, flameProfile, flameState } from "../../public/js/3d/flame.js";
+import { TORCH, attachTorch, createTorch, groundPoint } from "../../public/js/3d/torch.js";
 
 const RECT = { left: 0, top: 0, width: 800, height: 600, right: 800, bottom: 600, x: 0, y: 0, toJSON: () => ({}) };
 
@@ -41,10 +42,9 @@ describe("light pool", () => {
 });
 
 describe("torch maths", () => {
-  it("flickers deterministically within [0.82, 1]", () => {
-    expect(flicker(1234)).toBe(flicker(1234));
-    expect(flicker(Number.NaN)).toBe(flicker(0));
-    fc.assert(fc.property(fc.double({ min: 0, max: 1e9, noNaN: true }), (t) => flicker(t) >= 0.82 && flicker(t) <= 1));
+  it("keeps a soft, wide light pool", () => {
+    expect(TORCH_LIGHT.distance).toBeGreaterThanOrEqual(14);
+    expect(TORCH_LIGHT.decay).toBeLessThanOrEqual(1.3);
   });
 
   it("finds the ground point under the screen centre, and nothing in the sky", () => {
@@ -60,14 +60,16 @@ describe("torch maths", () => {
 });
 
 describe("createTorch", () => {
-  it("follows the pointer at full strength, flickering", () => {
+  it("follows the pointer at full strength, pulsing and tinted like the flame", () => {
     const light = new THREE.PointLight();
     const torch = createTorch(light);
     torch.aim({ x: 2, z: -1 });
     for (let i = 0; i < 60; i += 1) torch.update(1000 + i * 16, 1 / 60, 1, { x: 0, z: 0 });
+    const last = flameState(1000 + 59 * 16);
     expect(torch.presence()).toBe(1);
     expect([light.position.x, light.position.y, light.position.z]).toEqual([2, TORCH.height, -1]);
-    expect(light.intensity).toBeCloseTo(TORCH_LIGHT.intensity * flicker(1000 + 59 * 16), 10);
+    expect(light.intensity).toBeCloseTo(TORCH_LIGHT.intensity * last.intensity, 10);
+    expect(light.color.getHex()).toBe(flameColor(last.warmth, new THREE.Color()).getHex());
   });
 
   it("fades to a dim lantern following the camera target when the pointer leaves", () => {
@@ -101,10 +103,58 @@ describe("torch flame", () => {
     torch.aim({ x: 4, z: -2 });
     torch.update(0, 1, 1, { x: 0, z: 0 });
     expect([flame.group.visible, flame.group.position.x, flame.group.position.y, flame.group.position.z]).toEqual([true, 4, TORCH.height, -2]);
-    expect((flame.glow.material as THREE.MeshBasicMaterial).opacity).toBeCloseTo(FLAME.glowOpacity, 10);
-    expect((flame.glow.material as THREE.MeshBasicMaterial).blending).toBe(THREE.AdditiveBlending);
+    expect((flame.halo.material as THREE.MeshBasicMaterial).opacity).toBeCloseTo(FLAME.haloOpacity * STEADY_FLAME.intensity, 10);
+    expect((flame.halo.material as THREE.MeshBasicMaterial).blending).toBe(THREE.AdditiveBlending);
     expect((flame.core.material as THREE.MeshBasicMaterial).fog).toBe(false);
     torch.update(0, 1, 0, { x: 0, z: 0 });
+    expect(flame.group.visible).toBe(false);
+  });
+
+  it("turns its halo towards the camera", () => {
+    const camera = overheadCamera();
+    const flame = buildTorchFlame();
+    const torch = createTorch(new THREE.PointLight(), { reducedMotion: true, flame, camera });
+    torch.aim({ x: 0, z: 0 });
+    torch.update(0, 1, 1, { x: 0, z: 0 });
+    expect(flame.halo.quaternion.angleTo(camera.quaternion)).toBeCloseTo(0, 6);
+  });
+});
+
+describe("flame maths", () => {
+  const T = fc.double({ min: 0, max: 1e9, noNaN: true });
+
+  it("pulses deterministically within its bounds", () => {
+    expect(flameState(1234)).toEqual(flameState(1234));
+    expect(flameState(Number.NaN)).toEqual(flameState(0));
+    fc.assert(
+      fc.property(T, (t) => {
+        const s = flameState(t);
+        return s.intensity >= 0.7 && s.intensity <= 1.1 && s.warmth >= 0 && s.warmth <= 1 && s.stretch >= 0.85 && s.stretch <= 1.2;
+      }),
+    );
+  });
+
+  it("never repeats on a short period (organic rhythm)", () => {
+    const samples = Array.from({ length: 200 }, (_, i) => flameState(i * 50).intensity);
+    for (const lag of [1, 2, 5, 10, 20]) expect(samples.some((v, i) => i + lag < samples.length && Math.abs(v - (samples[i + lag] ?? v)) > 0.01)).toBe(true);
+    expect(new Set(samples.map((v) => v.toFixed(3))).size).toBeGreaterThan(50);
+  });
+
+  it("goes from warm yellow to amber", () => {
+    expect(flameColor(0, new THREE.Color()).getHex()).toBe(FLAME.warm);
+    expect(flameColor(1, new THREE.Color()).getHex()).toBe(FLAME.amber);
+    expect(flameColor(5, new THREE.Color()).getHex()).toBe(FLAME.amber);
+  });
+
+  it("shapes a teardrop: closed base and pointed tip", () => {
+    const profile = flameProfile(0.4, 0.1);
+    expect(profile[0]?.x).toBe(0);
+    expect(profile.at(-1)?.x).toBeCloseTo(0, 10);
+    expect(profile.at(-1)?.y).toBeCloseTo(0.4, 10);
+    expect(Math.max(...profile.map((p) => p.x))).toBeCloseTo(0.1, 2);
+    const flame = buildTorchFlame();
+    expect(flame.outer.geometry).toBeInstanceOf(THREE.LatheGeometry);
+    flame.animate(STEADY_FLAME, 0, null);
     expect(flame.group.visible).toBe(false);
   });
 });

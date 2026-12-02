@@ -1,6 +1,7 @@
 // Session weather: blood-black night as long as one cursed tomb remains; once every cursed
 // tomb is exorcised, the sky follows the projected score towards a misty dawn, then a
 // golden dusk. The interface label always states the real score and the projection.
+import { t } from "../i18n.js";
 import { bandOf } from "../model.js";
 import { NIGHT_SCORE, approach, projectedScore, weatherFor } from "./weather.js";
 
@@ -10,7 +11,7 @@ import { NIGHT_SCORE, approach, projectedScore, weatherFor } from "./weather.js"
 /** Seconds for the sky to cross the whole 0-100 range. */
 export const TRANSITION_SECONDS = 3;
 
-const SKY_NAMES = Object.freeze({ cursed: "Nuit noire de sang", aging: "Aube brumeuse", healthy: "Crépuscule doré" });
+const SKY_KEYS = Object.freeze({ cursed: "weather.night", aging: "weather.dawn", healthy: "weather.dusk" });
 
 /**
  * @typedef {object} Atmosphere
@@ -53,10 +54,10 @@ export function createAtmosphere(options) {
       const projected = projection();
       const parts =
         left > 0
-          ? [SKY_NAMES.cursed, `${left} tombe${left > 1 ? "s" : ""} maudite${left > 1 ? "s" : ""} à exorciser`]
-          : [SKY_NAMES[bandOf(projected) === "cursed" ? "aging" : bandOf(projected)]];
-      parts.push(`Haunt Score réel ${options.totalScore}`);
-      if (projected < options.totalScore) parts.push(`Projection après exorcismes : ${projected}`);
+          ? [t(SKY_KEYS.cursed), t("weather.cursedLeft", { n: left })]
+          : [t(SKY_KEYS[bandOf(projected) === "cursed" ? "aging" : bandOf(projected)])];
+      parts.push(t("weather.real", { score: options.totalScore }));
+      if (projected < options.totalScore) parts.push(t("weather.projection", { score: projected }));
       return parts.join(" · ");
     },
   };

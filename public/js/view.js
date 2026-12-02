@@ -1,27 +1,16 @@
-// DOM rendering of the 2D dashboard. Untrusted text (file paths, server messages)
-// is only ever inserted with textContent, never parsed as HTML.
-import { markExorcised } from "./exorcism.js";
-import { ALL_ZONES, bandLabel, bandOf, fileNameOf, isExorcisable, zoneOf } from "./model.js";
+// DOM rendering of the 2D dashboard (banner, summary, zone filter, grid). Untrusted text
+// (file paths, server messages) is only ever inserted with textContent, never parsed as HTML.
+import { createStele, el } from "./cards.js";
+import { t, translate } from "./i18n.js";
+import { ALL_ZONES, bandOf } from "./model.js";
+
+export { createStele } from "./cards.js";
 
 /** @typedef {import("./model.js").Stele} Stele */
 /** @typedef {import("./api.js").LoadedState} LoadedState */
-/** @typedef {ReturnType<typeof import("./model.js").summarize>} Summary */
 /** @typedef {import("./api.js").ExorciseOutcome} ExorciseOutcome */
-/** @typedef {{ canExorcise: boolean, exorcised?: ExorciseOutcome | undefined }} SteleOptions */
-
-/**
- * @param {Document} doc
- * @param {string} tag
- * @param {string} [className]
- * @param {string} [text]
- * @returns {HTMLElement}
- */
-function el(doc, tag, className, text) {
-  const node = doc.createElement(tag);
-  if (className !== undefined) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
+/** @typedef {import("./i18n.js").Message} Message */
+/** @typedef {ReturnType<typeof import("./model.js").summarize>} Summary */
 
 /**
  * @param {ParentNode} root
@@ -39,20 +28,19 @@ export function required(root, selector) {
  * @param {LoadedState} loaded
  */
 export function renderSource(banner, loaded) {
+  banner.removeAttribute("data-i18n");
   banner.dataset["source"] = loaded.source;
-  banner.textContent =
-    loaded.source === "daemon"
-      ? "Démon en ligne : 127.0.0.1:3030 (exorcismes actifs)"
-      : `Mode hors ligne (lecture seule) : ${loaded.reason}. Données de necro-state.json.`;
+  banner.textContent = loaded.source === "daemon" ? t("banner.daemon") : t("banner.fallback", { reason: translate(loaded.reason) });
 }
 
 /**
  * @param {HTMLElement} banner
- * @param {string} message
+ * @param {Message | string} message
  */
 export function renderFatal(banner, message) {
+  banner.removeAttribute("data-i18n");
   banner.dataset["source"] = "error";
-  banner.textContent = message;
+  banner.textContent = typeof message === "string" ? message : translate(message);
 }
 
 /**
@@ -64,18 +52,20 @@ export function renderSummary(root, summary) {
   required(root, "#total-score").dataset["band"] = bandOf(summary.totalScore);
   required(root, "#file-count").textContent = String(summary.fileCount);
   required(root, "#mirror-ratio").textContent =
-    summary.mirrorRatio === null ? "—" : `${summary.mirrorRatio} % (${summary.testedCount}/${summary.fileCount})`;
+    summary.mirrorRatio === null ? "—" : t("stats.ratio", { ratio: summary.mirrorRatio, tested: summary.testedCount, total: summary.fileCount });
   required(root, "#repository").textContent = summary.repository;
   required(root, "#as-of").textContent = summary.asOf.slice(0, 10);
 }
 
 /**
+ * Rebuilds the zone options, keeping the current selection when it still exists.
  * @param {HTMLSelectElement} select
  * @param {readonly string[]} zones
  */
 export function renderZoneOptions(select, zones) {
   const doc = select.ownerDocument;
-  const all = /** @type {HTMLOptionElement} */ (el(doc, "option", undefined, "Toutes les zones"));
+  const selected = select.value;
+  const all = /** @type {HTMLOptionElement} */ (el(doc, "option", undefined, t("filters.allZones")));
   all.value = ALL_ZONES;
   const options = zones.map((zone) => {
     const option = /** @type {HTMLOptionElement} */ (el(doc, "option", undefined, zone));
@@ -83,64 +73,7 @@ export function renderZoneOptions(select, zones) {
     return option;
   });
   select.replaceChildren(all, ...options);
-}
-
-/**
- * @param {Document} doc
- * @param {string} term
- * @param {string} value
- * @returns {HTMLElement[]}
- */
-const metric = (doc, term, value) => [el(doc, "dt", undefined, term), el(doc, "dd", undefined, value)];
-
-/**
- * One tombstone card.
- * @param {Document} doc
- * @param {Stele} file
- * @param {SteleOptions} options `exorcised` restores the result of a previous ritual
- * @returns {HTMLElement}
- */
-export function createStele(doc, file, options) {
-  const band = bandOf(file.score);
-  const card = el(doc, "article", `stele stele--${band}`);
-  card.dataset["path"] = file.path;
-  card.dataset["band"] = band;
-
-  const badge = el(doc, "span", `badge badge--${band}`, `${file.score} · ${bandLabel(band)}`);
-  badge.setAttribute("aria-label", `Haunt Score ${file.score} sur 100, ${bandLabel(band)}`);
-  const title = el(doc, "h3", "stele__name", fileNameOf(file.path));
-  title.title = file.path;
-  const metrics = el(doc, "dl", "stele__metrics");
-  metrics.append(
-    ...metric(doc, "Zone", zoneOf(file.path)),
-    ...metric(doc, "Inactivité", `${file.daysInactive} j`),
-    ...metric(doc, "maxCC", String(file.maxCC)),
-    ...metric(doc, "Test miroir", file.hasTest ? "oui" : "non"),
-  );
-  const status = el(doc, "p", "stele__status");
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
-
-  const action = actionFor(doc, file, options);
-  card.append(badge, title, el(doc, "p", "stele__path", file.path), metrics, action, status);
-  if (options.exorcised?.ok === true) markExorcised(card, action instanceof HTMLButtonElement ? action : null, options.exorcised);
-  return card;
-}
-
-/**
- * @param {Document} doc
- * @param {Stele} file
- * @param {SteleOptions} options
- * @returns {HTMLElement}
- */
-function actionFor(doc, file, options) {
-  if (!isExorcisable(file)) return el(doc, "span", "stele__safe", "Périmètre sain");
-  const button = /** @type {HTMLButtonElement} */ (el(doc, "button", "stele__exorcise", "Exorciser"));
-  button.type = "button";
-  button.dataset["action"] = "exorcise";
-  button.disabled = !options.canExorcise;
-  if (!options.canExorcise) button.title = "Démon hors ligne : lancez npm run server";
-  return button;
+  if (zones.includes(selected)) select.value = selected;
 }
 
 /**
@@ -151,7 +84,7 @@ function actionFor(doc, file, options) {
 export function renderGrid(grid, files, options) {
   const doc = grid.ownerDocument;
   if (files.length === 0) {
-    grid.replaceChildren(el(doc, "p", "tomb-grid__empty", "Aucune stèle ne correspond aux filtres."));
+    grid.replaceChildren(el(doc, "p", "tomb-grid__empty", t("grid.empty")));
     return;
   }
   grid.replaceChildren(

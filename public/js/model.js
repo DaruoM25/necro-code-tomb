@@ -1,4 +1,5 @@
 // Pure view-model logic of the 2D dashboard: no DOM, no network, deterministic.
+import { t } from "./i18n.js";
 
 /**
  * Subset of a necro-state.json file entry used by the dashboard.
@@ -57,7 +58,7 @@ export function bandOf(score) {
  * @returns {string}
  */
 export function bandLabel(id) {
-  return BANDS.find((band) => band.id === id)?.label ?? id;
+  return t(`band.${id}`);
 }
 
 /**

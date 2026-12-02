@@ -1,0 +1,13 @@
+{
+  "filePath": "fixtures/agingModule.ts",
+  "stateAsOf": "2026-06-01T00:00:00.000Z",
+  "score": 54,
+  "maxCC": 11,
+  "daysInactive": 182,
+  "hasTest": false,
+  "breakdown": {
+    "age": 24.93150684931507,
+    "complexity": 55,
+    "testPenalty": 100
+  }
+}

@@ -88,8 +88,8 @@ describe("renderGrid / renderZoneOptions / renderSummary / renderSource", () => 
     const state = { asOf: "x", repository: "r", totalScore: 1, summary: { fileCount: 0, untestedCount: 0 }, files: [] };
     renderSource(banner, { source: "daemon", state });
     expect([banner.dataset["source"], banner.textContent]).toEqual(["daemon", "Démon en ligne : 127.0.0.1:3030 (exorcismes actifs)"]);
-    renderSource(banner, { source: "fallback", state, reason: "démon injoignable" });
-    expect(banner.textContent).toBe("Mode hors ligne (lecture seule) : démon injoignable. Données de necro-state.json.");
+    renderSource(banner, { source: "fallback", state, reason: { key: "reason.unreachable", params: { detail: { key: "reason.timeout" } } } });
+    expect(banner.textContent).toBe("Mode hors ligne (lecture seule) : démon injoignable (délai dépassé). Données de necro-state.json.");
   });
 
   it("fails loudly when the page misses a required element", () => {

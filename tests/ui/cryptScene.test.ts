@@ -98,7 +98,7 @@ describe("buildTombs", () => {
     expect([tombs.candles.wax.count, tombs.candles.flames.count]).toEqual([FILES.length * 2, FILES.length * 2]);
     expect([count("src/cursed.ts", "cobweb"), count("src/aging.ts", "cobweb"), count("lib/healthy.ts", "cobweb")]).toEqual([2, 1, 0]);
     expect([count("src/cursed.ts", "engraving"), count("lib/healthy.ts", "epitaph")]).toEqual([1, 1]);
-    expect(texts).toContain("Haunt 90 · Maudit");
+    expect(texts).toContain("Haunt 90/100");
   });
 
   it("works without any 2D canvas (no epitaphs, no crash)", () => {

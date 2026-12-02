@@ -1,0 +1,13 @@
+{
+  "filePath": "src/server/http.ts",
+  "stateAsOf": "2026-06-01T00:00:00.000Z",
+  "score": 36,
+  "maxCC": 6,
+  "daysInactive": 0,
+  "hasTest": false,
+  "breakdown": {
+    "age": 0,
+    "complexity": 30,
+    "testPenalty": 100
+  }
+}

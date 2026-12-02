@@ -5,7 +5,8 @@ import * as THREE from "three";
 // Kept small on purpose: Three.js evaluates every point light in every pixel, even at
 // intensity 0. 8 lights keep the crypt fluid on integrated GPUs.
 export const POOL_SIZES = Object.freeze({ ground: 2, pumpkins: 2, halos: 3 });
-export const TORCH_LIGHT = Object.freeze({ color: 0xffa040, intensity: 34, distance: 12, decay: 1.5 });
+// Wide reach and gentle decay: a soft diffuse pool that reveals the relief of flagstones and steles.
+export const TORCH_LIGHT = Object.freeze({ color: 0xffa040, intensity: 30, distance: 16, decay: 1.2 });
 export const GROUND_LIGHT = Object.freeze({ colors: [0x8a0f1a, 0x5a2a8a], intensity: 5, distance: 11, height: 0.3 });
 export const PUMPKIN_LIGHT = Object.freeze({ color: 0xff8a1f, intensity: 3, distance: 4.5, decay: 1.8 });
 

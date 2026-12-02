@@ -1,4 +1,5 @@
 // The exorcism ritual of a tombstone card: request, lock, spectral feedback.
+import { t } from "./i18n.js";
 
 /** @typedef {import("./api.js").ExorciseOutcome} ExorciseOutcome */
 /** @typedef {(filePath: string) => Promise<ExorciseOutcome>} Exorcist */
@@ -14,10 +15,10 @@ export function markExorcised(card, button, result) {
   card.classList.add("stele--exorcised");
   if (button !== null) {
     button.disabled = true;
-    button.textContent = "Exorcisé";
+    button.textContent = t("ritual.done");
   }
   const status = card.querySelector(".stele__status");
-  if (status !== null) status.textContent = `Branche créée : ${result.branch} (spec : ${result.specDir})`;
+  if (status !== null) status.textContent = t("ritual.branch", { branch: result.branch, spec: result.specDir });
 }
 
 /**
@@ -34,7 +35,7 @@ export async function runRitual(card, button, exorcise) {
   card.classList.remove("stele--failed");
   card.setAttribute("aria-busy", "true");
   button.disabled = true;
-  button.textContent = "Rituel en cours…";
+  button.textContent = t("ritual.running");
 
   const outcome = await exorcise(filePath);
   card.removeAttribute("aria-busy");
@@ -43,8 +44,8 @@ export async function runRitual(card, button, exorcise) {
   } else {
     card.classList.add("stele--failed");
     button.disabled = false;
-    button.textContent = "Réessayer";
-    if (status !== null) status.textContent = `Échec ${outcome.code} : ${outcome.message}`;
+    button.textContent = t("ritual.retry");
+    if (status !== null) status.textContent = t("ritual.failed", { code: outcome.code, message: outcome.message });
   }
   return outcome;
 }

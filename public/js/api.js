@@ -1,7 +1,9 @@
 // Network access of the dashboard: the local daemon first, the static snapshot as fallback.
+import { translate } from "./i18n.js";
 import { isTombState } from "./model.js";
 
 /** @typedef {import("./model.js").TombState} TombState */
+/** @typedef {import("./i18n.js").Message} Message */
 /** @typedef {(input: string, init?: RequestInit) => Promise<Response>} FetchLike */
 
 export const DAEMON_URL = "http://127.0.0.1:3030";
@@ -18,7 +20,7 @@ export const EXORCISE_TIMEOUT_MS = 20000;
  */
 
 /**
- * @typedef {{ source: "daemon", state: TombState } | { source: "fallback", state: TombState, reason: string }} LoadedState
+ * @typedef {{ source: "daemon", state: TombState } | { source: "fallback", state: TombState, reason: Message }} LoadedState
  */
 
 /**
@@ -57,10 +59,20 @@ async function requestJson(fetchImpl, url, init, timeoutMs) {
 
 /**
  * @param {unknown} error
- * @returns {string}
+ * @returns {string | Message} a translatable timeout, or the raw technical error text
  */
 const describeError = (error) =>
-  error instanceof Error && error.name === "AbortError" ? "délai dépassé" : error instanceof Error ? error.message : String(error);
+  error instanceof Error && error.name === "AbortError" ? { key: "reason.timeout" } : error instanceof Error ? error.message : String(error);
+
+/** Raised when neither the daemon nor necro-state.json can provide a state. */
+export class NoDataError extends Error {
+  /** @param {Message} detail translatable explanation shown in the banner */
+  constructor(detail) {
+    super(translate(detail));
+    this.name = "NoDataError";
+    this.detail = detail;
+  }
+}
 
 /**
  * Loads the state from `GET /state`; falls back to the static snapshot when the
@@ -71,25 +83,25 @@ const describeError = (error) =>
 export async function loadState(options = {}) {
   const fetchImpl = options.fetchImpl ?? defaultFetch();
   const timeoutMs = options.timeoutMs ?? STATE_TIMEOUT_MS;
-  /** @type {string} */
+  /** @type {Message} */
   let reason;
   try {
     const { status, body } = await requestJson(fetchImpl, `${options.daemonUrl ?? DAEMON_URL}/state`, { method: "GET" }, timeoutMs);
     if (status === 200 && isTombState(body)) return { source: "daemon", state: body };
-    reason = status === 404 ? "le démon n'a pas encore d'état (lancez un scan)" : `réponse inattendue du démon (HTTP ${status})`;
+    reason = status === 404 ? { key: "reason.empty" } : { key: "reason.unexpected", params: { status } };
   } catch (error) {
-    reason = `démon injoignable (${describeError(error)})`;
+    reason = { key: "reason.unreachable", params: { detail: describeError(error) } };
   }
-  /** @type {string} */
+  /** @type {Message} */
   let fallbackProblem;
   try {
     const { status, body } = await requestJson(fetchImpl, options.fallbackUrl ?? FALLBACK_URL, { method: "GET" }, timeoutMs);
     if (status === 200 && isTombState(body)) return { source: "fallback", state: body, reason };
-    fallbackProblem = `absent ou invalide (HTTP ${status})`;
+    fallbackProblem = { key: "problem.missing", params: { status } };
   } catch (error) {
-    fallbackProblem = `illisible (${describeError(error)})`;
+    fallbackProblem = { key: "problem.unreadable", params: { detail: describeError(error) } };
   }
-  throw new Error(`Aucune donnée disponible : ${reason}, et necro-state.json est ${fallbackProblem}.`);
+  throw new NoDataError({ key: "fatal.noData", params: { reason, problem: fallbackProblem } });
 }
 
 /**
@@ -128,6 +140,7 @@ export async function postExorcise(filePath, options = {}) {
     if (status === 201 && isExorciseResult(body)) return { ok: true, ...body };
     return { ok: false, ...errorOf(body, status) };
   } catch (error) {
-    return { ok: false, code: "NETWORK_ERROR", message: `Démon injoignable (${describeError(error)}).` };
+    const detail = describeError(error);
+    return { ok: false, code: "NETWORK_ERROR", message: translate({ key: "exorcise.unreachable", params: { detail } }) };
   }
 }

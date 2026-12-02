@@ -103,7 +103,7 @@ describe("ground", () => {
     const factory = fakeCanvasFactory();
     const ground = buildGround(layout, seededRandom("g"), factory.create);
     expect(ground.markers.map((m) => m.name)).toEqual(["marker:lib", "marker:src"]);
-    expect(factory.texts).toEqual(["lib/", "1 sépulture", "src/", "2 sépultures"]);
+    expect(factory.texts).toEqual(["lib/", "1 ✝", "src/", "2 ✝"]);
     expect(ground.markers[1]?.position.x).toBe(layout.aisles[1]?.entranceX);
   });
 

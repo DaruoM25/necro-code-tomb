@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DAEMON_URL, FALLBACK_URL, loadState, postExorcise, type FetchLike } from "../../public/js/api.js";
+import { setLanguage, translate } from "../../public/js/i18n.js";
 
 const STATE: unknown = JSON.parse(readFileSync("public/necro-state.json", "utf8"));
 const json = (status: number, body: unknown): Response =>
@@ -40,13 +41,23 @@ describe("loadState", () => {
     ["the daemon answers 500 with HTML", () => Promise.resolve(new Response("<h1>oops</h1>", { status: 500 })), "réponse inattendue du démon (HTTP 500)"],
   ])("falls back to necro-state.json when %s", async (_name, daemon, reason) => {
     const { fetchImpl, calls } = fakeFetch({ [`${DAEMON_URL}/state`]: daemon, [FALLBACK_URL]: () => Promise.resolve(json(200, STATE)) });
-    expect(await loadState({ fetchImpl })).toEqual({ source: "fallback", state: STATE, reason });
+    const loaded = await loadState({ fetchImpl });
+    if (loaded.source !== "fallback") throw new Error("expected the fallback");
+    expect({ ...loaded, reason: translate(loaded.reason) }).toEqual({ source: "fallback", state: STATE, reason });
     expect(calls.map((c) => c.url)).toEqual([`${DAEMON_URL}/state`, FALLBACK_URL]);
   });
 
-  it("falls back when the daemon does not answer within the timeout", async () => {
+  it("falls back when the daemon does not answer within the timeout, with a re-translatable reason", async () => {
     const fetchImpl: FetchLike = (url, init) => (url === FALLBACK_URL ? Promise.resolve(json(200, STATE)) : hanging(init?.signal));
-    expect(await loadState({ fetchImpl, timeoutMs: 20 })).toMatchObject({ source: "fallback", reason: "démon injoignable (délai dépassé)" });
+    const loaded = await loadState({ fetchImpl, timeoutMs: 20 });
+    if (loaded.source !== "fallback") throw new Error("expected the fallback");
+    expect(translate(loaded.reason)).toBe("démon injoignable (délai dépassé)");
+    setLanguage("en");
+    try {
+      expect(translate(loaded.reason)).toBe("daemon unreachable (timed out)");
+    } finally {
+      setLanguage("fr");
+    }
   });
 
   it("fails with an explicit message when both sources are unusable", async () => {

@@ -24,8 +24,8 @@
 .crypt-weather {
   position: absolute;
   z-index: 2;
-  left: 1rem;
-  bottom: 1rem;
+  inset-inline-start: 1rem;
+  inset-block-end: 1rem;
   margin: 0;
   padding: 0.35rem 0.7rem;
   pointer-events: none;
@@ -47,7 +47,7 @@
   border-radius: 8px;
   box-shadow: 0 0 18px rgba(125, 255, 178, 0.25);
   font-size: 0.8rem;
-  text-align: left;
+  text-align: start;
   color: var(--text);
 }
 .crypt-tooltip p { margin: 0; }
@@ -56,14 +56,17 @@
 .crypt-panel {
   position: absolute;
   z-index: 3;
-  top: 1rem;
-  right: 1rem;
-  width: min(340px, calc(100% - 2rem));
-  text-align: left;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  width: min(380px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+  text-align: start;
 }
 .crypt-panel__close {
   display: block;
-  margin: 0 0 0.5rem auto;
+  margin: 0 0 0.5rem;
+  margin-inline-start: auto;
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
@@ -73,3 +76,16 @@
   border-radius: 6px;
   padding: 0.2rem 0.6rem;
 }
+
+/* Autopsy report of the inspected tombstone. */
+.autopsy { gap: 0.5rem; border-radius: 12px; background: rgba(12, 14, 20, 0.95); }
+.autopsy__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--band); }
+.autopsy__score { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.35rem 0.6rem; }
+.autopsy__label { color: var(--muted); font-size: 0.85rem; }
+.autopsy__heading { margin: 0.4rem 0 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--band); }
+.autopsy__findings { margin: 0; padding-inline-start: 1.1rem; font-size: 0.82rem; line-height: 1.45; }
+.autopsy__plan { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--text); }
+.autopsy .stele__metrics { grid-template-columns: minmax(8rem, auto) 1fr; }
+
+.gauge { grid-column: 1 / -1; height: 0.55rem; border-radius: 999px; background: #1b1f2b; overflow: hidden; }
+.gauge__fill { height: 100%; border-radius: inherit; background: var(--band); box-shadow: 0 0 10px var(--band); }

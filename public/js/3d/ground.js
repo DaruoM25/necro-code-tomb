@@ -89,7 +89,7 @@ export function buildGround(layout, random, canvasFactory, pumpkinLights = []) {
     cap.rotation.y = Math.PI / 4;
     marker.add(post, cap);
     const count = layout.tombs.filter((t) => t.zone === aisle.zone).length;
-    const label = createEpitaphSprite([`${aisle.zone}/`, `${count} sépulture${count > 1 ? "s" : ""}`], "#cfd6ff", canvasFactory);
+    const label = createEpitaphSprite([`${aisle.zone}/`, `${count} ✝`], "#cfd6ff", canvasFactory);
     if (label !== null) {
       label.position.y = 1.65;
       marker.add(label);
