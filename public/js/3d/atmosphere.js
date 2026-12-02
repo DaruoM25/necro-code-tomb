@@ -1,9 +1,9 @@
 // Session weather: blood-black night as long as one cursed tomb remains; once every cursed
-// tomb is exorcised, the sky follows the projected score towards a misty dawn, then a
-// golden dusk. The interface label always states the real score and the projection.
+// tomb is exorcised, the sky follows the projected score towards a misty dawn, a golden
+// dusk, then a clear daybreak below 25. The label always states the real score and the projection.
 import { t } from "../i18n.js";
 import { bandOf } from "../model.js";
-import { NIGHT_SCORE, approach, projectedScore, weatherFor } from "./weather.js";
+import { DAY_SCORE, NIGHT_SCORE, approach, projectedScore, weatherFor } from "./weather.js";
 
 /** @typedef {import("../model.js").Stele} Stele */
 /** @typedef {import("./weather.js").Weather} Weather */
@@ -55,7 +55,7 @@ export function createAtmosphere(options) {
       const parts =
         left > 0
           ? [t(SKY_KEYS.cursed), t("weather.cursedLeft", { n: left })]
-          : [t(SKY_KEYS[bandOf(projected) === "cursed" ? "aging" : bandOf(projected)])];
+          : [t(projected < DAY_SCORE ? "weather.day" : SKY_KEYS[bandOf(projected) === "cursed" ? "aging" : bandOf(projected)])];
       parts.push(t("weather.real", { score: options.totalScore }));
       if (projected < options.totalScore) parts.push(t("weather.projection", { score: projected }));
       return parts.join(" · ");

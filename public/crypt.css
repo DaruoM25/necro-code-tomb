@@ -43,15 +43,20 @@
   padding: 0.5rem 0.75rem;
   pointer-events: none;
   background: rgba(16, 19, 27, 0.92);
-  border: 1px solid var(--ectoplasm);
+  border: 1.5px solid var(--band, var(--panel-edge));
   border-radius: 8px;
-  box-shadow: 0 0 18px rgba(125, 255, 178, 0.25);
+  box-shadow: 0 0 18px var(--band-glow, transparent);
   font-size: 0.8rem;
   text-align: start;
   color: var(--text);
 }
+/* The inspection ticket takes the colour of the hovered tombstone, like the 2D cards. */
+.crypt-tooltip[data-band="healthy"] { --band: var(--healthy); --band-glow: rgba(34, 197, 94, 0.3); }
+.crypt-tooltip[data-band="aging"] { --band: var(--aging); --band-glow: rgba(245, 158, 11, 0.45); }
+.crypt-tooltip[data-band="cursed"] { --band: var(--cursed); --band-glow: rgba(239, 68, 68, 0.5); }
+.crypt-tooltip[data-exorcised="true"] { --band: var(--ectoplasm); --band-glow: rgba(125, 255, 178, 0.35); }
 .crypt-tooltip p { margin: 0; }
-.crypt-tooltip p:first-child { font-weight: 700; color: var(--ectoplasm); word-break: break-all; }
+.crypt-tooltip p:first-child { font-weight: 700; color: var(--band, var(--text)); word-break: break-all; }
 
 .crypt-panel {
   position: absolute;
@@ -78,7 +83,9 @@
 }
 
 /* Autopsy report of the inspected tombstone. */
-.autopsy { gap: 0.5rem; border-radius: 12px; background: rgba(12, 14, 20, 0.95); }
+.autopsy { gap: 0.5rem; border-radius: 12px; background: rgba(12, 14, 20, 0.95); box-shadow: 0 0 22px var(--band-glow, transparent); }
+.autopsy .stele__name { color: var(--band); }
+.autopsy.stele--aging { --band-glow: rgba(245, 158, 11, 0.4); }
 .autopsy__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--band); }
 .autopsy__score { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.35rem 0.6rem; }
 .autopsy__label { color: var(--muted); font-size: 0.85rem; }

@@ -11,6 +11,8 @@ const IGNORED_DIRS: ReadonlySet<string> = new Set([
   "coverage",
   ".next",
   ".kiro",
+  // Third-party repositories cloned by audit.ps1 / audit.sh: never part of the host project's score.
+  "audited-repos",
 ]);
 
 /** Lists analyzable source files under `root` as sorted, POSIX-style relative paths. */

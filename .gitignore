@@ -5,3 +5,7 @@ dist/
 coverage/
 
 *.log
+# Third-party repositories cloned by audit.ps1 / audit.sh, and their reports.
+audited-repos/
+# Copy of the last audit report published to the crypt by audit.ps1 / audit.sh.
+public/data/

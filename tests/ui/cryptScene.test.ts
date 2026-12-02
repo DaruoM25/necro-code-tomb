@@ -26,14 +26,17 @@ describe("createScene (headless, fake renderer)", () => {
     expect(pointLights(crypt.scene)).toBe(1 + POOL_SIZES.ground + POOL_SIZES.pumpkins + POOL_SIZES.halos);
   });
 
-  it("applies the weather: misty dawn, then golden dusk, sky always in the fog colour", () => {
+  it("applies the weather: misty dawn, golden dusk, then clear day, sky always in the fog colour", () => {
     const crypt = createScene({ canvas, rendererFactory: fakeRenderer });
     crypt.applyWeather(weatherFor(55));
     expect([(crypt.scene.background as THREE.Color).getHex(), crypt.sun.color.getHex()]).toEqual([PRESETS.dawn.sky, PRESETS.dawn.sun.color]);
-    crypt.applyWeather(weatherFor(0));
+    crypt.applyWeather(weatherFor(35));
     expect((crypt.scene.fog as THREE.FogExp2).density).toBe(PRESETS.dusk.fog.density);
-    expect((crypt.scene.background as THREE.Color).getHex()).toBe((crypt.scene.fog as THREE.FogExp2).color.getHex());
     expect(crypt.ambient.intensity).toBe(PRESETS.dusk.ambient.intensity);
+    crypt.applyWeather(weatherFor(0));
+    expect((crypt.scene.background as THREE.Color).getHex()).toBe(PRESETS.day.sky);
+    expect((crypt.scene.background as THREE.Color).getHex()).toBe((crypt.scene.fog as THREE.FogExp2).color.getHex());
+    expect([crypt.ambient.intensity, crypt.sun.intensity]).toEqual([0.75, 1.8]);
   });
 
   it("resizes renderer and camera, ignoring empty sizes", () => {
@@ -184,8 +187,10 @@ describe("picking", () => {
   it("describes a tomb for the tooltip", () => {
     expect(tooltipLines(steleOf("src/engine/legacy.ts", 90, { daysInactive: 547, maxCC: 34 }))).toEqual([
       "legacy.ts",
-      "Zone src · 547 j d'inactivité · maxCC 34",
       "Haunt Score 90/100 · Maudit",
+      "Zone src · 547 j d'inactivité · maxCC 34",
+      "Test miroir : Manquant",
     ]);
+    expect(tooltipLines(steleOf("ok.ts", 5, { hasTest: true })).at(-1)).toBe("Test miroir : Couvert");
   });
 });

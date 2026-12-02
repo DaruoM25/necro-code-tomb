@@ -57,8 +57,9 @@ export function tooltipLines(file) {
   const band = bandOf(file.score);
   return [
     fileNameOf(file.path),
-    t("tooltip.metrics", { zone: zoneOf(file.path), days: file.daysInactive, cc: file.maxCC }),
     t("tooltip.score", { score: file.score, band: bandLabel(band) }),
+    t("tooltip.metrics", { zone: zoneOf(file.path), days: file.daysInactive, cc: file.maxCC }),
+    t("tooltip.mirror", { status: file.hasTest ? t("autopsy.covered") : t("autopsy.missing") }),
   ];
 }
 
@@ -107,6 +108,8 @@ export function attachInteraction(options) {
     if (file === undefined) return hideTooltip();
     tombs.highlight(file.path);
     canvas.style.cursor = "pointer";
+    tooltip.dataset["band"] = bandOf(file.score);
+    tooltip.dataset["exorcised"] = String(tombs.isIlluminated(file.path));
     tooltip.replaceChildren(...tooltipLines(file).map((line) => Object.assign(doc.createElement("p"), { textContent: line })));
     tooltip.style.left = `${event.offsetX + 14}px`;
     tooltip.style.top = `${event.offsetY + 14}px`;

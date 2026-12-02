@@ -88,7 +88,7 @@ describe("mountCrypt", () => {
     handle.illuminate("src/aging.ts");
     expect(label?.textContent).toBe("Nuit noire de sang · 1 tombe maudite à exorciser · Haunt Score réel 50 · Projection après exorcismes : 32");
     handle.illuminate("src/cursed.ts");
-    expect(label?.textContent).toBe("Crépuscule doré · Haunt Score réel 50 · Projection après exorcismes : 2");
+    expect(label?.textContent).toBe("Aube claire · Haunt Score réel 50 · Projection après exorcismes : 2");
   });
 
   it("sizes the renderer from the canvas box, only when it changes (no ResizeObserver feedback loop)", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TRANSITION_SECONDS, createAtmosphere } from "../../public/js/3d/atmosphere.js";
 import { between, hashString, seededRandom } from "../../public/js/3d/random.js";
-import { NIGHT_SCORE, PRESETS, approach, blendWeather, lerpColor, projectedScore, weatherFor } from "../../public/js/3d/weather.js";
+import { DAY_SCORE, NIGHT_SCORE, PRESETS, approach, blendWeather, lerpColor, projectedScore, weatherFor } from "../../public/js/3d/weather.js";
 
 const file = (path: string, score: number, lines?: number) => ({ path, score, daysInactive: 0, maxCC: 0, hasTest: false, ...(lines === undefined ? {} : { lines }) });
 const rgb = (hex: number) => [(hex >> 16) & 0xff, (hex >> 8) & 0xff, hex & 0xff] as const;
@@ -23,12 +23,21 @@ describe("random", () => {
 });
 
 describe("Halloween skies", () => {
-  it("never shows a blue sky: even purified code gets a golden dusk", () => {
-    for (const preset of Object.values(PRESETS)) {
+  it("keeps the azure sky for the purified daybreak only; debt skies stay warm or dark", () => {
+    expect(Object.keys(PRESETS)).toEqual(["day", "dusk", "dawn", "night"]);
+    for (const preset of [PRESETS.dusk, PRESETS.dawn, PRESETS.night]) {
       const [r, , b] = rgb(preset.sky);
       expect(b).toBeLessThanOrEqual(r);
     }
-    expect(Object.keys(PRESETS)).toEqual(["dusk", "dawn", "night"]);
+    const [r, g, b] = rgb(PRESETS.day.sky);
+    expect(b).toBeGreaterThan(r);
+    expect(Math.min(r, g, b)).toBeGreaterThan(150);
+  });
+
+  it("bathes the clear day in strong, contrasted light with an almost clear fog", () => {
+    expect([PRESETS.day.ambient.intensity, PRESETS.day.sun.intensity]).toEqual([0.75, 1.8]);
+    expect(PRESETS.day.fog.density).toBeLessThan(PRESETS.dusk.fog.density / 2);
+    expect([PRESETS.day.torch, PRESETS.day.spectral, PRESETS.day.darkness]).toEqual([0, 0, 0]);
   });
 
   it("always paints the sky in the fog colour, so the ground melts into the horizon", () => {
@@ -45,22 +54,24 @@ describe("Halloween skies", () => {
 });
 
 describe("weatherFor", () => {
-  it("is golden dusk up to 30, misty dawn at 55, blood-black night from 76", () => {
-    expect(weatherFor(0)).toEqual(PRESETS.dusk);
-    expect(weatherFor(30)).toEqual(PRESETS.dusk);
+  it("is clear day below 25, golden dusk at 35, misty dawn at 55, blood-black night from 76", () => {
+    expect(weatherFor(0)).toEqual(PRESETS.day);
+    expect(weatherFor(DAY_SCORE - 1)).toEqual(PRESETS.day);
+    expect(weatherFor(DAY_SCORE).darkness).toBeGreaterThan(0);
+    expect(weatherFor(35)).toEqual(PRESETS.dusk);
     expect(weatherFor(55)).toEqual(PRESETS.dawn);
     expect(weatherFor(NIGHT_SCORE)).toEqual(PRESETS.night);
     expect(weatherFor(100)).toEqual(PRESETS.night);
   });
 
   it("clamps out-of-range and invalid scores", () => {
-    expect(weatherFor(-20)).toEqual(PRESETS.dusk);
+    expect(weatherFor(-20)).toEqual(PRESETS.day);
     expect(weatherFor(250)).toEqual(PRESETS.night);
     expect(weatherFor(Number.NaN)).toEqual(PRESETS.night);
   });
 
   it("interpolates between presets", () => {
-    const mid = weatherFor(42.5);
+    const mid = weatherFor(45);
     expect(mid.fog.density).toBeCloseTo((PRESETS.dusk.fog.density + PRESETS.dawn.fog.density) / 2, 10);
     expect(lerpColor(0x000000, 0xffffff, 0.5)).toBe(0x808080);
     expect(blendWeather(PRESETS.dusk, PRESETS.night, 1)).toEqual(PRESETS.night);
@@ -104,8 +115,8 @@ describe("createAtmosphere: night while a cursed tomb remains", () => {
     done.add("cursed.ts");
     sky.refresh();
     expect([sky.cursedLeft(), sky.projection(), sky.target()]).toEqual([0, 5, 5]);
-    expect(sky.step(1)).toEqual(PRESETS.dusk);
-    expect(sky.describe()).toBe("Crépuscule doré · Haunt Score réel 40 · Projection après exorcismes : 5");
+    expect(sky.step(1)).toEqual(PRESETS.day);
+    expect(sky.describe()).toBe("Aube claire · Haunt Score réel 40 · Projection après exorcismes : 5");
   });
 
   it("gives a misty dawn to a repository without cursed files, never the night", () => {

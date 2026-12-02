@@ -50,9 +50,11 @@ describe("hover", () => {
     expect(tooltip.hidden).toBe(false);
     expect([...tooltip.querySelectorAll("p")].map((p) => p.textContent)).toEqual([
       "aging.ts",
-      "Zone src · 200 j d'inactivité · maxCC 10",
       "Haunt Score 54/100 · Vieillissant",
+      "Zone src · 200 j d'inactivité · maxCC 10",
+      "Test miroir : Manquant",
     ]);
+    expect([tooltip.dataset["band"], tooltip.dataset["exorcised"]]).toEqual(["aging", "false"]);
     expect(tombs.byPath.get("src/aging.ts")?.group.position.y).toBeGreaterThan(0);
     expect(canvas.style.cursor).toBe("pointer");
     fire("pointermove", SKY);
@@ -62,6 +64,7 @@ describe("hover", () => {
   it("hides the tooltip when the pointer leaves the canvas", () => {
     const { tooltip, fire } = setup("src/cursed.ts");
     fire("pointermove", CENTRE);
+    expect(tooltip.dataset["band"]).toBe("cursed");
     fire("pointerleave", CENTRE);
     expect(tooltip.hidden).toBe(true);
   });

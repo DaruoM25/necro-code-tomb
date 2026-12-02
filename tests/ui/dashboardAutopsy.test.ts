@@ -96,6 +96,16 @@ describe("band borders (2D)", () => {
     expect(button).not.toContain("ectoplasm");
   });
 
+  it("colours the 3D inspection ticket and the autopsy title by band, never green for a cursed tomb", () => {
+    const crypt = readFileSync("public/crypt.css", "utf8");
+    for (const band of ["healthy", "aging", "cursed"]) expect(crypt).toMatch(new RegExp(`\\.crypt-tooltip\\[data-band="${band}"\\]\\s*\\{\\s*--band:\\s*var\\(--${band}\\)`));
+    const ticket = /\.crypt-tooltip\s*\{([^}]*)\}/.exec(crypt)?.[1] ?? "";
+    expect(ticket).toContain("var(--band");
+    expect(ticket).not.toContain("ectoplasm");
+    expect(crypt).toMatch(/\.crypt-tooltip p:first-child\s*\{[^}]*color:\s*var\(--band/);
+    expect(crypt).toMatch(/\.autopsy \.stele__name\s*\{\s*color:\s*var\(--band\)/);
+  });
+
   it("gives a not-yet-exorcised card its band class only", () => {
     for (const [score, band] of [[90, "cursed"], [50, "aging"], [10, "healthy"]] as const) {
       const card = createStele(document, stele("a.ts", score), { canExorcise: true });

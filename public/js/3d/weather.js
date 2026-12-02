@@ -14,12 +14,13 @@
  */
 
 /**
- * Halloween skies only, never a blue midday: purified code gets a golden dusk, aging
- * code a misty dawn, cursed code a blood-black night. The sky is always the fog colour,
+ * Cursed code gets a blood-black night, aging code a misty dawn, nearly clean code a golden
+ * dusk; only a crypt purified below 25 earns a clear azure-gold daybreak. The sky is always the fog colour,
  * so the ground melts into the horizon without a visible edge. Night keeps a faint
  * moonlight so silhouettes stay readable, and leaves the rest to the cursor torch.
  */
 export const PRESETS = Object.freeze({
+  day: { sky: 0xb8d4e8, fog: { color: 0xb8d4e8, density: 0.007 }, ambient: { color: 0xfff6e6, intensity: 0.75 }, sun: { color: 0xfff1cc, intensity: 1.8 }, spectral: 0, torch: 0, darkness: 0 },
   dusk: { sky: 0x6a4424, fog: { color: 0x6a4424, density: 0.022 }, ambient: { color: 0xffd2a0, intensity: 0.45 }, sun: { color: 0xffb54a, intensity: 1.6 }, spectral: 0.2, torch: 0.3, darkness: 0.2 },
   dawn: { sky: 0x221520, fog: { color: 0x221520, density: 0.038 }, ambient: { color: 0xc8a0b4, intensity: 0.2 }, sun: { color: 0xff9a6a, intensity: 0.32 }, spectral: 0.6, torch: 0.7, darkness: 0.65 },
   night: { sky: 0x060205, fog: { color: 0x060205, density: 0.05 }, ambient: { color: 0x2a1420, intensity: 0.05 }, sun: { color: 0x6a5a8a, intensity: 0.08 }, spectral: 1, torch: 1, darkness: 1 },
@@ -28,10 +29,14 @@ export const PRESETS = Object.freeze({
 /** First score of the blood-black night: one cursed file is enough to bring it (see atmosphere.js). */
 export const NIGHT_SCORE = 76;
 
-/** Piecewise-linear knots: golden dusk up to 30, misty dawn at 55, black night from 76. */
+/** Below this score the exorcised crypt basks in a clear azure-gold daylight. */
+export const DAY_SCORE = 25;
+
+/** Piecewise-linear knots: clear day below 25, golden dusk at 35, misty dawn at 55, black night from 76. */
 const KNOTS = /** @type {const} */ ([
-  [0, "dusk"],
-  [30, "dusk"],
+  [0, "day"],
+  [DAY_SCORE - 1, "day"],
+  [35, "dusk"],
   [55, "dawn"],
   [NIGHT_SCORE, "night"],
   [100, "night"],
