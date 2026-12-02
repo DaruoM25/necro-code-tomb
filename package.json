@@ -2,6 +2,7 @@
   "name": "necro-code-tomb",
   "version": "1.0.0",
   "description": "NecroSpec - offline Haunt Score engine for legacy repositories",
+  "license": "AGPL-3.0-or-later",
   "main": "dist/cli/index.js",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
