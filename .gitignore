@@ -11,3 +11,6 @@ audited-repos/
 public/data/
 # Ritual spec folders saved by reset-exorcisms.sh before cleaning.
 .kiro/exorcism-backups/
+# Screenshots: an untracked capture makes the tree dirty and blocks POST /exorcise (DIRTY_WORKING_TREE).
+Capture*.png
+/*.png

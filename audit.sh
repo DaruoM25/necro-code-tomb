@@ -10,7 +10,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPOS_DIR="$ROOT/audited-repos"
 REPORTS_DIR="$REPOS_DIR/reports"
 
-fail() { printf 'Erreur : %s\n' "$1" >&2; return 1; }
+fail() { printf 'Error: %s\n' "$1" >&2; return 1; }
 
 # Strips surrounding blanks, CR (input piped from Windows) and quotes of a pasted path.
 trim() {
@@ -30,7 +30,7 @@ repo_name() {
   local name="${url##*/}"
   name="${name##*:}"
   if [[ ! "$name" =~ ^[A-Za-z0-9._-]+$ || "$name" == "." || "$name" == ".." ]]; then
-    fail "Nom de depot invalide dans l URL : $1"
+    fail "invalid repository name in URL: $1"
     return 1
   fi
   printf '%s' "$name"
@@ -38,27 +38,27 @@ repo_name() {
 
 clone_repo() {
   local url="$1" name dir
-  is_git_url "$url" || { fail "URL refusee : utilisez https://, ssh:// ou git@ (ex. https://github.com/sindresorhus/chalk.git)."; return 1; }
+  is_git_url "$url" || { fail "URL rejected: use https://, ssh:// or git@ (e.g. https://github.com/sindresorhus/chalk.git)."; return 1; }
   name="$(repo_name "$url")" || return 1
   dir="$REPOS_DIR/$name"
   mkdir -p "$REPOS_DIR"
   if [[ -d "$dir/.git" ]]; then
-    echo "Depot deja clone : mise a jour de $dir" >&2
-    git -C "$dir" pull --ff-only >&2 || { fail "git pull a echoue."; return 1; }
+    echo "Repository already cloned: updating $dir" >&2
+    git -C "$dir" pull --ff-only >&2 || { fail "git pull failed."; return 1; }
   elif [[ -e "$dir" ]]; then
-    fail "$dir existe deja et n est pas un depot Git."
+    fail "$dir already exists and is not a Git repository."
     return 1
   else
     # Full history: the Haunt Score needs every commit date.
-    echo "Clonage de $url dans $dir" >&2
-    git clone -- "$url" "$dir" >&2 || { fail "git clone a echoue."; return 1; }
+    echo "Cloning $url into $dir" >&2
+    git clone -- "$url" "$dir" >&2 || { fail "git clone failed."; return 1; }
   fi
   printf '%s' "$dir"
 }
 
 audit_dir() {
   local dir name report
-  dir="$(cd "$1" && pwd)" || { fail "Dossier introuvable : $1"; return 1; }
+  dir="$(cd "$1" && pwd)" || { fail "folder not found: $1"; return 1; }
   name="$(basename "$dir")"
   mkdir -p "$REPORTS_DIR"
   report="$REPORTS_DIR/$name.necro-state.json"
@@ -67,17 +67,17 @@ audit_dir() {
     [[ -d node_modules ]] || npm ci --silent
     npm run build --silent
     echo
-    echo "Analyse de $dir (100 % locale, aucune donnee envoyee)..."
+    echo "Auditing $dir (100% local, no data sent anywhere)..."
     node dist/cli/index.js scan "$dir" --out "$report"
-  ) || { fail "L analyse a echoue."; return 1; }
+  ) || { fail "the audit failed."; return 1; }
   echo
-  echo "Rapport : $report"
+  echo "Report: $report"
   local answer=""
-  read -r -p "Voulez-vous charger ce resultat dans la Crypte 3D ? (O/N) " answer || true
+  read -r -p "Load this result into the 3D Crypt? (Y/N) " answer || true
   case "$(trim "$answer" | tr '[:lower:]' '[:upper:]')" in
-    O | OUI | Y | YES) publish_report "$report" ;;
+    Y | YES | O | OUI) publish_report "$report" ;;
     *)
-      echo "Pour l explorer plus tard dans la crypte, avec exorcismes sur ce depot (port 3030 libre) :"
+      echo "To explore it later in the Crypt, with exorcisms on this repository (port 3030 free):"
       echo "  node dist/server/index.js --repo \"$dir\" --state \"$report\""
       ;;
   esac
@@ -89,8 +89,9 @@ publish_report() {
   mkdir -p "$ROOT/public/data"
   cp -f "$1" "$ROOT/public/necro-state.json"
   cp -f "$1" "$ROOT/public/data/necro-state.json"
-  echo "Crypte chargee : rafraichissez http://127.0.0.1:5173/ (serveur lance par npm run ui)."
-  echo "Retour au cimetiere de necro-code-tomb : git checkout -- public/necro-state.json"
+  echo "Repository successfully added to the Crypt registry"
+  echo "Audit in progress on http://127.0.0.1:5173 (refresh the page; server started by npm run ui)"
+  echo "Back to the necro-code-tomb cemetery: git checkout -- public/necro-state.json"
 }
 
 audit_target() {
@@ -101,7 +102,7 @@ audit_target() {
   elif [[ -d "$1" ]]; then
     audit_dir "$1"
   else
-    fail "Ni une URL Git valide ni un dossier existant : $1"
+    fail "neither a valid Git URL nor an existing folder: $1"
   fi
 }
 
@@ -109,26 +110,26 @@ menu() {
   local choice url path
   while true; do
     echo
-    echo "=== NECRO CODE TOMB - AUDIT AUTOMATIQUE ==="
-    echo "[A] Cloner et analyser un depot Git public distant"
-    echo "[B] Analyser un repertoire de projet local existant"
-    echo "[Q] Quitter"
-    read -r -p "Votre choix : " choice || return 0
+    echo "=== NECRO CODE TOMB - AUTOMATED AUDIT ==="
+    echo "[A] Clone and audit a remote Git repository"
+    echo "[B] Audit a local repository"
+    echo "[Q] Quit"
+    read -r -p "Your choice: " choice || return 0
     # tr instead of ${choice^^}: macOS still ships bash 3.2.
     case "$(printf '%s' "$choice" | tr '[:lower:]' '[:upper:]' | tr -d '[:space:]')" in
       A)
-        read -r -p "Entrez l URL Git du projet : " url || return 0
+        read -r -p "Enter Git repository URL: " url || return 0
         url="$(trim "$url")"
         local dir
         if dir="$(clone_repo "$url")"; then audit_dir "$dir" || true; fi
         ;;
       B)
-        read -r -p "Entrez le chemin du projet local : " path || return 0
+        read -r -p "Enter local path: " path || return 0
         path="$(trim "$path")"
-        if [[ -d "$path" ]]; then audit_dir "$path" || true; else fail "Dossier introuvable : $path" || true; fi
+        if [[ -d "$path" ]]; then audit_dir "$path" || true; else fail "folder not found: $path" || true; fi
         ;;
       Q) return 0 ;;
-      *) echo "Choix inconnu : tapez A, B ou Q." ;;
+      *) echo "Unknown choice: type A, B or Q." ;;
     esac
   done
 }

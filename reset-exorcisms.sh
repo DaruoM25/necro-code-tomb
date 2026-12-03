@@ -13,11 +13,11 @@ MAIN="${NECRO_MAIN_BRANCH:-master}"
 SPECS=".kiro/specs"
 BACKUP=".kiro/exorcism-backups/$(date +%Y%m%d-%H%M%S)"
 
-fail() { printf 'Erreur : %s\n' "$1" >&2; exit 1; }
+fail() { printf 'Error: %s\n' "$1" >&2; exit 1; }
 
 cd "$ROOT"
-git rev-parse --is-inside-work-tree >/dev/null 2>&1 || fail "$ROOT n est pas un depot Git accessible."
-git show-ref --verify --quiet "refs/heads/$MAIN" || fail "la branche $MAIN n existe pas (definissez NECRO_MAIN_BRANCH)."
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || fail "$ROOT is not an accessible Git repository."
+git show-ref --verify --quiet "refs/heads/$MAIN" || fail "branch $MAIN does not exist (set NECRO_MAIN_BRANCH)."
 
 backed_up=0
 removed=0
@@ -40,12 +40,12 @@ clean_ritual_specs() {
   done
 }
 
-echo "=== NECRO CODE TOMB - REINITIALISATION DES EXORCISMES ==="
+echo "=== NECRO CODE TOMB - EXORCISM RESET ==="
 [[ -d "$SPECS" ]] && clean_ritual_specs backup
 
 current="$(git branch --show-current)"
 if [[ "$current" != "$MAIN" ]]; then
-  git switch --quiet "$MAIN" || fail "impossible de revenir sur $MAIN (modifications locales ?). Rien n a ete supprime hors $SPECS."
+  git switch --quiet "$MAIN" || fail "cannot switch back to $MAIN (local changes?). Nothing was deleted outside $SPECS."
 fi
 # Second pass: ritual folders committed on the main branch get back their committed version.
 [[ -d "$SPECS" ]] && clean_ritual_specs
@@ -62,15 +62,15 @@ while read -r name sha; do
   git branch -D --quiet "$name"
   deleted=$((deleted + 1))
   if [[ "$ahead" -gt 0 ]]; then
-    echo "  - $name supprimee ($sha, $ahead commit(s) absents de $MAIN : git branch $name $sha pour la recuperer)"
+    echo "  - deleted $name ($sha, $ahead commit(s) not in $MAIN; recover with: git branch $name $sha)"
   else
-    echo "  - $name supprimee ($sha)"
+    echo "  - deleted $name ($sha)"
   fi
 done < <(git for-each-ref --format='%(refname:short) %(objectname:short)' 'refs/heads/exorcism/')
 
 echo
-echo "Branches d exorcisme supprimees : $deleted"
-echo "Dossiers de rituel nettoyes dans $SPECS : $removed supprime(s), $restored ramene(s) a leur version commitee sur $MAIN"
-[[ "$backed_up" -gt 0 ]] && echo "Sauvegarde avant nettoyage : $BACKUP"
-echo "Branche courante : $(git branch --show-current)"
-echo "Etat propre : pret pour une nouvelle demonstration."
+echo "Exorcism branches deleted: $deleted"
+echo "Ritual folders cleaned in $SPECS: $removed removed, $restored reverted to $MAIN"
+[[ "$backed_up" -gt 0 ]] && echo "Backup before cleanup: $BACKUP"
+echo "Current branch: $(git branch --show-current)"
+echo "Clean state: ready for a new demonstration."
