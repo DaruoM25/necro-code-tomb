@@ -32,6 +32,15 @@ export function parseScanRequest(body: unknown): number | undefined {
   return Math.floor(millis / 1000);
 }
 
+/** Validates `AuditRequest`; returns the raw source (classified later by audit.ts). */
+export function parseAuditRequest(body: unknown, maxLength: number): string {
+  const { source } = strictObject(body, ["source"]);
+  if (typeof source !== "string" || source.trim().length < 1 || source.length > maxLength) {
+    throw invalid(`source must be a string of 1 to ${maxLength} characters.`);
+  }
+  return source;
+}
+
 /** Validates `ExorciseRequest`; returns the repository-relative POSIX path. */
 export function parseExorciseRequest(body: unknown): string {
   const { filePath } = strictObject(body, ["filePath"]);

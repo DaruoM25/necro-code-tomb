@@ -29,6 +29,8 @@ tags:
     description: Recompute the Haunt Score of the repository.
   - name: Exorcism
     description: Resurrect the intent of a file into a Kiro spec.
+  - name: Audit
+    description: Exhume another project into the Crypt registry.
 paths:
   /state:
     get:
@@ -152,6 +154,74 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "500":
           $ref: "#/components/responses/InternalError"
+  /api/audit:
+    post:
+      tags: [Audit]
+      operationId: auditProject
+      summary: Exhume and audit another project into the Crypt registry
+      description: |
+        `source` is either a Git URL (`http(s)://`, `ssh://`, `git://` or
+        `git@host:path`; other transports such as `ext::` are refused) or a
+        local directory inside a Git repository. A URL is cloned with its full
+        history into `audited-repos/<name>` (or fast-forwarded if already
+        cloned; no credential prompt, 5 minute timeout). The project is scanned
+        offline, written to `public/data/projects/<name>.necro-state.json` and
+        `public/data/necro-state.json`, and listed in `public/data/projects.json`.
+        Only one scan, exorcism or audit runs at a time.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuditRequest"
+            example:
+              source: https://github.com/sindresorhus/chalk.git
+      responses:
+        "201":
+          description: Project audited and interred in the registry.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditResult"
+        "400":
+          description: Invalid body or source (`INVALID_REQUEST`, `INVALID_SOURCE`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: INVALID_SOURCE
+                message: Unsupported Git transport.
+        "404":
+          description: The local directory does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: SOURCE_NOT_FOUND
+                message: No directory at ../missing.
+        "409":
+          description: |
+            Conflict. `code` is `OPERATION_IN_PROGRESS` or `CLONE_CONFLICT`
+            (`audited-repos/<name>` exists and is not a Git repository).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: git clone or git pull failed (unknown, private or unreachable repository).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: CLONE_FAILED
+                message: "git clone failed: repository not found"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
 components:
   responses:
     BadRequest:
@@ -229,6 +299,53 @@ components:
           type: string
           description: Kiro spec directory for the file, relative to the repository root.
           examples: [.kiro/specs/src-engine-legacy-ts]
+    AuditRequest:
+      type: object
+      required: [source]
+      additionalProperties: false
+      properties:
+        source:
+          type: string
+          minLength: 1
+          maxLength: 2048
+          description: Git URL or local directory path.
+          examples: [https://github.com/sindresorhus/chalk.git]
+    AuditResult:
+      type: object
+      required: [project, state]
+      additionalProperties: false
+      properties:
+        project:
+          $ref: "#/components/schemas/ProjectEntry"
+        state:
+          $ref: "#/components/schemas/NecroState"
+    ProjectEntry:
+      type: object
+      required: [id, name, file, score, files, weather, updatedAt]
+      additionalProperties: false
+      description: One entry of public/data/projects.json.
+      properties:
+        id:
+          type: string
+          examples: [chalk]
+        name:
+          type: string
+          examples: [chalk]
+        file:
+          type: string
+          description: State file, relative to public/.
+          examples: [data/projects/chalk.necro-state.json]
+        score:
+          $ref: "#/components/schemas/Score"
+        files:
+          type: integer
+          minimum: 0
+        weather:
+          type: string
+          enum: [Blood-black night, Misty dawn, Clear daybreak]
+        updatedAt:
+          type: string
+          format: date-time
     NecroState:
       type: object
       required: [schemaVersion, asOf, repository, totalScore, summary, files]

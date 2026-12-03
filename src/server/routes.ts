@@ -4,7 +4,8 @@ import { writeState } from "../engine/stateExporter.js";
 import { loadState, type AppContext } from "./context.js";
 import { exorcise } from "./exorcise.js";
 import { HttpError, readJsonBody, sendJson } from "./http.js";
-import { parseExorciseRequest, parseScanRequest } from "./validation.js";
+import { INSTALL_ROOT, SOURCE_MAX_LENGTH, runAudit } from "./audit.js";
+import { parseAuditRequest, parseExorciseRequest, parseScanRequest } from "./validation.js";
 
 /** `cors` holds the CORS headers of a verified local Origin (empty without Origin). */
 export type Handler = (
@@ -46,8 +47,16 @@ const postExorcise: Handler = async (ctx, req, res, cors) => {
   sendJson(res, 201, result, cors);
 };
 
+/** POST /api/audit: exhume a Git repository or a local folder and inter it in the Crypt registry. */
+const postAudit: Handler = async (ctx, req, res, cors) => {
+  const source = parseAuditRequest(await readJsonBody(req, true), SOURCE_MAX_LENGTH);
+  const result = await ctx.lock.run("OPERATION_IN_PROGRESS", () => runAudit(ctx.auditRoot ?? INSTALL_ROOT, source));
+  sendJson(res, 201, result, cors);
+};
+
 export const ROUTES: ReadonlyMap<string, ReadonlyMap<string, Handler>> = new Map([
   ["/state", new Map([["GET", getState]])],
   ["/scan", new Map([["POST", postScan]])],
   ["/exorcise", new Map([["POST", postExorcise]])],
+  ["/api/audit", new Map([["POST", postAudit]])],
 ]);

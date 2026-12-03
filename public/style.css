@@ -69,6 +69,27 @@ html[dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, var(--font); 
 .source-banner[data-source="daemon"] { color: var(--healthy); }
 .source-banner[data-source="fallback"] { color: var(--aging); }
 .source-banner[data-source="error"] { color: var(--cursed); }
+.source-banner[data-source="project"] { color: var(--aging); }
+
+/* Crypt registry: project selector and exhumation modal. */
+.project-select, .exhume-open, .exhume button, .exhume input { font: inherit; font-size: 0.85rem; color: var(--text); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.project-select { max-width: 16rem; }
+.exhume-open { cursor: pointer; border-color: var(--aging); color: var(--aging); }
+.exhume-open:hover:not(:disabled) { background: rgba(249, 115, 22, 0.12); }
+.exhume-open:disabled { opacity: 0.55; cursor: not-allowed; }
+.exhume { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(3, 4, 8, 0.72); }
+.exhume[hidden] { display: none; }
+.exhume__panel { display: grid; gap: 0.6rem; width: min(32rem, calc(100% - 2rem)); padding: 1.25rem 1.5rem; background: var(--panel); border: 1.5px solid var(--aging); border-radius: 12px; box-shadow: 0 0 28px rgba(249, 115, 22, 0.25); }
+.exhume__panel h2 { margin: 0; font-size: 1.05rem; color: var(--aging); }
+.exhume__panel label { color: var(--muted); font-size: 0.85rem; }
+.exhume input { width: 100%; box-sizing: border-box; }
+.exhume__status { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--ectoplasm); }
+.exhume[aria-busy="true"] .exhume__status { animation: spectral-pulse 1.4s ease-in-out infinite; }
+.exhume__actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.exhume__actions button { cursor: pointer; }
+.exhume__actions button[type="submit"] { border-color: var(--aging); color: var(--aging); }
+@keyframes spectral-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .exhume[aria-busy="true"] .exhume__status { animation: none; } }
 
 main, .view-3d { padding: 1.5rem 2rem; }
 

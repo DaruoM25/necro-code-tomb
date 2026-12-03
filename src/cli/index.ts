@@ -1,6 +1,10 @@
 #!/usr/bin/env node
+import { readFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
+import { isNecroState } from "../engine/stateGuard.js";
+import { INSTALL_ROOT } from "../server/audit.js";
+import { interProject } from "../server/projectRegistry.js";
 import { checkStaged, formatReport } from "../engine/gatekeeper.js";
 import { scanRepository } from "../engine/scan.js";
 import { writeState } from "../engine/stateExporter.js";
@@ -16,6 +20,7 @@ Usage:
 Commands:
   scan          Compute the Haunt Score and write necro-state.json
   check-staged  Audit staged changes; exit 0 = OK, 1 = blocked or gate error
+  inter         Add a report to the Crypt registry: necro inter <report.json> [--name <project>]
 
 Options:
   --out    Output file (default: ${DEFAULT_OUT})
@@ -42,6 +47,16 @@ async function runCheckStaged(target: string): Promise<number> {
   return 0;
 }
 
+/** Inters an audit report in the Crypt registry of this installation (public/data/). */
+async function runInter(report: string | undefined, name: string | undefined): Promise<number> {
+  if (report === undefined) throw new UsageError("inter needs the path of a necro-state.json report.");
+  const state: unknown = JSON.parse(await readFile(report, "utf8"));
+  if (!isNecroState(state)) throw new UsageError(`${report} is not a valid necro-state.json.`);
+  const entry = await interProject(join(INSTALL_ROOT, "public"), name ?? state.repository, state);
+  process.stdout.write(`${JSON.stringify(entry)}\n`);
+  return 0;
+}
+
 const isParseArgsError = (error: unknown): boolean =>
   error instanceof Error && "code" in error && typeof error.code === "string" && error.code.startsWith("ERR_PARSE_ARGS_");
 
@@ -59,6 +74,7 @@ async function run(argv: readonly string[]): Promise<number> {
     options: {
       out: { type: "string", default: DEFAULT_OUT },
       "as-of": { type: "string" },
+      name: { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
   });
@@ -68,6 +84,7 @@ async function run(argv: readonly string[]): Promise<number> {
     return values.help ? 0 : 2;
   }
   if (command === "check-staged") return runCheckStaged(target);
+  if (command === "inter") return runInter(positionals[1], values.name);
   if (command !== "scan") throw new UsageError(`Unknown command: ${command}`);
 
   const state = await scanRepository(target, parseAsOf(values["as-of"]));

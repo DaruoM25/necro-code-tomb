@@ -21,6 +21,8 @@
         <p class="crypt-header__repo"><span data-i18n="header.cemetery">Cimetière</span> <strong id="repository">…</strong> · <span data-i18n="header.stateOf">état du</span> <time id="as-of">…</time></p>
       </div>
       <div class="crypt-header__actions">
+        <select id="project-select" class="project-select" aria-label="Projet affiché" data-i18n-aria="project.label" hidden></select>
+        <button id="exhume-open" class="exhume-open" type="button" data-i18n="exhume.open">⚰️ Exhumer un projet</button>
         <nav class="lang-switch" aria-label="Langue" data-i18n-aria="lang.label">
           <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
           <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -73,6 +75,18 @@
       </div>
     </section>
 
+    <div id="exhume-dialog" class="exhume" role="dialog" aria-modal="true" aria-labelledby="exhume-title" hidden>
+      <form id="exhume-form" class="exhume__panel">
+        <h2 id="exhume-title" data-i18n="exhume.title">Exhumer un projet</h2>
+        <label for="exhume-source" data-i18n="exhume.label">URL Git ou chemin d'un dossier local</label>
+        <input id="exhume-source" name="source" type="text" required autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/repo.git" />
+        <p id="exhume-status" class="exhume__status" role="status" aria-live="polite"></p>
+        <div class="exhume__actions">
+          <button id="exhume-cancel" type="button" data-i18n="exhume.cancel">Annuler</button>
+          <button id="exhume-submit" type="submit" data-i18n="exhume.submit">Lancer l'autopsie</button>
+        </div>
+      </form>
+    </div>
     <footer class="crypt-footer" data-i18n="footer.text">Analyse 100 % locale · Démon RPC 127.0.0.1:3030 · Repli automatique sur necro-state.json</footer>
   </body>
 </html>

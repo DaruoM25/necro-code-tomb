@@ -25,12 +25,17 @@ export function required(root, selector) {
 
 /**
  * @param {HTMLElement} banner
- * @param {LoadedState} loaded
+ * @param {import("./api.js").ShownState} loaded
  */
 export function renderSource(banner, loaded) {
   banner.removeAttribute("data-i18n");
   banner.dataset["source"] = loaded.source;
-  banner.textContent = loaded.source === "daemon" ? t("banner.daemon") : t("banner.fallback", { reason: translate(loaded.reason) });
+  banner.textContent =
+    loaded.source === "daemon"
+      ? t("banner.daemon")
+      : loaded.source === "project"
+        ? t("banner.project", { name: loaded.project.name })
+        : t("banner.fallback", { reason: translate(loaded.reason) });
 }
 
 /**

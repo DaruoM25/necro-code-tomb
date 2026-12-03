@@ -8,6 +8,8 @@ export interface AppContext {
   readonly repoRoot: string;
   readonly stateFile: string;
   readonly lock: OperationLock;
+  /** Installation root holding public/ and audited-repos/ for POST /api/audit (default: this install). */
+  readonly auditRoot?: string;
 }
 
 /** Serializes scans and exorcisms: a second concurrent operation is refused. */

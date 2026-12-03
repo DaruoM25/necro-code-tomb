@@ -13,6 +13,8 @@ export const DEFAULT_STATE_FILE = "public/necro-state.json";
 export interface ServerOptions {
   readonly repoRoot: string;
   readonly stateFile?: string;
+  /** Root holding public/ and audited-repos/ for POST /api/audit (tests use a temp dir). */
+  readonly auditRoot?: string;
   /** 0 asks the OS for a free port (used by tests). */
   readonly port?: number;
   readonly onError?: (error: unknown) => void;
@@ -90,6 +92,7 @@ export function startServer(options: ServerOptions): Promise<RunningServer> {
     repoRoot,
     stateFile: resolve(repoRoot, options.stateFile ?? join(DEFAULT_STATE_FILE)),
     lock: new OperationLock(),
+    ...(options.auditRoot === undefined ? {} : { auditRoot: resolve(options.auditRoot) }),
   };
   const server = createServer(createHandler(ctx, options.onError ?? ((error) => console.error(error))));
   return new Promise((resolvePromise, reject) => {

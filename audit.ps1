@@ -10,6 +10,11 @@
 param([string]$Target)
 
 $ErrorActionPreference = "Stop"
+# Emoji built from code points: the file stays pure ASCII, which Windows PowerShell 5.1
+# reads correctly without a BOM. The console must print UTF-8.
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$Coffin = [char]::ConvertFromUtf32(0x26B0) + [char]0xFE0F
+$Pumpkin = [char]::ConvertFromUtf32(0x1F383)
 $Root = $PSScriptRoot
 $ReposDir = Join-Path $Root "audited-repos"
 $ReportsDir = Join-Path $ReposDir "reports"
@@ -27,8 +32,16 @@ function Get-RepoName([string]$Url) {
   return $name
 }
 
+# Curse classification, same bands as the engine and the Crypt (0-34 / 35-75 / 76-100).
+function Get-Curse([int]$Score) {
+  if ($Score -ge 76) { return "Cursed" }
+  if ($Score -ge 35) { return "Senescent" }
+  return "Restful"
+}
+
 function Invoke-Checked([string]$Label, [scriptblock]$Command) {
-  & $Command
+  # Out-Host: tool output is shown, never mixed into the function's return value.
+  & $Command | Out-Host
   if ($LASTEXITCODE -ne 0) { throw "$Label failed (exit code $LASTEXITCODE)." }
 }
 
@@ -44,13 +57,14 @@ function Get-Clone([string]$Url) {
     throw "$dir already exists and is not a Git repository."
   } else {
     # Full history: the Haunt Score needs every commit date.
-    Write-Host "Cloning $Url into $dir"
+    Write-Host "Exhuming repository from the digital grave... ($Url -> $dir)"
     Invoke-Checked "git clone" { git clone -- $Url $dir }
   }
   return $dir
 }
 
-function Invoke-Audit([string]$Dir) {
+# Scans $Dir, shows the verdict and optionally inters it in the Crypt. Returns "done", "menu" (another repository) or "exit".
+function Invoke-Audit([string]$Dir, [string]$Name) {
   $resolved = (Resolve-Path -LiteralPath $Dir).Path
   $name = Split-Path -Leaf $resolved
   New-Item -ItemType Directory -Force -Path $ReportsDir | Out-Null
@@ -60,68 +74,98 @@ function Invoke-Audit([string]$Dir) {
     if (-not (Test-Path (Join-Path $Root "node_modules"))) { Invoke-Checked "npm ci" { npm ci --silent } }
     Invoke-Checked "The build" { npm run build --silent }
     Write-Host ""
-    Write-Host "Auditing $resolved (100% local, no data sent anywhere)..."
-    Invoke-Checked "The audit" { node dist/cli/index.js scan $resolved --out $report }
+    Write-Host "Casting AST inspection spells & measuring Git decay... (100% local, no data sent anywhere)"
+    $scan = node dist/cli/index.js scan $resolved --out $report
+    if ($LASTEXITCODE -ne 0) { throw "The inspection failed (exit code $LASTEXITCODE)." }
+  } finally {
+    Pop-Location
+  }
+  $state = Get-Content -LiteralPath $report -Raw -Encoding UTF8 | ConvertFrom-Json
+  Write-Host ""
+  Write-Host "Haunt Score computed: $($state.totalScore)/100 - $(Get-Curse $state.totalScore) ($($state.summary.fileCount) files, $($state.summary.untestedCount) without mirror test)"
+  Write-Host "Most haunted graves:"
+  $scan | Where-Object { $_ -match '^\s+\d+\s' } | ForEach-Object { Write-Host $_ }
+  Write-Host "Report: $report"
+  if ((Read-Answer "Inter this project in the 3D Crypt? (Y/N)") -notin @("Y", "YES", "O", "OUI")) {
+    Write-Host "To explore it later in the Crypt, with exorcisms on this repository (port 3030 free):"
+    Write-Host "  node dist/server/index.js --repo `"$resolved`" --state `"$report`""
+    return "done"
+  }
+  Push-Location $Root
+  try {
+    # Writes public/data/projects/<name>.necro-state.json, public/data/necro-state.json and public/data/projects.json.
+    node dist/cli/index.js inter $report --name $Name | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "The interment failed (exit code $LASTEXITCODE)." }
   } finally {
     Pop-Location
   }
   Write-Host ""
-  Write-Host "Report: $report"
-  $answer = Read-Host "Load this result into the 3D Crypt? (Y/N)"
-  if ($null -ne $answer -and $answer.Trim().ToUpperInvariant() -in @("Y", "YES", "O", "OUI")) {
-    Publish-Report $report
-  } else {
-    Write-Host "To explore it later in the Crypt, with exorcisms on this repository (port 3030 free):"
-    Write-Host "  node dist/server/index.js --repo `"$resolved`" --state `"$report`""
-  }
+  Write-Host "The project has been successfully interred in the Crypt!"
+  Write-Host "Inspect the tombstones on http://127.0.0.1:5173 (pick it in the project selector)"
+  $next = Read-Answer "[C] Continue with another repository | [Q] Exit to the Crypt"
+  if ($next -eq "C") { return "menu" }
+  return "exit"
 }
 
-function Publish-Report([string]$Report) {
-  # The daemon re-reads public/necro-state.json on every GET /state, and the dashboard falls
-  # back to it offline: a browser refresh is enough to show the audited cemetery.
-  $dataDir = Join-Path $Root "public\data"
-  New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
-  Copy-Item -LiteralPath $Report -Destination (Join-Path $Root "public\necro-state.json") -Force
-  Copy-Item -LiteralPath $Report -Destination (Join-Path $dataDir "necro-state.json") -Force
-  Write-Host "Repository successfully added to the Crypt registry"
-  Write-Host "Audit in progress on http://127.0.0.1:5173 (refresh the page; server started by npm run ui)"
-  Write-Host "Back to the necro-code-tomb cemetery: git checkout -- public/necro-state.json"
+# Upper-case trimmed answer; end of input counts as Q (never loops on a closed stdin).
+function Read-Answer([string]$Prompt) {
+  $answer = Read-Host $Prompt
+  if ($null -eq $answer) { return "Q" }
+  return $answer.Trim().ToUpperInvariant()
+}
+
+function Write-Failure([string]$Message) {
+  Write-Host "Dark magic failed: $($Message.TrimEnd('.')). The cemetery remains intact." -ForegroundColor Red
 }
 
 function Invoke-Target([string]$Value) {
-  if (Test-GitUrl $Value) { Invoke-Audit (Get-Clone $Value) }
-  elseif (Test-Path -LiteralPath $Value -PathType Container) { Invoke-Audit $Value }
-  else { throw "Neither a valid Git URL nor an existing folder: $Value" }
+  if (Test-GitUrl $Value) { return Invoke-Audit (Get-Clone $Value) (Get-RepoName $Value) }
+  if (Test-Path -LiteralPath $Value -PathType Container) { return Invoke-Audit $Value (Split-Path -Leaf (Resolve-Path -LiteralPath $Value).Path) }
+  throw "neither a valid Git URL nor an existing folder: $Value"
 }
 
 function Show-Menu {
   while ($true) {
     Write-Host ""
-    Write-Host "=== NECRO CODE TOMB - AUTOMATED AUDIT ==="
+    Write-Host "=== $Coffin NECRO CODE TOMB - CRYPT EXHUMATION PROTOCOL $Pumpkin ==="
     Write-Host "[A] Clone and audit a remote Git repository"
     Write-Host "[B] Audit a local repository"
     Write-Host "[Q] Quit"
-    $choice = (Read-Host "Your choice").Trim().ToUpperInvariant()
+    $choice = Read-Answer "Your choice"
     try {
-      switch ($choice) {
-        # Read-Host appends ": " to its prompt.
-        "A" { Invoke-Audit (Get-Clone (Read-Host "Enter Git repository URL").Trim()) }
-        "B" {
-          $path = (Read-Host "Enter local path").Trim().Trim('"')
-          if (-not (Test-Path -LiteralPath $path -PathType Container)) { throw "Folder not found: $path" }
-          Invoke-Audit $path
+      # Read-Host appends ": " to its prompt.
+      $outcome = switch ($choice) {
+        "A" {
+          $url = Read-Host "Enter Git repository URL"
+          if ($null -eq $url) { "exit" } else { Invoke-Audit (Get-Clone $url.Trim()) (Get-RepoName $url.Trim()) }
         }
-        "Q" { return }
-        default { Write-Host "Unknown choice: type A, B or Q." }
+        "B" {
+          $path = Read-Host "Enter local path"
+          if ($null -eq $path) { "exit" }
+          else {
+            $path = $path.Trim().Trim('"')
+            if (-not (Test-Path -LiteralPath $path -PathType Container)) { throw "folder not found: $path" }
+            Invoke-Target $path
+          }
+        }
+        "Q" { "exit" }
+        default { Write-Host "Unknown choice: type A, B or Q."; "menu" }
       }
+      if (@($outcome)[-1] -eq "exit") { return }
     } catch {
-      Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
+      Write-Failure $_.Exception.Message
     }
   }
 }
 
 if ($Target) {
-  try { Invoke-Target $Target } catch { Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red; exit 1 }
+  try {
+    if (@(Invoke-Target $Target)[-1] -eq "menu") { Show-Menu }
+  } catch {
+    Write-Failure $_.Exception.Message
+    exit 1
+  }
 } else {
   Show-Menu
 }
+exit 0

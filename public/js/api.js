@@ -24,11 +24,16 @@ export const EXORCISE_TIMEOUT_MS = 20000;
  */
 
 /**
+ * What the dashboard shows: the live project, or an audited project of the Crypt registry (read-only).
+ * @typedef {LoadedState | { source: "project", state: TombState, project: import("./projects.js").ProjectEntry }} ShownState
+ */
+
+/**
  * @typedef {{ ok: true, filePath: string, branch: string, specDir: string } | { ok: false, code: string, message: string }} ExorciseOutcome
  */
 
 /** @returns {FetchLike} */
-const defaultFetch = () => (input, init) => fetch(input, init);
+export const defaultFetch = () => (input, init) => fetch(input, init);
 
 /**
  * fetch() aborted after `timeoutMs`; the body is parsed as JSON (undefined if not JSON).
@@ -38,7 +43,7 @@ const defaultFetch = () => (input, init) => fetch(input, init);
  * @param {number} timeoutMs
  * @returns {Promise<{ status: number, body: unknown }>}
  */
-async function requestJson(fetchImpl, url, init, timeoutMs) {
+export async function requestJson(fetchImpl, url, init, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -61,7 +66,7 @@ async function requestJson(fetchImpl, url, init, timeoutMs) {
  * @param {unknown} error
  * @returns {string | Message} a translatable timeout, or the raw technical error text
  */
-const describeError = (error) =>
+export const describeError = (error) =>
   error instanceof Error && error.name === "AbortError" ? { key: "reason.timeout" } : error instanceof Error ? error.message : String(error);
 
 /** Raised when neither the daemon nor necro-state.json can provide a state. */
@@ -119,7 +124,7 @@ function isExorciseResult(body) {
  * @param {number} status
  * @returns {{ code: string, message: string }}
  */
-function errorOf(body, status) {
+export function errorOf(body, status) {
   const record = typeof body === "object" && body !== null ? /** @type {Record<string, unknown>} */ (body) : {};
   const code = typeof record["code"] === "string" ? record["code"] : `HTTP_${status}`;
   const message = typeof record["message"] === "string" ? record["message"] : "Réponse inattendue du démon.";

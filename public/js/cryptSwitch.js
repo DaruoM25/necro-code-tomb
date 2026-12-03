@@ -16,6 +16,7 @@ export const loadCryptModule = /** @type {CryptLoader} */ (() => import("./3d/cr
  * @property {(path: string) => void} illuminate lights a tombstone if the crypt is mounted
  * @property {() => Promise<void>} settled resolves once a pending 3D mount is finished
  * @property {() => void} retry mounts the crypt now if the 3D view is already shown (data just arrived)
+ * @property {() => void} reset disposes the crypt and rebuilds it from the current options (project switch)
  */
 
 /**
@@ -91,6 +92,17 @@ export function wireViewToggle(root, options) {
   });
 
   return {
+    reset() {
+      pending = pending
+        .then(() => {
+          crypt?.dispose();
+          crypt = null;
+          return in3d() ? ensureCrypt() : undefined;
+        })
+        .then(() => {
+          if (in3d()) crypt?.show();
+        });
+    },
     retry() {
       if (!in3d() || crypt !== null || failed) return;
       pending = pending.then(ensureCrypt).then(() => {
