@@ -1,4 +1,5 @@
-// Technical-debt weather: pure interpolation from a 0-100 score to sky, fog, light and torch strength.
+// Purification stepper: pure interpolation from the share of exorcised threats (cursed and
+// aging tombs) to sky, fog, light and torch strength. Every exorcism brightens the crypt.
 
 /** @typedef {import("../model.js").Stele} Stele */
 
@@ -14,33 +15,26 @@
  */
 
 /**
- * Cursed code gets a blood-black night, aging code a misty dawn, nearly clean code a golden
- * dusk; only a crypt purified below 25 earns a clear azure-gold daybreak. The sky is always the fog colour,
- * so the ground melts into the horizon without a visible edge. Night keeps a faint
- * moonlight so silhouettes stay readable, and leaves the rest to the cursor torch.
+ * The two ends of the purification: a dark night-blue crypt while every threat is alive,
+ * a clear azure-gold daybreak once the last one is exorcised. The sky is always the fog
+ * colour, so the ground melts into the horizon without a visible edge.
  */
 export const PRESETS = Object.freeze({
+  night: { sky: 0x0f172a, fog: { color: 0x0f172a, density: 0.022 }, ambient: { color: 0x8a9ac0, intensity: 0.25 }, sun: { color: 0x9aaad0, intensity: 0.35 }, spectral: 1, torch: 1, darkness: 1 },
   day: { sky: 0xb8d4e8, fog: { color: 0xb8d4e8, density: 0.007 }, ambient: { color: 0xfff6e6, intensity: 0.75 }, sun: { color: 0xfff1cc, intensity: 1.8 }, spectral: 0, torch: 0, darkness: 0 },
-  dusk: { sky: 0x6a4424, fog: { color: 0x6a4424, density: 0.022 }, ambient: { color: 0xffd2a0, intensity: 0.45 }, sun: { color: 0xffb54a, intensity: 1.6 }, spectral: 0.2, torch: 0.3, darkness: 0.2 },
-  dawn: { sky: 0x221520, fog: { color: 0x221520, density: 0.038 }, ambient: { color: 0xc8a0b4, intensity: 0.2 }, sun: { color: 0xff9a6a, intensity: 0.32 }, spectral: 0.6, torch: 0.7, darkness: 0.65 },
-  night: { sky: 0x060205, fog: { color: 0x060205, density: 0.05 }, ambient: { color: 0x2a1420, intensity: 0.05 }, sun: { color: 0x6a5a8a, intensity: 0.08 }, spectral: 1, torch: 1, darkness: 1 },
 });
 
-/** First score of the blood-black night: one cursed file is enough to bring it (see atmosphere.js). */
-export const NIGHT_SCORE = 76;
-
-/** Below this score the exorcised crypt basks in a clear azure-gold daylight. */
-export const DAY_SCORE = 25;
-
-/** Piecewise-linear knots: clear day below 25, golden dusk at 35, misty dawn at 55, black night from 76. */
-const KNOTS = /** @type {const} */ ([
-  [0, "day"],
-  [DAY_SCORE - 1, "day"],
-  [35, "dusk"],
-  [55, "dawn"],
-  [NIGHT_SCORE, "night"],
-  [100, "night"],
+/** Sky and fog colour stops: night blue, then slate, then the azure-gold daybreak. */
+export const SKY_STOPS = /** @type {const} */ ([
+  [0, 0x0f172a],
+  [0.35, 0x1e293b],
+  [1, 0xb8d4e8],
 ]);
+
+/** First score of a cursed tomb. */
+export const NIGHT_SCORE = 76;
+/** First score of a threat (aging or cursed), the score from which a tomb can be exorcised. */
+export const THREAT_SCORE = 35;
 
 /**
  * @param {number} a
@@ -82,18 +76,43 @@ export function blendWeather(a, b, t) {
 }
 
 /**
- * Weather for a debt score (clamped to 0-100), continuous everywhere.
- * @param {number} score
+ * Sky colour along the stops for a purification ratio.
+ * @param {number} ratio 0-1
+ * @returns {number}
+ */
+export function skyColor(ratio) {
+  for (let i = 1; i < SKY_STOPS.length; i += 1) {
+    const [x1, c1] = SKY_STOPS[i] ?? SKY_STOPS[0];
+    const [x0, c0] = SKY_STOPS[i - 1] ?? SKY_STOPS[0];
+    if (ratio <= x1) return lerpColor(c0, c1, (ratio - x0) / (x1 - x0));
+  }
+  return PRESETS.day.sky;
+}
+
+/**
+ * Weather for a purification ratio (clamped to 0-1, invalid = 0), continuous everywhere;
+ * locked on the clear daybreak, spectral glows off, once every threat is exorcised.
+ * @param {number} ratio
  * @returns {Weather}
  */
-export function weatherFor(score) {
-  const s = Math.min(100, Math.max(0, Number.isFinite(score) ? score : 100));
-  for (let i = 1; i < KNOTS.length; i += 1) {
-    const [x1, p1] = KNOTS[i] ?? KNOTS[0];
-    const [x0, p0] = KNOTS[i - 1] ?? KNOTS[0];
-    if (s <= x1) return blendWeather(PRESETS[p0], PRESETS[p1], x1 === x0 ? 0 : (s - x0) / (x1 - x0));
-  }
-  return blendWeather(PRESETS.night, PRESETS.night, 0);
+export function weatherForRatio(ratio) {
+  const r = Math.min(1, Math.max(0, Number.isFinite(ratio) ? ratio : 0));
+  if (r >= 1) return blendWeather(PRESETS.day, PRESETS.day, 0);
+  const weather = blendWeather(PRESETS.night, PRESETS.day, r);
+  const sky = skyColor(r);
+  return { ...weather, sky, fog: { color: sky, density: weather.fog.density } };
+}
+
+/**
+ * Threat counts: cursed and aging tombs of the crypt, and how many were exorcised.
+ * @param {readonly Stele[]} files
+ * @param {(path: string) => boolean} isExorcised
+ * @returns {{ total: number, exorcised: number, ratio: number }} ratio 1 when there is no threat
+ */
+export function purification(files, isExorcised) {
+  const threats = files.filter((file) => file.score >= THREAT_SCORE);
+  const exorcised = threats.filter((file) => isExorcised(file.path)).length;
+  return { total: threats.length, exorcised, ratio: threats.length === 0 ? 1 : exorcised / threats.length };
 }
 
 /**

@@ -4,7 +4,7 @@ import { createPicker, toNdc, tooltipLines } from "../../public/js/3d/interactio
 import { GROUND_LIGHT, POOL_SIZES } from "../../public/js/3d/lights.js";
 import { createScene } from "../../public/js/3d/scene.js";
 import { BAND_STYLE, EXORCISED_STYLE, HALO } from "../../public/js/3d/tombs.js";
-import { PRESETS, weatherFor } from "../../public/js/3d/weather.js";
+import { PRESETS, weatherForRatio } from "../../public/js/3d/weather.js";
 import { fakeRenderer, manualFrames, steleOf, tombField } from "./cryptHarness.js";
 
 const canvas = {} as HTMLCanvasElement;
@@ -26,14 +26,14 @@ describe("createScene (headless, fake renderer)", () => {
     expect(pointLights(crypt.scene)).toBe(1 + POOL_SIZES.ground + POOL_SIZES.pumpkins + POOL_SIZES.halos);
   });
 
-  it("applies the weather: misty dawn, golden dusk, then clear day, sky always in the fog colour", () => {
+  it("applies the purification weather step by step, sky always in the fog colour", () => {
     const crypt = createScene({ canvas, rendererFactory: fakeRenderer });
-    crypt.applyWeather(weatherFor(55));
-    expect([(crypt.scene.background as THREE.Color).getHex(), crypt.sun.color.getHex()]).toEqual([PRESETS.dawn.sky, PRESETS.dawn.sun.color]);
-    crypt.applyWeather(weatherFor(35));
-    expect((crypt.scene.fog as THREE.FogExp2).density).toBe(PRESETS.dusk.fog.density);
-    expect(crypt.ambient.intensity).toBe(PRESETS.dusk.ambient.intensity);
-    crypt.applyWeather(weatherFor(0));
+    const half = weatherForRatio(0.5);
+    crypt.applyWeather(half);
+    expect([(crypt.scene.background as THREE.Color).getHex(), crypt.sun.color.getHex()]).toEqual([half.sky, half.sun.color]);
+    expect((crypt.scene.fog as THREE.FogExp2).density).toBe(half.fog.density);
+    expect([crypt.ambient.intensity, crypt.sun.intensity]).toEqual([half.ambient.intensity, half.sun.intensity]);
+    crypt.applyWeather(weatherForRatio(1));
     expect((crypt.scene.background as THREE.Color).getHex()).toBe(PRESETS.day.sky);
     expect((crypt.scene.background as THREE.Color).getHex()).toBe((crypt.scene.fog as THREE.FogExp2).color.getHex());
     expect([crypt.ambient.intensity, crypt.sun.intensity]).toEqual([0.75, 1.8]);

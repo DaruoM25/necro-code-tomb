@@ -60,6 +60,7 @@ export const AR = Object.freeze({
   "weather.night": "ليلٌ دامسٌ بلون الدم",
   "weather.dawn": "فجرٌ ضبابي",
   "weather.dusk": "غسقٌ ذهبي",
+  "weather.purified": "التطهير {done}/{total}",
   "weather.day": "فجرٌ صافٍ",
   "weather.cursedLeft#zero": "لا قبور ملعونة متبقية",
   "weather.cursedLeft#one": "قبر ملعون واحد ينتظر الطرد",

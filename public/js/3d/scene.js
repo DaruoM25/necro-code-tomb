@@ -2,7 +2,7 @@
 // and a pausable render loop.
 import * as THREE from "three";
 import { GROUND_LIGHT, createLightPool } from "./lights.js";
-import { weatherFor } from "./weather.js";
+import { weatherForRatio } from "./weather.js";
 
 /** @typedef {import("./lights.js").LightPool} LightPool */
 /** @typedef {import("./weather.js").Weather} Weather */
@@ -106,7 +106,7 @@ export function createScene(options) {
     sun.intensity = weather.sun.intensity;
     spectral = weather.spectral;
   };
-  applyWeather(weatherFor(100));
+  applyWeather(weatherForRatio(0));
   pulseGround(0);
 
   /** @type {number | null} */

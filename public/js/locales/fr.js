@@ -60,6 +60,7 @@ export const FR = Object.freeze({
   "weather.night": "Nuit noire de sang",
   "weather.dawn": "Aube brumeuse",
   "weather.dusk": "Crépuscule doré",
+  "weather.purified": "Purification {done}/{total}",
   "weather.day": "Aube claire",
   "weather.cursedLeft#one": "{n} tombe maudite à exorciser",
   "weather.cursedLeft#other": "{n} tombes maudites à exorciser",

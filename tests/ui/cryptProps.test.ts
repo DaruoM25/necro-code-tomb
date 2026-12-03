@@ -5,7 +5,7 @@ import { GROUND, MIST, buildGround, isAisleTile, tileCentres } from "../../publi
 import { placeTombs } from "../../public/js/3d/layout.js";
 import { PROP_COLORS, PUMPKIN, animateCarvings, buildCandles, buildPumpkin, ribbedSphere } from "../../public/js/3d/props.js";
 import { seededRandom } from "../../public/js/3d/random.js";
-import { PRESETS } from "../../public/js/3d/weather.js";
+import { PRESETS, weatherForRatio } from "../../public/js/3d/weather.js";
 import { fakeCanvasFactory, steleOf } from "./cryptHarness.js";
 
 describe("jack-o'-lanterns and candles", () => {
@@ -113,7 +113,7 @@ describe("ground", () => {
     ground.tick(5000, PRESETS.night, true);
     expect(ground.mist.map((m) => (m.material as THREE.MeshBasicMaterial).opacity)).toEqual(MIST.layers.map(() => MIST.maxOpacity));
     expect(ground.mist.every((m) => m.position.x === 0)).toBe(true);
-    ground.tick(5000, PRESETS.dusk, false);
+    ground.tick(5000, weatherForRatio(0.6), false);
     const duskMist = (ground.mist[0]?.material as THREE.MeshBasicMaterial).opacity;
     expect(duskMist).toBeGreaterThan(0);
     expect(duskMist).toBeLessThan(MIST.maxOpacity);

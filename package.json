@@ -17,7 +17,8 @@
     "test:coverage:server": "vitest run --coverage --coverage.include=src/server/** --coverage.exclude=src/server/index.ts --coverage.exclude=**/*.test.ts --coverage.thresholds.lines=95 --coverage.thresholds.functions=95 --coverage.thresholds.statements=95 --coverage.thresholds.branches=85",
     "necro:gate": "node --experimental-strip-types scripts/gateHook.ts",
     "typecheck:ui": "tsc -p tsconfig.ui.json",
-    "ui": "node --experimental-strip-types scripts/serveDashboard.ts"
+    "ui": "node --experimental-strip-types scripts/serveDashboard.ts",
+    "clean:exorcisms": "node --experimental-strip-types scripts/runBash.ts reset-exorcisms.sh"
   },
   "keywords": [],
   "type": "module",
