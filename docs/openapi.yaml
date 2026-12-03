@@ -165,8 +165,9 @@ paths:
         local directory inside a Git repository. A URL is cloned with its full
         history into `audited-repos/<name>` (or fast-forwarded if already
         cloned; no credential prompt, 5 minute timeout). The project is scanned
-        offline, written to `public/data/projects/<name>.necro-state.json` and
-        `public/data/necro-state.json`, and listed in `public/data/projects.json`.
+        offline, written to `public/data/projects/<name>.necro-state.json` only
+        (the host project's state files are never overwritten), and listed in
+        `public/data/projects.json`.
         Only one scan, exorcism or audit runs at a time.
       requestBody:
         required: true
@@ -220,6 +221,63 @@ paths:
                 message: "git clone failed: repository not found"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/projects/remove:
+    post:
+      tags: [Audit]
+      operationId: removeProject
+      summary: Disinter an audited project from the Crypt registry
+      description: |
+        Removes the entry from `public/data/projects.json` and deletes its state
+        file under `public/data/projects/`. The cloned repository in
+        `audited-repos/` is kept. The internal project `necro-code-tomb` is the
+        sanctum and can never be removed (403 `SANCTUM_PROTECTED`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RemoveProjectRequest"
+            example:
+              id: chalk
+      responses:
+        "200":
+          description: Project removed; the updated registry.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProjectEntry"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          description: No audited project with this id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: PROJECT_NOT_FOUND
+                message: No audited project with id ghost.
+        "409":
+          description: Another scan, exorcism or audit is running (`OPERATION_IN_PROGRESS`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: |
+            `SANCTUM_PROTECTED` (the internal project cannot be deleted), or a
+            non-local Host or Origin (`FORBIDDEN_HOST`, `FORBIDDEN_ORIGIN`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: SANCTUM_PROTECTED
+                message: The internal Crypt sanctum cannot be deleted.
         "500":
           $ref: "#/components/responses/InternalError"
 components:
@@ -319,6 +377,16 @@ components:
           $ref: "#/components/schemas/ProjectEntry"
         state:
           $ref: "#/components/schemas/NecroState"
+    RemoveProjectRequest:
+      type: object
+      required: [id]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          pattern: "^[a-z0-9-]{1,100}$"
+          description: Registry id of the audited project.
+          examples: [chalk]
     ProjectEntry:
       type: object
       required: [id, name, file, score, files, weather, updatedAt]

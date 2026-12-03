@@ -41,6 +41,17 @@ export function parseAuditRequest(body: unknown, maxLength: number): string {
   return source;
 }
 
+/** Must stay identical to `RemoveProjectRequest.id.pattern` in docs/openapi.yaml. */
+export const PROJECT_ID_PATTERN_SOURCE = "^[a-z0-9-]{1,100}$";
+const PROJECT_ID_PATTERN = new RegExp(PROJECT_ID_PATTERN_SOURCE, "u");
+
+/** Validates `RemoveProjectRequest`; returns the registry id. */
+export function parseRemoveProjectRequest(body: unknown): string {
+  const { id } = strictObject(body, ["id"]);
+  if (typeof id !== "string" || !PROJECT_ID_PATTERN.test(id)) throw invalid("id must be a registry id (lowercase letters, digits, dashes).");
+  return id;
+}
+
 /** Validates `ExorciseRequest`; returns the repository-relative POSIX path. */
 export function parseExorciseRequest(body: unknown): string {
   const { filePath } = strictObject(body, ["filePath"]);

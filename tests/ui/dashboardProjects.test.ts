@@ -10,7 +10,7 @@ import { required } from "../../public/js/view.js";
 import { fakeRenderer, manualFrames } from "./cryptHarness.js";
 import { cards, fakeBackend, flush, jsonResponse, mountDashboard, stateWith, stele } from "./domHarness.js";
 
-const LIVE = stateWith([stele("src/cursed.ts", 90), stele("lib/ok.ts", 7)], 40);
+const LIVE = { ...stateWith([stele("src/cursed.ts", 90), stele("lib/ok.ts", 7)], 40), repository: "necro-code-tomb" };
 const CHALK = { ...stateWith([stele("source/index.js", 65), stele("source/vendor.js", 40), stele("test/a.js", 10)], 39), repository: "chalk" };
 const LEDGER = { ...stateWith([stele("app/page.tsx", 80)], 80), repository: "Ledger-hub-web" };
 const entry = (id: string, name: string, score: number): ProjectEntry => ({
@@ -94,6 +94,12 @@ describe("project selector", () => {
     expect(required(doc, "#source-banner").dataset["source"]).toBe("daemon");
   });
 
+  it("names the project the daemon really serves when it is not the internal one", async () => {
+    await boot(doc, { fetchImpl: backend({ daemon: { ...LIVE, repository: "Ledger-hub-web" }, registry: REGISTRY }).fetchImpl });
+    expect(options()[0]).toBe("Ledger-hub-web (démon en direct)");
+    expect(required(doc, "#repository").textContent).toBe("Ledger-hub-web");
+  });
+
   it("rebuilds the 3D crypt with the selected project", async () => {
     const mounted: string[] = [];
     const loadCrypt: CryptLoader = () =>
@@ -104,7 +110,7 @@ describe("project selector", () => {
     await view.settled();
     await choose("chalk");
     await view.settled();
-    expect(mounted).toEqual(["haunted-repo", "chalk"]);
+    expect(mounted).toEqual(["necro-code-tomb", "chalk"]);
     expect(required(doc, "#crypt-3d-mount").querySelector(".crypt-weather")?.textContent).toContain("Purification 0/2");
   });
 });

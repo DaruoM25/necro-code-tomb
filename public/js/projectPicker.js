@@ -7,7 +7,8 @@ import { required } from "./view.js";
 
 /**
  * @typedef {object} ProjectPicker
- * @property {(projects: readonly ProjectEntry[], selectedId: string) => void} set rebuilds the options
+ * @property {(projects: readonly ProjectEntry[], selectedId: string, liveRepository?: string | null) => void} set rebuilds the options;
+ *   `liveRepository` names the project the daemon really serves, so the first option never lies about it
  * @property {(id: string) => void} select changes the selection without notifying
  * @property {() => string} selected
  */
@@ -23,10 +24,13 @@ export function wireProjectPicker(root, onSelect) {
   const select = node;
   /** @type {readonly ProjectEntry[]} */
   let projects = [];
+  /** @type {string | null} */
+  let live = null;
 
+  const liveLabel = () => (live === null || live === INTERNAL_ID ? t("project.internal") : t("project.live", { name: live }));
   const render = (current = select.value || INTERNAL_ID) => {
     const doc = select.ownerDocument;
-    const internal = Object.assign(doc.createElement("option"), { value: INTERNAL_ID, textContent: t("project.internal") });
+    const internal = Object.assign(doc.createElement("option"), { value: INTERNAL_ID, textContent: liveLabel() });
     const audited = projects
       .filter((project) => project.id !== INTERNAL_ID)
       .map((project) => Object.assign(doc.createElement("option"), { value: project.id, textContent: t("project.option", { name: project.name, score: project.score }) }));
@@ -39,8 +43,9 @@ export function wireProjectPicker(root, onSelect) {
   onLanguageChange(() => render());
   render();
   return {
-    set(list, selectedId) {
+    set(list, selectedId, liveRepository) {
       projects = list;
+      if (liveRepository !== undefined) live = liveRepository;
       render(selectedId);
     },
     select(id) {

@@ -5,7 +5,7 @@ import { isNecroState } from "../../src/engine/stateGuard.js";
 import { SOURCE_MAX_LENGTH } from "../../src/server/audit.js";
 import type { ProjectEntry } from "../../src/server/projectRegistry.js";
 import { ROUTES } from "../../src/server/routes.js";
-import { FILE_PATH_MAX_LENGTH, FILE_PATH_PATTERN_SOURCE } from "../../src/server/validation.js";
+import { FILE_PATH_MAX_LENGTH, FILE_PATH_PATTERN_SOURCE, PROJECT_ID_PATTERN_SOURCE } from "../../src/server/validation.js";
 import {
   SCHEMA_VERSION,
   type FileHaunt,
@@ -45,7 +45,7 @@ describe("docs/openapi.yaml structure", () => {
     const paths = spec["paths"];
     if (!isObject(paths)) throw new Error("paths missing");
     expect(Object.keys(paths).sort()).toEqual([...ROUTES.keys()].sort());
-    expect(Object.keys(paths).sort()).toEqual(["/api/audit", "/exorcise", "/scan", "/state"]);
+    expect(Object.keys(paths).sort()).toEqual(["/api/audit", "/api/projects/remove", "/exorcise", "/scan", "/state"]);
     expect(Object.keys(paths["/api/audit"] as JsonObject)).toContain("post");
     expect(Object.keys(paths["/state"] as JsonObject)).toContain("get");
     expect(Object.keys(paths["/scan"] as JsonObject)).toContain("post");
@@ -117,6 +117,11 @@ describe("server implementation <-> openapi.yaml", () => {
     expect(filePath).toMatchObject({ pattern: FILE_PATH_PATTERN_SOURCE, maxLength: FILE_PATH_MAX_LENGTH, minLength: 1 });
   });
 
+  it("project id validation uses the exact pattern of RemoveProjectRequest", async () => {
+    const props = schemaOf(await loadSpec(), "RemoveProjectRequest")["properties"];
+    expect(isObject(props) ? props["id"] : undefined).toMatchObject({ pattern: PROJECT_ID_PATTERN_SOURCE });
+  });
+
   it("source validation uses the exact length of AuditRequest", async () => {
     const props = schemaOf(await loadSpec(), "AuditRequest")["properties"];
     expect(isObject(props) ? props["source"] : undefined).toMatchObject({ maxLength: SOURCE_MAX_LENGTH, minLength: 1 });
@@ -124,7 +129,7 @@ describe("server implementation <-> openapi.yaml", () => {
 
   it("every operation documents 403, 500 and its success status", async () => {
     const paths = (await loadSpec())["paths"] as JsonObject;
-    const expected = { "/state": ["get", "200"], "/scan": ["post", "200"], "/exorcise": ["post", "201"], "/api/audit": ["post", "201"] } as const;
+    const expected = { "/state": ["get", "200"], "/scan": ["post", "200"], "/exorcise": ["post", "201"], "/api/audit": ["post", "201"], "/api/projects/remove": ["post", "200"] } as const;
     for (const [path, [method, success]] of Object.entries(expected)) {
       const operation = (paths[path] as JsonObject)[method] as JsonObject;
       expect(Object.keys(operation["responses"] as JsonObject)).toEqual(expect.arrayContaining([success, "403", "500"]));

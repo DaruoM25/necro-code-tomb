@@ -2,13 +2,14 @@
 // toggle, the project selector of the Crypt registry and the exhumation modal.
 import { NoDataError, loadState, postExorcise } from "./js/api.js";
 import { loadCryptModule, wireViewToggle } from "./js/cryptSwitch.js";
+import { wireDisinter } from "./js/disinter.js";
 import { attachExorcism } from "./js/exorcism.js";
 import { wireExhume } from "./js/exhume.js";
 import { onLanguageChange } from "./js/i18n.js";
 import { wireLanguageSwitch } from "./js/language.js";
 import { ALL_ZONES, filterFiles, summarize, zonesOf } from "./js/model.js";
 import { wireProjectPicker } from "./js/projectPicker.js";
-import { INTERNAL_ID, fetchRegistry, loadProject, postAudit, upsertEntry } from "./js/projects.js";
+import { INTERNAL_ID, fetchRegistry, loadProject, postAudit, postRemoveProject, upsertEntry } from "./js/projects.js";
 import { renderFatal, renderGrid, renderSource, renderSummary, renderZoneOptions, required } from "./js/view.js";
 
 /** @typedef {import("./js/api.js").ApiOptions} ApiOptions */
@@ -26,6 +27,7 @@ import { renderFatal, renderGrid, renderSource, renderSummary, renderZoneOptions
  * @typedef {object} BootDeps
  * @property {CryptLoader} [loadCrypt]
  * @property {Pick<CryptOptions, "rendererFactory" | "requestFrame" | "cancelFrame" | "reducedMotion">} [crypt]
+ * @property {(message: string) => boolean} [confirm] replaces window.confirm (disinter confirmation)
  */
 
 /** @type {readonly BandId[]} */
@@ -104,6 +106,18 @@ export async function boot(doc, api = {}, deps = {}) {
     renderSummary(doc, summarize(shown.state));
     if (zoneSelect instanceof HTMLSelectElement) renderZoneOptions(zoneSelect, zonesOf(shown.state.files));
   };
+  const disinter = wireDisinter(doc, {
+    enabled: () => live?.source === "daemon",
+    confirm: deps.confirm ?? ((message) => doc.defaultView?.confirm(message) ?? false),
+    remove: (id) => postRemoveProject(id, api),
+    onRemoved: (projects, removedId) => {
+      registry = projects;
+      sessions.delete(removedId);
+      picker.set(registry, INTERNAL_ID);
+      if (live !== null) display(live);
+    },
+    onFailed: (message) => renderFatal(banner, message),
+  });
   /** Shows a project everywhere (header, 2D grid, rebuilt 3D crypt), without reloading the page. */
   /** @param {ShownState} next */
   const display = (next) => {
@@ -111,6 +125,7 @@ export async function boot(doc, api = {}, deps = {}) {
     const key = next.source === "project" ? next.project.id : INTERNAL_ID;
     exorcised = sessions.get(key) ?? /** @type {Map<string, ExorciseOutcome>} */ (new Map());
     sessions.set(key, exorcised);
+    disinter.show(next.source === "project" ? next.project : null);
     renderHeader();
     refresh();
     view.reset();
@@ -165,7 +180,7 @@ export async function boot(doc, api = {}, deps = {}) {
     },
   });
   registry = await fetchRegistry(api);
-  picker.set(registry, INTERNAL_ID);
+  picker.set(registry, INTERNAL_ID, live?.state.repository ?? null);
   // Also mounts the crypt if the user switched to 3D before the state arrived.
   if (live !== null) display(live);
   return { loaded: live, view };

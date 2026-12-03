@@ -87,6 +87,24 @@ export function upsertEntry(list, entry) {
 }
 
 /**
+ * Disinters an audited project (`POST /api/projects/remove`). Never throws.
+ * @param {string} id
+ * @param {ApiOptions} [options]
+ * @returns {Promise<{ ok: true, projects: ProjectEntry[] } | { ok: false, code: string, message: string }>}
+ */
+export async function postRemoveProject(id, options = {}) {
+  const init = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) };
+  try {
+    const url = `${options.daemonUrl ?? DAEMON_URL}/api/projects/remove`;
+    const { status, body } = await requestJson(options.fetchImpl ?? defaultFetch(), url, init, options.timeoutMs ?? REGISTRY_TIMEOUT_MS * 5);
+    if (status === 200 && Array.isArray(body)) return { ok: true, projects: body.filter(isProjectEntry) };
+    return { ok: false, ...errorOf(body, status) };
+  } catch (error) {
+    return { ok: false, code: "NETWORK_ERROR", message: translate({ key: "exorcise.unreachable", params: { detail: describeError(error) } }) };
+  }
+}
+
+/**
  * Asks the daemon to exhume and audit `source` (Git URL or local path). Never throws.
  * @param {string} source
  * @param {ApiOptions} [options]

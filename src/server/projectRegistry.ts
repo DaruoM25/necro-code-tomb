@@ -1,13 +1,14 @@
 /**
  * Crypt registry: audited projects shown by the web project selector. Each audit is
- * interred as `public/data/projects/<name>.necro-state.json`, mirrored as the active
- * `public/data/necro-state.json`, and listed in `public/data/projects.json`.
+ * interred as `public/data/projects/<name>.necro-state.json` and listed in
+ * `public/data/projects.json`; `public/data/necro-state.json` always mirrors the internal project.
  */
-import { readFile, rename, writeFile } from "node:fs/promises";
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isNecroState } from "../engine/stateGuard.js";
 import { writeState } from "../engine/stateExporter.js";
 import type { NecroState } from "../engine/types.js";
+import { HttpError } from "./http.js";
 
 export interface ProjectEntry {
   readonly id: string;
@@ -98,18 +99,45 @@ async function readJson(path: string): Promise<unknown> {
 export async function interProject(publicDir: string, name: string, state: NecroState, now = new Date()): Promise<ProjectEntry> {
   const dataDir = join(publicDir, "data");
   const safeName = projectNameOf(name);
+  // External projects live only under data/projects/: the host project's files are never overwritten.
   const file = `data/projects/${safeName}.necro-state.json`;
   await writeState(join(publicDir, file), state);
-  await writeState(join(dataDir, "necro-state.json"), state);
 
   const registryPath = join(dataDir, "projects.json");
   let list = parseRegistry(await readJson(registryPath));
   const internal = await readJson(join(publicDir, INTERNAL_FILE));
-  if (isNecroState(internal)) list = upsertProject(list, entryOf(INTERNAL_ID, INTERNAL_NAME, INTERNAL_FILE, internal, now));
+  // data/necro-state.json is the default internal project, mirrored from public/necro-state.json.
+  if (isNecroState(internal) && internal.repository === INTERNAL_ID) {
+    await writeState(join(dataDir, "necro-state.json"), internal);
+    list = upsertProject(list, entryOf(INTERNAL_ID, INTERNAL_NAME, INTERNAL_FILE, internal, now));
+  }
   const entry = entryOf(projectIdOf(safeName), safeName.replace(/[_-]+/g, " ").trim(), file, state, now);
-  list = upsertProject(list, entry);
+  await saveRegistry(registryPath, upsertProject(list, entry));
+  return entry;
+}
+
+async function saveRegistry(registryPath: string, list: readonly ProjectEntry[]): Promise<void> {
   const temp = `${registryPath}.${process.pid}.tmp`;
   await writeFile(temp, `${JSON.stringify(list, null, 2)}\n`, "utf8");
   await rename(temp, registryPath);
-  return entry;
+}
+
+/** Only registry state files may ever be deleted. */
+const EXTERNAL_FILE = /^data\/projects\/[A-Za-z0-9._-]+\.necro-state\.json$/;
+
+/**
+ * Disinters an audited project: removes its registry entry and its state file under
+ * data/projects/ (the cloned repository in audited-repos/ is kept). Returns the new list.
+ * The internal project is the sanctum and can never be removed.
+ */
+export async function removeProject(publicDir: string, id: string): Promise<ProjectEntry[]> {
+  if (id === INTERNAL_ID) throw new HttpError(403, "SANCTUM_PROTECTED", "The internal Crypt sanctum cannot be deleted.");
+  const registryPath = join(publicDir, "data", "projects.json");
+  const list = parseRegistry(await readJson(registryPath));
+  const entry = list.find((candidate) => candidate.id === id);
+  if (entry === undefined) throw new HttpError(404, "PROJECT_NOT_FOUND", `No audited project with id ${id}.`);
+  const remaining = list.filter((candidate) => candidate.id !== id);
+  await saveRegistry(registryPath, remaining);
+  if (EXTERNAL_FILE.test(entry.file)) await rm(join(publicDir, entry.file), { force: true });
+  return remaining;
 }

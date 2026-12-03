@@ -76,7 +76,9 @@ html[dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, var(--font); 
 .project-select { max-width: 16rem; }
 .exhume-open { cursor: pointer; border-color: var(--aging); color: var(--aging); }
 .exhume-open:hover:not(:disabled) { background: rgba(249, 115, 22, 0.12); }
-.exhume-open:disabled { opacity: 0.55; cursor: not-allowed; }
+.exhume-open:disabled, .disinter-project:disabled { opacity: 0.55; cursor: not-allowed; }
+.disinter-project { font: inherit; font-size: 0.85rem; cursor: pointer; background: var(--panel); color: var(--cursed); border: 1px solid var(--cursed); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.disinter-project:hover:not(:disabled) { background: rgba(239, 68, 68, 0.12); }
 .exhume { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(3, 4, 8, 0.72); }
 .exhume[hidden] { display: none; }
 .exhume__panel { display: grid; gap: 0.6rem; width: min(32rem, calc(100% - 2rem)); padding: 1.25rem 1.5rem; background: var(--panel); border: 1.5px solid var(--aging); border-radius: 12px; box-shadow: 0 0 28px rgba(249, 115, 22, 0.25); }

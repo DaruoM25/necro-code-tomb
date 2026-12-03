@@ -1,11 +1,13 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { join } from "node:path";
 import { ScanError, scanRepository } from "../engine/scan.js";
 import { writeState } from "../engine/stateExporter.js";
 import { loadState, type AppContext } from "./context.js";
 import { exorcise } from "./exorcise.js";
 import { HttpError, readJsonBody, sendJson } from "./http.js";
 import { INSTALL_ROOT, SOURCE_MAX_LENGTH, runAudit } from "./audit.js";
-import { parseAuditRequest, parseExorciseRequest, parseScanRequest } from "./validation.js";
+import { removeProject } from "./projectRegistry.js";
+import { parseAuditRequest, parseExorciseRequest, parseRemoveProjectRequest, parseScanRequest } from "./validation.js";
 
 /** `cors` holds the CORS headers of a verified local Origin (empty without Origin). */
 export type Handler = (
@@ -54,9 +56,17 @@ const postAudit: Handler = async (ctx, req, res, cors) => {
   sendJson(res, 201, result, cors);
 };
 
+/** POST /api/projects/remove: disinter an audited project (never the internal sanctum). */
+const postRemoveProject: Handler = async (ctx, req, res, cors) => {
+  const id = parseRemoveProjectRequest(await readJsonBody(req, true));
+  const projects = await ctx.lock.run("OPERATION_IN_PROGRESS", () => removeProject(join(ctx.auditRoot ?? INSTALL_ROOT, "public"), id));
+  sendJson(res, 200, projects, cors);
+};
+
 export const ROUTES: ReadonlyMap<string, ReadonlyMap<string, Handler>> = new Map([
   ["/state", new Map([["GET", getState]])],
   ["/scan", new Map([["POST", postScan]])],
   ["/exorcise", new Map([["POST", postExorcise]])],
   ["/api/audit", new Map([["POST", postAudit]])],
+  ["/api/projects/remove", new Map([["POST", postRemoveProject]])],
 ]);

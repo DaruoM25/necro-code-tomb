@@ -74,7 +74,10 @@ function createHandler(ctx: AppContext, onError: (error: unknown) => void) {
       } catch (error) {
         if (res.headersSent) return;
         if (error instanceof HttpError) {
-          const cors = error.status === 403 ? {} : corsHeaders(origin);
+          // Rejected hosts and origins never get CORS headers; other refusals (e.g. the
+          // protected sanctum) must stay readable by the local dashboard.
+          const rejected = error.code === "FORBIDDEN_HOST" || error.code === "FORBIDDEN_ORIGIN";
+          const cors = rejected ? {} : corsHeaders(origin);
           sendJson(res, error.status, { code: error.code, message: error.message }, cors);
           return;
         }

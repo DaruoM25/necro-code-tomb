@@ -56,7 +56,15 @@ describe("interProject", () => {
   });
   afterEach(async () => removeDir(pub));
 
-  it("writes the project file, the active copy and a registry led by the internal project", async () => {
+  it("never lets an external project take the place of the internal one", async () => {
+    await writeFile(join(pub, "necro-state.json"), JSON.stringify(stateOf("Ledger-hub-web")));
+    await interProject(pub, "chalk", stateOf("chalk"), NOW);
+    const registry = parseRegistry(JSON.parse(await readFile(join(pub, "data", "projects.json"), "utf8")));
+    expect(registry.map((p) => p.id)).toEqual(["chalk"]);
+    await expect(readFile(join(pub, "data", "necro-state.json"), "utf8")).rejects.toThrow();
+  });
+
+  it("writes the project file only under data/projects/, mirrors the internal project and leads the registry with it", async () => {
     await writeFile(join(pub, "necro-state.json"), JSON.stringify(stateOf("necro-code-tomb")));
     const entry = await interProject(pub, "H0_Hack_the_Zero_Stack", stateOf("H0"), NOW);
     expect(entry).toEqual({
@@ -69,7 +77,7 @@ describe("interProject", () => {
       updatedAt: NOW.toISOString(),
     });
     expect(JSON.parse(await readFile(join(pub, entry.file), "utf8"))).toEqual(stateOf("H0"));
-    expect(JSON.parse(await readFile(join(pub, "data", "necro-state.json"), "utf8"))).toEqual(stateOf("H0"));
+    expect(JSON.parse(await readFile(join(pub, "data", "necro-state.json"), "utf8"))).toEqual(stateOf("necro-code-tomb"));
     const registry = parseRegistry(JSON.parse(await readFile(join(pub, "data", "projects.json"), "utf8")));
     expect(registry.map((p) => [p.id, p.file])).toEqual([
       [INTERNAL_ID, "necro-state.json"],
