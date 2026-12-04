@@ -45,13 +45,16 @@ async function dispatch(
 ): Promise<void> {
   const pathname = new URL(req.url ?? "/", `http://${HOST}`).pathname;
   const methods = ROUTES.get(pathname);
-  if (methods === undefined) throw new HttpError(404, "ROUTE_NOT_FOUND", `No route for ${pathname}.`);
   const method = req.method ?? "GET";
   if (method === "OPTIONS") {
-    res.writeHead(204, { Allow: [...methods.keys(), "OPTIONS"].join(", "), ...cors });
+    // Preflights always succeed for local origins, even on an unknown path: the browser then
+    // sends the real request and the dashboard can read its explicit 404 ROUTE_NOT_FOUND
+    // (e.g. a daemon started before an upgrade) instead of an opaque network error.
+    res.writeHead(204, { Allow: [...(methods?.keys() ?? []), "OPTIONS"].join(", "), ...cors });
     res.end();
     return;
   }
+  if (methods === undefined) throw new HttpError(404, "ROUTE_NOT_FOUND", `No route for ${pathname}.`);
   const handler = methods.get(method);
   if (handler === undefined) {
     throw new HttpError(405, "METHOD_NOT_ALLOWED", `${method} is not allowed on ${pathname}.`);

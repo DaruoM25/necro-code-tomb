@@ -30,6 +30,7 @@ export const EN = Object.freeze({
   "reason.unreachable": "daemon unreachable ({detail})",
   "reason.timeout": "timed out",
   "exorcise.unreachable": "Daemon unreachable ({detail}).",
+  "daemon.outdated": "The daemon runs an older version that does not know this action: restart npm run server.",
   "reason.empty": "the daemon has no state yet (run a scan)",
   "reason.unexpected": "unexpected daemon response (HTTP {status})",
   "fatal.noData": "No data available: {reason}, and necro-state.json is {problem}.",

@@ -127,6 +127,8 @@ function isExorciseResult(body) {
 export function errorOf(body, status) {
   const record = typeof body === "object" && body !== null ? /** @type {Record<string, unknown>} */ (body) : {};
   const code = typeof record["code"] === "string" ? record["code"] : `HTTP_${status}`;
+  // A daemon started before an upgrade does not know the newer routes: say how to fix it.
+  if (code === "ROUTE_NOT_FOUND") return { code, message: translate({ key: "daemon.outdated" }) };
   const message = typeof record["message"] === "string" ? record["message"] : "Réponse inattendue du démon.";
   return { code, message };
 }

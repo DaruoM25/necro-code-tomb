@@ -72,6 +72,29 @@ describe("RPC server: network and request hardening", () => {
     expect(res.headers["allow"]).toBe("POST, OPTIONS");
   });
 
+  it.each(["/api/exorcisms/run", "/api/audit", "/api/projects/remove"])("answers the CORS preflight of %s with 204 and readable CORS headers", async (path) => {
+    const res = await http(running.port, path, {
+      method: "OPTIONS",
+      headers: { Origin: "http://localhost:5173", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type" },
+    });
+    expect(res.status).toBe(204);
+    expect(res.headers["access-control-allow-origin"]).toBe("http://localhost:5173");
+    expect(res.headers["access-control-allow-methods"]).toBe("GET, POST, OPTIONS");
+    expect(res.headers["access-control-allow-headers"]).toBe("Content-Type");
+    expect(res.headers["allow"]).toBe("POST, OPTIONS");
+  });
+
+  it("a preflight on an unknown path succeeds, so the browser can read the real 404 (outdated daemon)", async () => {
+    const preflight = await http(running.port, "/api/future", { method: "OPTIONS", headers: { Origin: "http://127.0.0.1:5173", "Access-Control-Request-Method": "POST" } });
+    expect([preflight.status, preflight.headers["allow"], preflight.headers["access-control-allow-origin"]]).toEqual([204, "OPTIONS", "http://127.0.0.1:5173"]);
+    const real = await http(running.port, "/api/future", { method: "POST", headers: { Origin: "http://127.0.0.1:5173" } });
+    expect(real.status).toBe(404);
+    expect(real.headers["access-control-allow-origin"]).toBe("http://127.0.0.1:5173");
+    expectError(real.json, "ROUTE_NOT_FOUND");
+    const foreign = await http(running.port, "/api/future", { method: "OPTIONS", headers: { Origin: "https://evil.example" } });
+    expect([foreign.status, foreign.headers["access-control-allow-origin"]]).toEqual([403, undefined]);
+  });
+
   it("404 ROUTE_NOT_FOUND for unknown paths, 405 for wrong methods", async () => {
     const unknown = await http(running.port, "/admin");
     expect(unknown.status).toBe(404);

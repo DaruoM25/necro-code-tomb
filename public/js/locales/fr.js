@@ -30,6 +30,7 @@ export const FR = Object.freeze({
   "reason.unreachable": "démon injoignable ({detail})",
   "reason.timeout": "délai dépassé",
   "exorcise.unreachable": "Démon injoignable ({detail}).",
+  "daemon.outdated": "Le démon tourne avec une version antérieure qui ne connaît pas cette action : relancez npm run server.",
   "reason.empty": "le démon n'a pas encore d'état (lancez un scan)",
   "reason.unexpected": "réponse inattendue du démon (HTTP {status})",
   "fatal.noData": "Aucune donnée disponible : {reason}, et necro-state.json est {problem}.",

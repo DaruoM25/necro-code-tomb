@@ -88,6 +88,22 @@ describe("exorcism of an audited project", () => {
     expect(required(doc, "#source-banner").textContent).toContain("lecture seule");
   });
 
+  it("explains an outdated daemon instead of a vague failure", async () => {
+    const old = backend(() => jsonResponse(404, { code: "ROUTE_NOT_FOUND", message: "No route for /api/exorcisms/run." }));
+    expect(await postProjectExorcise(PROJECT.id, CREATED.filePath, { fetchImpl: old.fetchImpl })).toEqual({
+      ok: false,
+      code: "ROUTE_NOT_FOUND",
+      message: "Le démon tourne avec une version antérieure qui ne connaît pas cette action : relancez npm run server.",
+    });
+  });
+
+  it("calls the daemon at 127.0.0.1:3030 whatever the dashboard origin", async () => {
+    const urls: string[] = [];
+    const spy: FetchLike = (url) => (urls.push(url), Promise.resolve(jsonResponse(201, CREATED)));
+    await postProjectExorcise(PROJECT.id, CREATED.filePath, { fetchImpl: spy });
+    expect(urls).toEqual(["http://127.0.0.1:3030/api/exorcisms/run"]);
+  });
+
   it("postProjectExorcise maps success, refusal and network failure", async () => {
     expect(await postProjectExorcise(PROJECT.id, CREATED.filePath, { fetchImpl: backend(() => jsonResponse(201, CREATED)).fetchImpl })).toEqual({
       ok: true, filePath: CREATED.filePath, branch: CREATED.branch, specDir: CREATED.specDir,

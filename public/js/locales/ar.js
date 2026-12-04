@@ -30,6 +30,7 @@ export const AR = Object.freeze({
   "reason.unreachable": "تعذّر الوصول إلى الخادم ({detail})",
   "reason.timeout": "انتهت المهلة",
   "exorcise.unreachable": "تعذّر الوصول إلى الخادم ({detail}).",
+  "daemon.outdated": "يعمل الخادم بإصدار أقدم لا يعرف هذا الإجراء: أعد تشغيل npm run server.",
   "reason.empty": "لا توجد حالة لدى الخادم بعد (شغّل فحصًا)",
   "reason.unexpected": "استجابة غير متوقعة من الخادم (HTTP {status})",
   "fatal.noData": "لا توجد بيانات متاحة: {reason}، والملف necro-state.json {problem}.",
