@@ -99,6 +99,6 @@ export async function runAudit(root: string, raw: string): Promise<AuditResult> 
     if (error instanceof ScanError) throw invalid(error.message);
     throw error;
   }
-  const project = await interProject(join(root, "public"), target.name, state);
+  const project = await interProject(join(root, "public"), target.name, state, new Date(), target.dir);
   return { project, state };
 }

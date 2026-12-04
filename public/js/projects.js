@@ -1,6 +1,6 @@
 // Crypt registry on the dashboard side: the audited projects (data/projects.json), their
 // states, and the exhumation of a new project through the daemon (POST /api/audit).
-import { DAEMON_URL, defaultFetch, describeError, errorOf, requestJson } from "./api.js";
+import { DAEMON_URL, EXORCISE_TIMEOUT_MS, defaultFetch, describeError, errorOf, requestJson } from "./api.js";
 import { translate } from "./i18n.js";
 import { isTombState } from "./model.js";
 
@@ -84,6 +84,28 @@ export async function loadProject(project, options = {}) {
  */
 export function upsertEntry(list, entry) {
   return list.some((p) => p.id === entry.id) ? list.map((p) => (p.id === entry.id ? entry : p)) : [...list, entry];
+}
+
+/**
+ * Exorcism ritual on a file of an audited project, inside that project's own repository
+ * (`POST /api/exorcisms/run`). Never throws: failures are returned.
+ * @param {string} projectId
+ * @param {string} filePath
+ * @param {ApiOptions} [options]
+ * @returns {Promise<import("./api.js").ExorciseOutcome>}
+ */
+export async function postProjectExorcise(projectId, filePath, options = {}) {
+  const init = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ projectId, filePath }) };
+  try {
+    const url = `${options.daemonUrl ?? DAEMON_URL}/api/exorcisms/run`;
+    const { status, body } = await requestJson(options.fetchImpl ?? defaultFetch(), url, init, options.timeoutMs ?? EXORCISE_TIMEOUT_MS);
+    const record = typeof body === "object" && body !== null ? /** @type {Record<string, unknown>} */ (body) : {};
+    const { branch, specDir } = record;
+    if (status === 201 && record["filePath"] === filePath && typeof branch === "string" && typeof specDir === "string") return { ok: true, filePath, branch, specDir };
+    return { ok: false, ...errorOf(body, status) };
+  } catch (error) {
+    return { ok: false, code: "NETWORK_ERROR", message: translate({ key: "exorcise.unreachable", params: { detail: describeError(error) } }) };
+  }
 }
 
 /**

@@ -52,6 +52,13 @@ export function parseRemoveProjectRequest(body: unknown): string {
   return id;
 }
 
+/** Validates `ProjectExorciseRequest`: a registry id and a scanned file of that project. */
+export function parseProjectExorciseRequest(body: unknown): { projectId: string; filePath: string } {
+  const { projectId, filePath } = strictObject(body, ["projectId", "filePath"]);
+  if (typeof projectId !== "string" || !PROJECT_ID_PATTERN.test(projectId)) throw invalid("projectId must be a registry id (lowercase letters, digits, dashes).");
+  return { projectId, filePath: parseExorciseRequest({ filePath }) };
+}
+
 /** Validates `ExorciseRequest`; returns the repository-relative POSIX path. */
 export function parseExorciseRequest(body: unknown): string {
   const { filePath } = strictObject(body, ["filePath"]);

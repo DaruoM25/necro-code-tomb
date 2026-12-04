@@ -9,7 +9,7 @@ import { onLanguageChange } from "./js/i18n.js";
 import { wireLanguageSwitch } from "./js/language.js";
 import { ALL_ZONES, filterFiles, summarize, zonesOf } from "./js/model.js";
 import { wireProjectPicker } from "./js/projectPicker.js";
-import { INTERNAL_ID, fetchRegistry, loadProject, postAudit, postRemoveProject, upsertEntry } from "./js/projects.js";
+import { INTERNAL_ID, fetchRegistry, loadProject, postAudit, postProjectExorcise, postRemoveProject, upsertEntry } from "./js/projects.js";
 import { renderFatal, renderGrid, renderSource, renderSummary, renderZoneOptions, required } from "./js/view.js";
 
 /** @typedef {import("./js/api.js").ApiOptions} ApiOptions */
@@ -70,10 +70,11 @@ export async function boot(doc, api = {}, deps = {}) {
   let live = null;
   /** @type {ProjectEntry[]} */
   let registry = [];
+  /** Audited projects are exorcised inside their own repository. */
   /** @param {string} filePath */
-  const exorcise = (filePath) => postExorcise(filePath, api);
-  /** Exorcisms only run on the daemon's own repository. */
-  const canExorcise = () => shown?.source === "daemon";
+  const exorcise = (filePath) => (shown?.source === "project" ? postProjectExorcise(shown.project.id, filePath, api) : postExorcise(filePath, api));
+  /** Every project can be exorcised while the daemon is online (never from the offline snapshot). */
+  const canExorcise = () => live?.source === "daemon" && shown !== null && shown.source !== "fallback";
 
   const view = wireViewToggle(doc, {
     load: deps.loadCrypt ?? loadCryptModule,
@@ -102,7 +103,7 @@ export async function boot(doc, api = {}, deps = {}) {
   };
   const renderHeader = () => {
     if (shown === null) return;
-    renderSource(banner, shown);
+    renderSource(banner, shown, live?.source === "daemon");
     renderSummary(doc, summarize(shown.state));
     if (zoneSelect instanceof HTMLSelectElement) renderZoneOptions(zoneSelect, zonesOf(shown.state.files));
   };

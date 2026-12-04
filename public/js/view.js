@@ -26,15 +26,16 @@ export function required(root, selector) {
 /**
  * @param {HTMLElement} banner
  * @param {import("./api.js").ShownState} loaded
+ * @param {boolean} [daemonOnline] an audited project can be exorcised while the daemon is online
  */
-export function renderSource(banner, loaded) {
+export function renderSource(banner, loaded, daemonOnline = false) {
   banner.removeAttribute("data-i18n");
   banner.dataset["source"] = loaded.source;
   banner.textContent =
     loaded.source === "daemon"
       ? t("banner.daemon")
       : loaded.source === "project"
-        ? t("banner.project", { name: loaded.project.name })
+        ? t(daemonOnline ? "banner.projectLive" : "banner.project", { name: loaded.project.name })
         : t("banner.fallback", { reason: translate(loaded.reason) });
 }
 

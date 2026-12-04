@@ -223,6 +223,58 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "500":
           $ref: "#/components/responses/InternalError"
+  /api/exorcisms/run:
+    post:
+      tags: [Exorcism]
+      operationId: exorciseProject
+      summary: Run the exorcism ritual on a file of any registry project
+      description: |
+        Same ritual as `POST /exorcise`, aimed at the project `projectId` of
+        `public/data/projects.json`: the branch `exorcism/<slug>` and the spec
+        `.kiro/specs/<slug>/` (target.json, requirements.md) are created inside
+        that project's own Git repository, from its registry state file. The
+        project folder is the one recorded at audit time (kept server-side, never
+        published). `necro-code-tomb` targets the daemon's repository. The
+        project folder must be the root of its own Git repository and its
+        working tree must be clean. No commit and no push are performed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectExorciseRequest"
+            example:
+              projectId: ledger-hub-web
+              filePath: src/app/page.tsx
+      responses:
+        "201":
+          description: Branch created and ritual started in the project's repository.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectExorciseResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          description: Unknown project (`PROJECT_NOT_FOUND`) or file not in its state (`FILE_NOT_FOUND`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: |
+            Conflict: `BRANCH_CONFLICT`, `DIRTY_WORKING_TREE`, `NO_COMMIT`,
+            `OPERATION_IN_PROGRESS`, `PROJECT_PATH_UNKNOWN` (audit the project
+            again), `NOT_A_REPOSITORY` or `NOT_REPOSITORY_ROOT` (the folder sits
+            inside another repository).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /api/projects/remove:
     post:
       tags: [Audit]
@@ -377,6 +429,37 @@ components:
           $ref: "#/components/schemas/ProjectEntry"
         state:
           $ref: "#/components/schemas/NecroState"
+    ProjectExorciseRequest:
+      type: object
+      required: [projectId, filePath]
+      additionalProperties: false
+      properties:
+        projectId:
+          type: string
+          pattern: "^[a-z0-9-]{1,100}$"
+          examples: [ledger-hub-web]
+        filePath:
+          type: string
+          minLength: 1
+          maxLength: 1024
+          pattern: '^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\.\.(?:/|$)).+$'
+          examples: [src/app/page.tsx]
+    ProjectExorciseResult:
+      type: object
+      required: [projectId, filePath, branch, specDir]
+      additionalProperties: false
+      properties:
+        projectId:
+          type: string
+        filePath:
+          type: string
+        branch:
+          type: string
+          examples: [exorcism/src-app-page-tsx]
+        specDir:
+          type: string
+          description: Kiro spec directory, relative to the project's repository root.
+          examples: [.kiro/specs/src-app-page-tsx]
     RemoveProjectRequest:
       type: object
       required: [id]

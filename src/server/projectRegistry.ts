@@ -4,7 +4,8 @@
  * `public/data/projects.json`; `public/data/necro-state.json` always mirrors the internal project.
  */
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { forgetProjectPath, rememberProjectPath } from "./projectPaths.js";
 import { isNecroState } from "../engine/stateGuard.js";
 import { writeState } from "../engine/stateExporter.js";
 import type { NecroState } from "../engine/types.js";
@@ -96,7 +97,7 @@ async function readJson(path: string): Promise<unknown> {
  * Inters an audited state in the registry under `publicDir` and returns its entry.
  * The internal project entry is refreshed from `publicDir/necro-state.json` when present.
  */
-export async function interProject(publicDir: string, name: string, state: NecroState, now = new Date()): Promise<ProjectEntry> {
+export async function interProject(publicDir: string, name: string, state: NecroState, now = new Date(), sourceDir?: string): Promise<ProjectEntry> {
   const dataDir = join(publicDir, "data");
   const safeName = projectNameOf(name);
   // External projects live only under data/projects/: the host project's files are never overwritten.
@@ -113,7 +114,14 @@ export async function interProject(publicDir: string, name: string, state: Necro
   }
   const entry = entryOf(projectIdOf(safeName), safeName.replace(/[_-]+/g, " ").trim(), file, state, now);
   await saveRegistry(registryPath, upsertProject(list, entry));
+  // The project's folder, for exorcisms in its own repository (kept outside public/).
+  if (sourceDir !== undefined) await rememberProjectPath(dirname(publicDir), entry.id, sourceDir);
   return entry;
+}
+
+/** The audited projects of the registry under `publicDir` (empty when missing). */
+export async function readRegistry(publicDir: string): Promise<ProjectEntry[]> {
+  return parseRegistry(await readJson(join(publicDir, "data", "projects.json")));
 }
 
 async function saveRegistry(registryPath: string, list: readonly ProjectEntry[]): Promise<void> {
@@ -139,5 +147,6 @@ export async function removeProject(publicDir: string, id: string): Promise<Proj
   const remaining = list.filter((candidate) => candidate.id !== id);
   await saveRegistry(registryPath, remaining);
   if (EXTERNAL_FILE.test(entry.file)) await rm(join(publicDir, entry.file), { force: true });
+  await forgetProjectPath(dirname(publicDir), id);
   return remaining;
 }

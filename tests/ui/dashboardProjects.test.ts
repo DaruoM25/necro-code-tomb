@@ -87,8 +87,9 @@ describe("project selector", () => {
     expect(cards(doc).map((c) => c.dataset["path"])).toEqual(["source/index.js", "source/vendor.js", "test/a.js"]);
     expect([required(doc, "#repository").textContent, required(doc, "#total-score").textContent]).toEqual(["chalk", "39"]);
     expect(required(doc, "#source-banner").dataset["source"]).toBe("project");
+    expect(required(doc, "#source-banner").textContent).toBe("Projet audité chalk : exorcismes actifs dans son propre dépôt Git.");
     const button = cards(doc)[0]?.querySelector("button");
-    expect(button?.disabled).toBe(true);
+    expect(button?.disabled).toBe(false);
     await choose(INTERNAL_ID);
     expect(cards(doc).map((c) => c.dataset["path"])).toEqual(["src/cursed.ts", "lib/ok.ts"]);
     expect(required(doc, "#source-banner").dataset["source"]).toBe("daemon");

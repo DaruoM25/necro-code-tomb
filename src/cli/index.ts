@@ -20,7 +20,7 @@ Usage:
 Commands:
   scan          Compute the Haunt Score and write necro-state.json
   check-staged  Audit staged changes; exit 0 = OK, 1 = blocked or gate error
-  inter         Add a report to the Crypt registry: necro inter <report.json> [--name <project>]
+  inter         Add a report to the Crypt registry: necro inter <report.json> [--name <project>] [--path <project dir>]
 
 Options:
   --out    Output file (default: ${DEFAULT_OUT})
@@ -48,11 +48,12 @@ async function runCheckStaged(target: string): Promise<number> {
 }
 
 /** Inters an audit report in the Crypt registry of this installation (public/data/). */
-async function runInter(report: string | undefined, name: string | undefined): Promise<number> {
+async function runInter(report: string | undefined, name: string | undefined, path: string | undefined): Promise<number> {
   if (report === undefined) throw new UsageError("inter needs the path of a necro-state.json report.");
   const state: unknown = JSON.parse(await readFile(report, "utf8"));
   if (!isNecroState(state)) throw new UsageError(`${report} is not a valid necro-state.json.`);
-  const entry = await interProject(join(INSTALL_ROOT, "public"), name ?? state.repository, state);
+  // --path: the project's folder, so the Crypt can run exorcisms inside its own repository.
+  const entry = await interProject(join(INSTALL_ROOT, "public"), name ?? state.repository, state, new Date(), path === undefined ? undefined : resolve(path));
   process.stdout.write(`${JSON.stringify(entry)}\n`);
   return 0;
 }
@@ -75,6 +76,7 @@ async function run(argv: readonly string[]): Promise<number> {
       out: { type: "string", default: DEFAULT_OUT },
       "as-of": { type: "string" },
       name: { type: "string" },
+      path: { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
   });
@@ -84,7 +86,7 @@ async function run(argv: readonly string[]): Promise<number> {
     return values.help ? 0 : 2;
   }
   if (command === "check-staged") return runCheckStaged(target);
-  if (command === "inter") return runInter(positionals[1], values.name);
+  if (command === "inter") return runInter(positionals[1], values.name, values.path);
   if (command !== "scan") throw new UsageError(`Unknown command: ${command}`);
 
   const state = await scanRepository(target, parseAsOf(values["as-of"]));

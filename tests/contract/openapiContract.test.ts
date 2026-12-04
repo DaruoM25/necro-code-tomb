@@ -45,7 +45,7 @@ describe("docs/openapi.yaml structure", () => {
     const paths = spec["paths"];
     if (!isObject(paths)) throw new Error("paths missing");
     expect(Object.keys(paths).sort()).toEqual([...ROUTES.keys()].sort());
-    expect(Object.keys(paths).sort()).toEqual(["/api/audit", "/api/projects/remove", "/exorcise", "/scan", "/state"]);
+    expect(Object.keys(paths).sort()).toEqual(["/api/audit", "/api/exorcisms/run", "/api/projects/remove", "/exorcise", "/scan", "/state"]);
     expect(Object.keys(paths["/api/audit"] as JsonObject)).toContain("post");
     expect(Object.keys(paths["/state"] as JsonObject)).toContain("get");
     expect(Object.keys(paths["/scan"] as JsonObject)).toContain("post");
@@ -117,9 +117,13 @@ describe("server implementation <-> openapi.yaml", () => {
     expect(filePath).toMatchObject({ pattern: FILE_PATH_PATTERN_SOURCE, maxLength: FILE_PATH_MAX_LENGTH, minLength: 1 });
   });
 
-  it("project id validation uses the exact pattern of RemoveProjectRequest", async () => {
-    const props = schemaOf(await loadSpec(), "RemoveProjectRequest")["properties"];
-    expect(isObject(props) ? props["id"] : undefined).toMatchObject({ pattern: PROJECT_ID_PATTERN_SOURCE });
+  it("project id validation uses the exact pattern of RemoveProjectRequest and ProjectExorciseRequest", async () => {
+    const spec = await loadSpec();
+    const remove = schemaOf(spec, "RemoveProjectRequest")["properties"];
+    expect(isObject(remove) ? remove["id"] : undefined).toMatchObject({ pattern: PROJECT_ID_PATTERN_SOURCE });
+    const run = schemaOf(spec, "ProjectExorciseRequest")["properties"];
+    expect(isObject(run) ? run["projectId"] : undefined).toMatchObject({ pattern: PROJECT_ID_PATTERN_SOURCE });
+    expect(isObject(run) ? run["filePath"] : undefined).toMatchObject({ pattern: FILE_PATH_PATTERN_SOURCE, maxLength: FILE_PATH_MAX_LENGTH });
   });
 
   it("source validation uses the exact length of AuditRequest", async () => {
@@ -129,7 +133,7 @@ describe("server implementation <-> openapi.yaml", () => {
 
   it("every operation documents 403, 500 and its success status", async () => {
     const paths = (await loadSpec())["paths"] as JsonObject;
-    const expected = { "/state": ["get", "200"], "/scan": ["post", "200"], "/exorcise": ["post", "201"], "/api/audit": ["post", "201"], "/api/projects/remove": ["post", "200"] } as const;
+    const expected = { "/state": ["get", "200"], "/scan": ["post", "200"], "/exorcise": ["post", "201"], "/api/audit": ["post", "201"], "/api/projects/remove": ["post", "200"], "/api/exorcisms/run": ["post", "201"] } as const;
     for (const [path, [method, success]] of Object.entries(expected)) {
       const operation = (paths[path] as JsonObject)[method] as JsonObject;
       expect(Object.keys(operation["responses"] as JsonObject)).toEqual(expect.arrayContaining([success, "403", "500"]));

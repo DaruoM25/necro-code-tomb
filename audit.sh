@@ -98,7 +98,7 @@ audit_dir() {
       ;;
   esac
   # Writes public/data/projects/<name>.necro-state.json, public/data/necro-state.json and public/data/projects.json.
-  (cd "$ROOT" && node dist/cli/index.js inter "$report" --name "$2" >/dev/null) || { fail "the interment failed"; return 1; }
+  (cd "$ROOT" && node dist/cli/index.js inter "$report" --name "$2" --path "$dir" >/dev/null) || { fail "the interment failed"; return 1; }
   echo
   echo "The project has been successfully interred in the Crypt!"
   echo "Inspect the tombstones on http://127.0.0.1:5173 (pick it in the project selector)"

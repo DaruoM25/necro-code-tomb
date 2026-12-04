@@ -6,8 +6,9 @@ import { loadState, type AppContext } from "./context.js";
 import { exorcise } from "./exorcise.js";
 import { HttpError, readJsonBody, sendJson } from "./http.js";
 import { INSTALL_ROOT, SOURCE_MAX_LENGTH, runAudit } from "./audit.js";
+import { exorciseProject } from "./projectExorcise.js";
 import { removeProject } from "./projectRegistry.js";
-import { parseAuditRequest, parseExorciseRequest, parseRemoveProjectRequest, parseScanRequest } from "./validation.js";
+import { parseAuditRequest, parseExorciseRequest, parseProjectExorciseRequest, parseRemoveProjectRequest, parseScanRequest } from "./validation.js";
 
 /** `cors` holds the CORS headers of a verified local Origin (empty without Origin). */
 export type Handler = (
@@ -63,10 +64,18 @@ const postRemoveProject: Handler = async (ctx, req, res, cors) => {
   sendJson(res, 200, projects, cors);
 };
 
+/** POST /api/exorcisms/run: the ritual on any registry project, inside that project's repository. */
+const postProjectExorcise: Handler = async (ctx, req, res, cors) => {
+  const { projectId, filePath } = parseProjectExorciseRequest(await readJsonBody(req, true));
+  const result = await ctx.lock.run("OPERATION_IN_PROGRESS", () => exorciseProject(ctx, ctx.auditRoot ?? INSTALL_ROOT, projectId, filePath));
+  sendJson(res, 201, result, cors);
+};
+
 export const ROUTES: ReadonlyMap<string, ReadonlyMap<string, Handler>> = new Map([
   ["/state", new Map([["GET", getState]])],
   ["/scan", new Map([["POST", postScan]])],
   ["/exorcise", new Map([["POST", postExorcise]])],
   ["/api/audit", new Map([["POST", postAudit]])],
   ["/api/projects/remove", new Map([["POST", postRemoveProject]])],
+  ["/api/exorcisms/run", new Map([["POST", postProjectExorcise]])],
 ]);

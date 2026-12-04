@@ -94,7 +94,7 @@ function Invoke-Audit([string]$Dir, [string]$Name) {
   Push-Location $Root
   try {
     # Writes public/data/projects/<name>.necro-state.json, public/data/necro-state.json and public/data/projects.json.
-    node dist/cli/index.js inter $report --name $Name | Out-Null
+    node dist/cli/index.js inter $report --name $Name --path $resolved | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "The interment failed (exit code $LASTEXITCODE)." }
   } finally {
     Pop-Location
