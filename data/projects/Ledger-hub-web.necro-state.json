@@ -1,0 +1,3584 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-09-14T12:57:35.000Z",
+  "repository": "Ledger-hub-web",
+  "totalScore": 36,
+  "summary": {
+    "fileCount": 210,
+    "totalLines": 30225,
+    "untestedCount": 159,
+    "maxScore": 61
+  },
+  "files": [
+    {
+      "path": ".features-gen/e2e/features/functional-parity.feature.spec.js",
+      "score": 29,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.09,
+      "functionCount": 11,
+      "lines": 69,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/prompt-03-ux.feature.spec.js",
+      "score": 29,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 37,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/theme.feature.spec.js",
+      "score": 28,
+      "daysInactive": 16,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 24,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-04-clients-settings.feature.spec.js",
+      "score": 29,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.11,
+      "functionCount": 9,
+      "lines": 57,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.200646879756469,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-05-credit-notes.feature.spec.js",
+      "score": 29,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.11,
+      "functionCount": 9,
+      "lines": 53,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.191917174023338,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-06-facturx-export.feature.spec.js",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 38,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1864488203957384,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-07-dgfip-lifecycle.feature.spec.js",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 35,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1811263318112633,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-08-ereporting.feature.spec.js",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 34,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1769279553526126,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-09-directory.feature.spec.js",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 36,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.14919932775241,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-10-credit-notes.feature.spec.js",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.17,
+      "functionCount": 6,
+      "lines": 32,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-11-client-combobox.feature.spec.js",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 44,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-12-dashboard-quotes.feature.spec.js",
+      "score": 29,
+      "daysInactive": 14,
+      "maxCC": 2,
+      "avgCC": 1.17,
+      "functionCount": 6,
+      "lines": 29,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.9532819634703196,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-13-ppf-statuses.feature.spec.js",
+      "score": 29,
+      "daysInactive": 14,
+      "maxCC": 2,
+      "avgCC": 1.17,
+      "functionCount": 6,
+      "lines": 34,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.9427717529173008,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-14-invoice-pdf-preview.feature.spec.js",
+      "score": 28,
+      "daysInactive": 13,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 27,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8983114535768644,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-15-notion-mode.feature.spec.js",
+      "score": 28,
+      "daysInactive": 13,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 28,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8835790842212077,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-16-b2b-penalties.feature.spec.js",
+      "score": 28,
+      "daysInactive": 13,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 31,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8835790842212077,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-17-audit-trail.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 28,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7699280187721969,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-18-bank-reconciliation.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 30,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.760185185185185,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-19-command-palette.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 29,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7537623668188735,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-20-integrations-hub.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 27,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7417728944698123,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-21-siret-smart-registration.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 27,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7266282978183662,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-22-accounting-export-modal.feature.spec.js",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 31,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.6663416412988332,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-23-invoice-canvas-mode.feature.spec.js",
+      "score": 27,
+      "daysInactive": 11,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 33,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.6147323693556572,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-24-compliance-panel-facturx-2026.feature.spec.js",
+      "score": 27,
+      "daysInactive": 10,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 37,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": ".features-gen/e2e/features/us-25-theme-toggle-dark-light.feature.spec.js",
+      "score": 27,
+      "daysInactive": 10,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 27,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/helpers/auth.ts",
+      "score": 43,
+      "daysInactive": 1,
+      "maxCC": 10,
+      "avgCC": 10,
+      "functionCount": 1,
+      "lines": 72,
+      "commitCount": 4,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 50,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/functional-parity.steps.ts",
+      "score": 33,
+      "daysInactive": 16,
+      "maxCC": 4,
+      "avgCC": 1.55,
+      "functionCount": 31,
+      "lines": 208,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.206678082191781,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/prompt-03-ux.steps.ts",
+      "score": 33,
+      "daysInactive": 16,
+      "maxCC": 4,
+      "avgCC": 1.41,
+      "functionCount": 17,
+      "lines": 100,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/theme.steps.ts",
+      "score": 28,
+      "daysInactive": 16,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 4,
+      "lines": 39,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.22306728817859,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-04-clients-settings.steps.ts",
+      "score": 47,
+      "daysInactive": 16,
+      "maxCC": 12,
+      "avgCC": 1.95,
+      "functionCount": 19,
+      "lines": 154,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.200646879756469,
+        "complexity": 60,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-05-credit-notes.steps.ts",
+      "score": 29,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.06,
+      "functionCount": 18,
+      "lines": 118,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.191917174023338,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-06-facturx-export.steps.ts",
+      "score": 33,
+      "daysInactive": 15,
+      "maxCC": 4,
+      "avgCC": 1.42,
+      "functionCount": 12,
+      "lines": 105,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1864488203957384,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-07-dgfip-lifecycle.steps.ts",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 62,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1811263318112633,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-08-ereporting.steps.ts",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.1769279553526126,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-09-directory.steps.ts",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.11,
+      "functionCount": 9,
+      "lines": 69,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.14919932775241,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-10-credit-notes.steps.ts",
+      "score": 29,
+      "daysInactive": 14,
+      "maxCC": 2,
+      "avgCC": 1.2,
+      "functionCount": 10,
+      "lines": 75,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.0277936326737698,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-11-client-combobox.steps.ts",
+      "score": 29,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 1.12,
+      "functionCount": 17,
+      "lines": 124,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.073330479452055,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-12-dashboard-quotes.steps.ts",
+      "score": 29,
+      "daysInactive": 14,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 51,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.9532819634703196,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-13-ppf-statuses.steps.ts",
+      "score": 29,
+      "daysInactive": 14,
+      "maxCC": 2,
+      "avgCC": 1.09,
+      "functionCount": 11,
+      "lines": 87,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.9427717529173008,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-14-invoice-pdf-preview.steps.ts",
+      "score": 29,
+      "daysInactive": 13,
+      "maxCC": 2,
+      "avgCC": 1.3,
+      "functionCount": 10,
+      "lines": 96,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8983114535768644,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-15-notion-mode.steps.ts",
+      "score": 31,
+      "daysInactive": 13,
+      "maxCC": 3,
+      "avgCC": 1.27,
+      "functionCount": 11,
+      "lines": 81,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8835790842212077,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-16-b2b-penalties.steps.ts",
+      "score": 31,
+      "daysInactive": 13,
+      "maxCC": 3,
+      "avgCC": 1.21,
+      "functionCount": 14,
+      "lines": 107,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8835790842212077,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-17-audit-trail.steps.ts",
+      "score": 29,
+      "daysInactive": 12,
+      "maxCC": 2,
+      "avgCC": 1.11,
+      "functionCount": 9,
+      "lines": 87,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7699280187721969,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-18-bank-reconciliation.steps.ts",
+      "score": 29,
+      "daysInactive": 12,
+      "maxCC": 2,
+      "avgCC": 1.09,
+      "functionCount": 11,
+      "lines": 89,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.760185185185185,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-19-command-palette.steps.ts",
+      "score": 29,
+      "daysInactive": 12,
+      "maxCC": 2,
+      "avgCC": 1.1,
+      "functionCount": 10,
+      "lines": 78,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7537623668188735,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-20-integrations-hub.steps.ts",
+      "score": 29,
+      "daysInactive": 12,
+      "maxCC": 2,
+      "avgCC": 1.13,
+      "functionCount": 8,
+      "lines": 66,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7417728944698123,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-21-siret-smart-registration.steps.ts",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 7,
+      "lines": 53,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7266282978183662,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-22-accounting-export-modal.steps.ts",
+      "score": 29,
+      "daysInactive": 12,
+      "maxCC": 2,
+      "avgCC": 1.08,
+      "functionCount": 13,
+      "lines": 95,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.6663416412988332,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-23-invoice-canvas-mode.steps.ts",
+      "score": 29,
+      "daysInactive": 11,
+      "maxCC": 2,
+      "avgCC": 1.13,
+      "functionCount": 15,
+      "lines": 125,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.6147323693556572,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-24-compliance-panel-facturx-2026.steps.ts",
+      "score": 31,
+      "daysInactive": 10,
+      "maxCC": 3,
+      "avgCC": 1.2,
+      "functionCount": 20,
+      "lines": 145,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "e2e/steps/us-25-theme-toggle-dark-light.steps.ts",
+      "score": 29,
+      "daysInactive": 10,
+      "maxCC": 2,
+      "avgCC": 1.22,
+      "functionCount": 9,
+      "lines": 72,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "next.config.ts",
+      "score": 31,
+      "daysInactive": 6,
+      "maxCC": 3,
+      "avgCC": 2.5,
+      "functionCount": 1,
+      "lines": 40,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "playwright.config.ts",
+      "score": 29,
+      "daysInactive": 1,
+      "maxCC": 2,
+      "avgCC": 2,
+      "functionCount": 0,
+      "lines": 45,
+      "commitCount": 7,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2630882166412989,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "postcss.config.mjs",
+      "score": 26,
+      "daysInactive": 18,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 6,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "prisma.config.ts",
+      "score": 32,
+      "daysInactive": 5,
+      "maxCC": 4,
+      "avgCC": 4,
+      "functionCount": 0,
+      "lines": 17,
+      "commitCount": 4,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.8100345636732623,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "prisma/seed.mjs",
+      "score": 29,
+      "daysInactive": 5,
+      "maxCC": 2,
+      "avgCC": 1.4,
+      "functionCount": 4,
+      "lines": 93,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.8154934043632673,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "prisma/seed.ts",
+      "score": 28,
+      "daysInactive": 16,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 3,
+      "lines": 75,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "prisma/smoke-lock.mjs",
+      "score": 35,
+      "daysInactive": 16,
+      "maxCC": 5,
+      "avgCC": 2.25,
+      "functionCount": 3,
+      "lines": 35,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "prisma/smoke.mjs",
+      "score": 33,
+      "daysInactive": 16,
+      "maxCC": 4,
+      "avgCC": 1.67,
+      "functionCount": 5,
+      "lines": 78,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "scripts/setup-git-hooks.mjs",
+      "score": 32,
+      "daysInactive": 6,
+      "maxCC": 4,
+      "avgCC": 4,
+      "functionCount": 0,
+      "lines": 21,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/app/api/auth/account/anonymize/route.ts",
+      "score": 11,
+      "daysInactive": 6,
+      "maxCC": 6,
+      "avgCC": 3.5,
+      "functionCount": 2,
+      "lines": 89,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/forgot-password/route.ts",
+      "score": 13,
+      "daysInactive": 6,
+      "maxCC": 7,
+      "avgCC": 7,
+      "functionCount": 1,
+      "lines": 65,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 35,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/login/route.ts",
+      "score": 11,
+      "daysInactive": 6,
+      "maxCC": 6,
+      "avgCC": 6,
+      "functionCount": 1,
+      "lines": 46,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/logout/route.ts",
+      "score": 3,
+      "daysInactive": 16,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 7,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 5,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/me/route.ts",
+      "score": 12,
+      "daysInactive": 1,
+      "maxCC": 7,
+      "avgCC": 7,
+      "functionCount": 1,
+      "lines": 47,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 35,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/reset-password/route.ts",
+      "score": 14,
+      "daysInactive": 6,
+      "maxCC": 8,
+      "avgCC": 8,
+      "functionCount": 1,
+      "lines": 66,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 40,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/signup/route.ts",
+      "score": 12,
+      "daysInactive": 1,
+      "maxCC": 7,
+      "avgCC": 7,
+      "functionCount": 1,
+      "lines": 70,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.23181284880771183,
+        "complexity": 35,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/clients/route.ts",
+      "score": 9,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 2.67,
+      "functionCount": 3,
+      "lines": 80,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/compliance/validate/route.ts",
+      "score": 36,
+      "daysInactive": 10,
+      "maxCC": 24,
+      "avgCC": 24,
+      "functionCount": 1,
+      "lines": 114,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/credit-notes/route.ts",
+      "score": 32,
+      "daysInactive": 7,
+      "maxCC": 18,
+      "avgCC": 8.67,
+      "functionCount": 3,
+      "lines": 146,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 1.0943937087772704,
+        "complexity": 90,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/directory/lookup/route.ts",
+      "score": 35,
+      "daysInactive": 2,
+      "maxCC": 27,
+      "avgCC": 11.67,
+      "functionCount": 3,
+      "lines": 162,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.39044583967529173,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/e-reporting/[id]/transmit/route.ts",
+      "score": 8,
+      "daysInactive": 15,
+      "maxCC": 4,
+      "avgCC": 4,
+      "functionCount": 1,
+      "lines": 43,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.1769279553526126,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/e-reporting/route.ts",
+      "score": 8,
+      "daysInactive": 15,
+      "maxCC": 4,
+      "avgCC": 3,
+      "functionCount": 2,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.1769279553526126,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/export/fec/route.ts",
+      "score": 11,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 4.33,
+      "functionCount": 3,
+      "lines": 58,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/export/route.ts",
+      "score": 9,
+      "daysInactive": 12,
+      "maxCC": 5,
+      "avgCC": 3.67,
+      "functionCount": 3,
+      "lines": 79,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 1.6663416412988332,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/features/[id]/vote/route.ts",
+      "score": 16,
+      "daysInactive": 0,
+      "maxCC": 9,
+      "avgCC": 8,
+      "functionCount": 2,
+      "lines": 187,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 45,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/features/route.ts",
+      "score": 9,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 3,
+      "functionCount": 4,
+      "lines": 94,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/health/route.ts",
+      "score": 3,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 7,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/invoices/[id]/cancel/route.ts",
+      "score": 18,
+      "daysInactive": 7,
+      "maxCC": 10,
+      "avgCC": 5.5,
+      "functionCount": 2,
+      "lines": 101,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 1.0943937087772704,
+        "complexity": 50,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/invoices/[id]/route.ts",
+      "score": 24,
+      "daysInactive": 16,
+      "maxCC": 13,
+      "avgCC": 4.5,
+      "functionCount": 4,
+      "lines": 110,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 65,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/invoices/[id]/status/route.ts",
+      "score": 35,
+      "daysInactive": 1,
+      "maxCC": 28,
+      "avgCC": 14,
+      "functionCount": 3,
+      "lines": 250,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/invoices/route.ts",
+      "score": 35,
+      "daysInactive": 1,
+      "maxCC": 34,
+      "avgCC": 9.4,
+      "functionCount": 5,
+      "lines": 282,
+      "commitCount": 7,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/network/status/route.ts",
+      "score": 7,
+      "daysInactive": 1,
+      "maxCC": 4,
+      "avgCC": 2.67,
+      "functionCount": 2,
+      "lines": 39,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/received-invoices/[id]/route.ts",
+      "score": 11,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 4.5,
+      "functionCount": 2,
+      "lines": 67,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/received-invoices/route.ts",
+      "score": 19,
+      "daysInactive": 0,
+      "maxCC": 11,
+      "avgCC": 6.5,
+      "functionCount": 2,
+      "lines": 72,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 55,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/subscription/redeem/route.ts",
+      "score": 9,
+      "daysInactive": 1,
+      "maxCC": 5,
+      "avgCC": 5,
+      "functionCount": 1,
+      "lines": 68,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/subscription/status/route.ts",
+      "score": 5,
+      "daysInactive": 1,
+      "maxCC": 3,
+      "avgCC": 3,
+      "functionCount": 1,
+      "lines": 19,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 15,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/support/tickets/route.ts",
+      "score": 9,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 4,
+      "functionCount": 2,
+      "lines": 78,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/sync-queue/regularize/route.ts",
+      "score": 18,
+      "daysInactive": 1,
+      "maxCC": 10,
+      "avgCC": 3.8,
+      "functionCount": 5,
+      "lines": 149,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 50,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/sync-queue/route.ts",
+      "score": 9,
+      "daysInactive": 1,
+      "maxCC": 5,
+      "avgCC": 2.4,
+      "functionCount": 5,
+      "lines": 67,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/vat/analytics/route.ts",
+      "score": 11,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 6,
+      "functionCount": 1,
+      "lines": 48,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/vat/ca3-report/route.ts",
+      "score": 21,
+      "daysInactive": 0,
+      "maxCC": 12,
+      "avgCC": 12,
+      "functionCount": 1,
+      "lines": 60,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 60,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/vault/archives/route.ts",
+      "score": 14,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 8,
+      "functionCount": 1,
+      "lines": 52,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 40,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/api/vault/verify/route.ts",
+      "score": 7,
+      "daysInactive": 0,
+      "maxCC": 4,
+      "avgCC": 4,
+      "functionCount": 1,
+      "lines": 28,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/app/clients/page.tsx",
+      "score": 30,
+      "daysInactive": 1,
+      "maxCC": 3,
+      "avgCC": 1.67,
+      "functionCount": 6,
+      "lines": 73,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2630882166412989,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/app/invoices/page.test.tsx",
+      "score": 33,
+      "daysInactive": 10,
+      "maxCC": 4,
+      "avgCC": 1.7,
+      "functionCount": 10,
+      "lines": 64,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4564719685438865,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/app/invoices/page.tsx",
+      "score": 30,
+      "daysInactive": 1,
+      "maxCC": 3,
+      "avgCC": 1.63,
+      "functionCount": 8,
+      "lines": 81,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.26123636478944695,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "score": 29,
+      "daysInactive": 1,
+      "maxCC": 2,
+      "avgCC": 2,
+      "functionCount": 1,
+      "lines": 85,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/app/page.tsx",
+      "score": 60,
+      "daysInactive": 0,
+      "maxCC": 29,
+      "avgCC": 2.61,
+      "functionCount": 18,
+      "lines": 156,
+      "commitCount": 16,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/auth-screen.test.tsx",
+      "score": 32,
+      "daysInactive": 5,
+      "maxCC": 4,
+      "avgCC": 1.24,
+      "functionCount": 37,
+      "lines": 341,
+      "commitCount": 9,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.7920471841704718,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/auth-screen.tsx",
+      "score": 45,
+      "daysInactive": 6,
+      "maxCC": 11,
+      "avgCC": 2.38,
+      "functionCount": 8,
+      "lines": 104,
+      "commitCount": 6,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 55,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/forgot-password-form.tsx",
+      "score": 38,
+      "daysInactive": 6,
+      "maxCC": 7,
+      "avgCC": 3.75,
+      "functionCount": 4,
+      "lines": 154,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/login-form.tsx",
+      "score": 32,
+      "daysInactive": 5,
+      "maxCC": 4,
+      "avgCC": 3.67,
+      "functionCount": 3,
+      "lines": 131,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.8215103373921867,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/register-form.tsx",
+      "score": 60,
+      "daysInactive": 5,
+      "maxCC": 39,
+      "avgCC": 16.5,
+      "functionCount": 6,
+      "lines": 478,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.7920471841704718,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/auth/reset-password-form.tsx",
+      "score": 38,
+      "daysInactive": 6,
+      "maxCC": 7,
+      "avgCC": 4,
+      "functionCount": 3,
+      "lines": 153,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/bank-reconciliation-view.test.tsx",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 7,
+      "lines": 92,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.760185185185185,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/bank-reconciliation-view.tsx",
+      "score": 60,
+      "daysInactive": 1,
+      "maxCC": 38,
+      "avgCC": 3.13,
+      "functionCount": 31,
+      "lines": 600,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.23181284880771183,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/bottom-nav.tsx",
+      "score": 32,
+      "daysInactive": 1,
+      "maxCC": 4,
+      "avgCC": 2.33,
+      "functionCount": 3,
+      "lines": 77,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2630882166412989,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/client-combobox.test.tsx",
+      "score": 28,
+      "daysInactive": 15,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 9,
+      "lines": 116,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.073330479452055,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/client-combobox.tsx",
+      "score": 44,
+      "daysInactive": 2,
+      "maxCC": 11,
+      "avgCC": 1.69,
+      "functionCount": 29,
+      "lines": 343,
+      "commitCount": 8,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.4013571790969051,
+        "complexity": 55,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/clients-view.test.tsx",
+      "score": 29,
+      "daysInactive": 1,
+      "maxCC": 2,
+      "avgCC": 1.04,
+      "functionCount": 24,
+      "lines": 278,
+      "commitCount": 8,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2569381024860477,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/clients-view.tsx",
+      "score": 57,
+      "daysInactive": 1,
+      "maxCC": 18,
+      "avgCC": 2.37,
+      "functionCount": 43,
+      "lines": 569,
+      "commitCount": 10,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2630882166412989,
+        "complexity": 90,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/command-palette.test.tsx",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 9,
+      "lines": 72,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7537623668188735,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/command-palette.tsx",
+      "score": 33,
+      "daysInactive": 10,
+      "maxCC": 4,
+      "avgCC": 1.44,
+      "functionCount": 18,
+      "lines": 266,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/compliance-panel.test.tsx",
+      "score": 27,
+      "daysInactive": 10,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 11,
+      "lines": 116,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/compliance-panel.tsx",
+      "score": 61,
+      "daysInactive": 10,
+      "maxCC": 42,
+      "avgCC": 9.18,
+      "functionCount": 11,
+      "lines": 318,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.3885400811770674,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/credit-note-form.test.tsx",
+      "score": 27,
+      "daysInactive": 10,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 9,
+      "lines": 81,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4564719685438865,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/credit-note-form.tsx",
+      "score": 59,
+      "daysInactive": 10,
+      "maxCC": 19,
+      "avgCC": 2.24,
+      "functionCount": 33,
+      "lines": 511,
+      "commitCount": 6,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4564719685438865,
+        "complexity": 95,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/dashboard-view.test.tsx",
+      "score": 28,
+      "daysInactive": 14,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 41,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.9427717529173008,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/dashboard-view.tsx",
+      "score": 41,
+      "daysInactive": 10,
+      "maxCC": 9,
+      "avgCC": 2.2,
+      "functionCount": 15,
+      "lines": 350,
+      "commitCount": 6,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4564719685438865,
+        "complexity": 45,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/directory-view.test.tsx",
+      "score": 29,
+      "daysInactive": 7,
+      "maxCC": 2,
+      "avgCC": 1.06,
+      "functionCount": 16,
+      "lines": 146,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0943937087772704,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/directory-view.tsx",
+      "score": 55,
+      "daysInactive": 10,
+      "maxCC": 17,
+      "avgCC": 9,
+      "functionCount": 3,
+      "lines": 200,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4110873287671233,
+        "complexity": 85,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/ereporting-view.test.tsx",
+      "score": 36,
+      "daysInactive": 7,
+      "maxCC": 6,
+      "avgCC": 1.43,
+      "functionCount": 14,
+      "lines": 128,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0943937087772704,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/ereporting-view.tsx",
+      "score": 38,
+      "daysInactive": 7,
+      "maxCC": 7,
+      "avgCC": 2.69,
+      "functionCount": 16,
+      "lines": 234,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0943937087772704,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/export-modal.test.tsx",
+      "score": 27,
+      "daysInactive": 1,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 12,
+      "lines": 109,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.26123636478944695,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/export-modal.tsx",
+      "score": 41,
+      "daysInactive": 0,
+      "maxCC": 9,
+      "avgCC": 2.57,
+      "functionCount": 14,
+      "lines": 381,
+      "commitCount": 4,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 45,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/header.tsx",
+      "score": 53,
+      "daysInactive": 1,
+      "maxCC": 16,
+      "avgCC": 16,
+      "functionCount": 1,
+      "lines": 199,
+      "commitCount": 6,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 80,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/inbox/extracted-data-form.tsx",
+      "score": 46,
+      "daysInactive": 0,
+      "maxCC": 12,
+      "avgCC": 4.67,
+      "functionCount": 3,
+      "lines": 257,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 60,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/inbox/incoming-invoices-view.test.tsx",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 5,
+      "lines": 81,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/inbox/incoming-invoices-view.tsx",
+      "score": 36,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 1.87,
+      "functionCount": 15,
+      "lines": 386,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/inbox/invoice-preview-viewer.tsx",
+      "score": 37,
+      "daysInactive": 0,
+      "maxCC": 7,
+      "avgCC": 1.86,
+      "functionCount": 7,
+      "lines": 186,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/invoice-form.test.tsx",
+      "score": 30,
+      "daysInactive": 1,
+      "maxCC": 3,
+      "avgCC": 1.11,
+      "functionCount": 45,
+      "lines": 449,
+      "commitCount": 8,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.25283168442415016,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/invoice-form.tsx",
+      "score": 60,
+      "daysInactive": 0,
+      "maxCC": 64,
+      "avgCC": 2.55,
+      "functionCount": 76,
+      "lines": 1297,
+      "commitCount": 15,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/invoices-view.test.tsx",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 13,
+      "lines": 155,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7699280187721969,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/invoices-view.tsx",
+      "score": 60,
+      "daysInactive": 1,
+      "maxCC": 30,
+      "avgCC": 4.35,
+      "functionCount": 48,
+      "lines": 1124,
+      "commitCount": 20,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/lang-toggle.tsx",
+      "score": 33,
+      "daysInactive": 16,
+      "maxCC": 4,
+      "avgCC": 1.75,
+      "functionCount": 4,
+      "lines": 63,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/mobile-drawer.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.86,
+      "functionCount": 7,
+      "lines": 200,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/quote-form.test.tsx",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 15,
+      "lines": 186,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/quote-form.tsx",
+      "score": 53,
+      "daysInactive": 7,
+      "maxCC": 16,
+      "avgCC": 2.19,
+      "functionCount": 31,
+      "lines": 490,
+      "commitCount": 7,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0907708650431251,
+        "complexity": 80,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/quotes-view.test.tsx",
+      "score": 27,
+      "daysInactive": 7,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 14,
+      "lines": 175,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0907708650431251,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/quotes-view.tsx",
+      "score": 41,
+      "daysInactive": 1,
+      "maxCC": 9,
+      "avgCC": 2.2,
+      "functionCount": 25,
+      "lines": 420,
+      "commitCount": 7,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2630882166412989,
+        "complexity": 45,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/revenue-chart.tsx",
+      "score": 29,
+      "daysInactive": 10,
+      "maxCC": 2,
+      "avgCC": 1.25,
+      "functionCount": 8,
+      "lines": 94,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/settings-integrations-view.test.tsx",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 6,
+      "lines": 61,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.7417728944698123,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/settings-integrations-view.tsx",
+      "score": 40,
+      "daysInactive": 10,
+      "maxCC": 8,
+      "avgCC": 2.54,
+      "functionCount": 13,
+      "lines": 439,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4110873287671233,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/settings/danger-zone-dialog.test.tsx",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 10,
+      "lines": 88,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/settings/danger-zone-dialog.tsx",
+      "score": 36,
+      "daysInactive": 6,
+      "maxCC": 6,
+      "avgCC": 4,
+      "functionCount": 3,
+      "lines": 140,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/settings/settings-view.tsx",
+      "score": 43,
+      "daysInactive": 6,
+      "maxCC": 10,
+      "avgCC": 4,
+      "functionCount": 3,
+      "lines": 134,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9447298325722984,
+        "complexity": 50,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/sidebar.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.6,
+      "functionCount": 5,
+      "lines": 108,
+      "commitCount": 13,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/subscription/upgrade-modal.tsx",
+      "score": 37,
+      "daysInactive": 1,
+      "maxCC": 7,
+      "avgCC": 5,
+      "functionCount": 3,
+      "lines": 165,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/support/feature-requests-board.tsx",
+      "score": 41,
+      "daysInactive": 0,
+      "maxCC": 9,
+      "avgCC": 2.46,
+      "functionCount": 24,
+      "lines": 443,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 45,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/support/support-feedback-view.test.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.25,
+      "functionCount": 8,
+      "lines": 63,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/support/support-feedback-view.tsx",
+      "score": 34,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 2.33,
+      "functionCount": 3,
+      "lines": 76,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/support/support-ticket-form.tsx",
+      "score": 37,
+      "daysInactive": 0,
+      "maxCC": 7,
+      "avgCC": 2.88,
+      "functionCount": 8,
+      "lines": 327,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/sync-queue-modal.tsx",
+      "score": 46,
+      "daysInactive": 1,
+      "maxCC": 12,
+      "avgCC": 4.43,
+      "functionCount": 7,
+      "lines": 243,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 60,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/tax-view.test.tsx",
+      "score": 27,
+      "daysInactive": 12,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 7,
+      "lines": 46,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.6663416412988332,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/tax-view.tsx",
+      "score": 31,
+      "daysInactive": 10,
+      "maxCC": 3,
+      "avgCC": 2,
+      "functionCount": 7,
+      "lines": 216,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4110873287671233,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/theme-toggle.test.tsx",
+      "score": 27,
+      "daysInactive": 10,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 13,
+      "lines": 80,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/theme-toggle.tsx",
+      "score": 34,
+      "daysInactive": 10,
+      "maxCC": 5,
+      "avgCC": 2,
+      "functionCount": 5,
+      "lines": 86,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4947441019786911,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/ui/field.tsx",
+      "score": 39,
+      "daysInactive": 2,
+      "maxCC": 8,
+      "avgCC": 8,
+      "functionCount": 1,
+      "lines": 48,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.39044583967529173,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/ui/modal.tsx",
+      "score": 33,
+      "daysInactive": 13,
+      "maxCC": 4,
+      "avgCC": 2.25,
+      "functionCount": 4,
+      "lines": 68,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.8983114535768644,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vat/ca3-preview-modal.tsx",
+      "score": 39,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 3,
+      "functionCount": 4,
+      "lines": 303,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.019498351090816844,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vat/vat-dashboard-view.test.tsx",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 8,
+      "lines": 67,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.019498351090816844,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vat/vat-dashboard-view.tsx",
+      "score": 44,
+      "daysInactive": 0,
+      "maxCC": 11,
+      "avgCC": 2,
+      "functionCount": 10,
+      "lines": 465,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.019498351090816844,
+        "complexity": 55,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vault/archive-vault-view.test.tsx",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 9,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.01004566210045662,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vault/archive-vault-view.tsx",
+      "score": 32,
+      "daysInactive": 0,
+      "maxCC": 4,
+      "avgCC": 1.64,
+      "functionCount": 14,
+      "lines": 345,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.01004566210045662,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ledgerhub/vault/audit-trail-modal.tsx",
+      "score": 32,
+      "daysInactive": 0,
+      "maxCC": 4,
+      "avgCC": 3.5,
+      "functionCount": 2,
+      "lines": 158,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.01004566210045662,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "score": 28,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/command.tsx",
+      "score": 28,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 9,
+      "lines": 196,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/dialog.tsx",
+      "score": 29,
+      "daysInactive": 18,
+      "maxCC": 2,
+      "avgCC": 1.2,
+      "functionCount": 10,
+      "lines": 160,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/input-group.tsx",
+      "score": 29,
+      "daysInactive": 18,
+      "maxCC": 2,
+      "avgCC": 1.14,
+      "functionCount": 7,
+      "lines": 158,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "score": 28,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 20,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "score": 32,
+      "daysInactive": 6,
+      "maxCC": 4,
+      "avgCC": 2.5,
+      "functionCount": 6,
+      "lines": 128,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.8450104642313546,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "score": 28,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 18,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/api-schemas.ts",
+      "score": 55,
+      "daysInactive": 1,
+      "maxCC": 17,
+      "avgCC": 6,
+      "functionCount": 4,
+      "lines": 181,
+      "commitCount": 6,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 85,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/auth-context.test.tsx",
+      "score": 33,
+      "daysInactive": 10,
+      "maxCC": 4,
+      "avgCC": 1.68,
+      "functionCount": 22,
+      "lines": 135,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.4564719685438865,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/auth-context.tsx",
+      "score": 32,
+      "daysInactive": 1,
+      "maxCC": 4,
+      "avgCC": 1.94,
+      "functionCount": 18,
+      "lines": 180,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/auth-cookies.ts",
+      "score": 4,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.33,
+      "functionCount": 3,
+      "lines": 28,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 10,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/client-storage.ts",
+      "score": 37,
+      "daysInactive": 2,
+      "maxCC": 7,
+      "avgCC": 2.83,
+      "functionCount": 12,
+      "lines": 133,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.4014903602232369,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/date-utils.ts",
+      "score": 35,
+      "daysInactive": 8,
+      "maxCC": 25,
+      "avgCC": 13.5,
+      "functionCount": 2,
+      "lines": 66,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 1.1102105530187723,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/db.ts",
+      "score": 34,
+      "daysInactive": 5,
+      "maxCC": 5,
+      "avgCC": 5,
+      "functionCount": 0,
+      "lines": 26,
+      "commitCount": 4,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.8097555175038053,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/directory-validation.ts",
+      "score": 10,
+      "daysInactive": 15,
+      "maxCC": 5,
+      "avgCC": 2.25,
+      "functionCount": 8,
+      "lines": 85,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.14919932775241,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/ereporting-calc.ts",
+      "score": 4,
+      "daysInactive": 15,
+      "maxCC": 2,
+      "avgCC": 2,
+      "functionCount": 1,
+      "lines": 48,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.1769279553526126,
+        "complexity": 10,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/facturx-pdf.ts",
+      "score": 20,
+      "daysInactive": 15,
+      "maxCC": 11,
+      "avgCC": 6,
+      "functionCount": 2,
+      "lines": 125,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.1811263318112633,
+        "complexity": 55,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/facturx.ts",
+      "score": 25,
+      "daysInactive": 15,
+      "maxCC": 14,
+      "avgCC": 5,
+      "functionCount": 4,
+      "lines": 169,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.1864488203957384,
+        "complexity": 70,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/fec/fec-generator.ts",
+      "score": 25,
+      "daysInactive": 1,
+      "maxCC": 14,
+      "avgCC": 5.8,
+      "functionCount": 5,
+      "lines": 373,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.26123636478944695,
+        "complexity": 70,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/i18n.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 1909,
+      "commitCount": 27,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/inbox/received-invoices-store.ts",
+      "score": 39,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 2.62,
+      "functionCount": 13,
+      "lines": 404,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.005655441400304414,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/invoice-calc.ts",
+      "score": 4,
+      "daysInactive": 16,
+      "maxCC": 2,
+      "avgCC": 1.33,
+      "functionCount": 3,
+      "lines": 38,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 10,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/lang-context.tsx",
+      "score": 31,
+      "daysInactive": 16,
+      "maxCC": 3,
+      "avgCC": 2,
+      "functionCount": 3,
+      "lines": 41,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/ledgerhub-data.ts",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.46,
+      "functionCount": 13,
+      "lines": 346,
+      "commitCount": 11,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.019498351090816844,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/network/network-context.tsx",
+      "score": 34,
+      "daysInactive": 1,
+      "maxCC": 5,
+      "avgCC": 1.75,
+      "functionCount": 8,
+      "lines": 83,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/password.ts",
+      "score": 3,
+      "daysInactive": 16,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 2,
+      "lines": 11,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 2.3270722349061392,
+        "complexity": 5,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/server-clients-store.ts",
+      "score": 27,
+      "daysInactive": 3,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 4,
+      "lines": 20,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.42803621258244545,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/server-invoices-store.ts",
+      "score": 32,
+      "daysInactive": 1,
+      "maxCC": 4,
+      "avgCC": 2.13,
+      "functionCount": 15,
+      "lines": 131,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/session.ts",
+      "score": 12,
+      "daysInactive": 1,
+      "maxCC": 7,
+      "avgCC": 3.67,
+      "functionCount": 2,
+      "lines": 45,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 35,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/status-lifecycle.ts",
+      "score": 9,
+      "daysInactive": 1,
+      "maxCC": 5,
+      "avgCC": 4,
+      "functionCount": 2,
+      "lines": 54,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/subscription/quota-service.ts",
+      "score": 11,
+      "daysInactive": 1,
+      "maxCC": 6,
+      "avgCC": 2.75,
+      "functionCount": 4,
+      "lines": 101,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/support-schemas.ts",
+      "score": 0,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 50,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 0,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/support-store.ts",
+      "score": 36,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 2.15,
+      "functionCount": 19,
+      "lines": 198,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.13210616438356165,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/sync/dedup.ts",
+      "score": 7,
+      "daysInactive": 1,
+      "maxCC": 4,
+      "avgCC": 4,
+      "functionCount": 1,
+      "lines": 25,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.14879502790461696,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/toast.tsx",
+      "score": 31,
+      "daysInactive": 5,
+      "maxCC": 3,
+      "avgCC": 1.27,
+      "functionCount": 11,
+      "lines": 84,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.692107432775241,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "score": 28,
+      "daysInactive": 18,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 6,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.4824850963977676,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/lib/validation.ts",
+      "score": 7,
+      "daysInactive": 5,
+      "maxCC": 4,
+      "avgCC": 2,
+      "functionCount": 5,
+      "lines": 112,
+      "commitCount": 5,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.8215103373921867,
+        "complexity": 20,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/vat-engine.ts",
+      "score": 35,
+      "daysInactive": 0,
+      "maxCC": 28,
+      "avgCC": 4.36,
+      "functionCount": 11,
+      "lines": 342,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.019498351090816844,
+        "complexity": 100,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/vault/vault-crypto.ts",
+      "score": 14,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 3.63,
+      "functionCount": 8,
+      "lines": 153,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0.01004566210045662,
+        "complexity": 40,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/lib/vault/vault-store.ts",
+      "score": 34,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 2,
+      "functionCount": 10,
+      "lines": 207,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.01004566210045662,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/test-utils.tsx",
+      "score": 27,
+      "daysInactive": 1,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 3,
+      "lines": 28,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.2578481735159817,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "tailwind.config.ts",
+      "score": 26,
+      "daysInactive": 16,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 18,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "test-ports.mjs",
+      "score": 33,
+      "daysInactive": 16,
+      "maxCC": 4,
+      "avgCC": 2,
+      "functionCount": 3,
+      "lines": 53,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 2.2207572298325724,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "vitest.setup.ts",
+      "score": 27,
+      "daysInactive": 8,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 7,
+      "lines": 31,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 1.0978405631659056,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    }
+  ]
+}

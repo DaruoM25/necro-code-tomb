@@ -1,0 +1,29 @@
+[
+  {
+    "id": "necro-code-tomb",
+    "name": "Necro Code Tomb (Internal)",
+    "file": "necro-state.json",
+    "score": 24,
+    "files": 31,
+    "weather": "Clear daybreak",
+    "updatedAt": "2026-12-04T09:11:05.037Z"
+  },
+  {
+    "id": "h0-hack-the-zero-stack-with-vercel-v0-and-aws-databases",
+    "name": "H0 Hack the Zero Stack with Vercel v0 and AWS Databases",
+    "file": "data/projects/H0_Hack_the_Zero_Stack_with_Vercel_v0_and_AWS_Databases.necro-state.json",
+    "score": 40,
+    "files": 36,
+    "weather": "Misty dawn",
+    "updatedAt": "2026-12-04T09:08:59.410Z"
+  },
+  {
+    "id": "ledger-hub-web",
+    "name": "Ledger hub web",
+    "file": "data/projects/Ledger-hub-web.necro-state.json",
+    "score": 36,
+    "files": 210,
+    "weather": "Misty dawn",
+    "updatedAt": "2026-12-04T09:11:05.037Z"
+  }
+]

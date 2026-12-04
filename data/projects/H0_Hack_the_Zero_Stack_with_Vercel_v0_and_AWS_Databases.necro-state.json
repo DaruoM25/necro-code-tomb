@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-06-28T16:12:10.000Z",
+  "repository": "H0_Hack_the_Zero_Stack_with_Vercel_v0_and_AWS_Databases",
+  "totalScore": 40,
+  "summary": {
+    "fileCount": 36,
+    "totalLines": 3322,
+    "untestedCount": 36,
+    "maxScore": 60
+  },
+  "files": [
+    {
+      "path": "ledger-hub/app/api/customers/route.ts",
+      "score": 34,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 5,
+      "functionCount": 1,
+      "lines": 28,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/app/api/invoices/route.ts",
+      "score": 44,
+      "daysInactive": 0,
+      "maxCC": 11,
+      "avgCC": 8,
+      "functionCount": 2,
+      "lines": 95,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 55,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/app/layout.tsx",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 2,
+      "functionCount": 1,
+      "lines": 64,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/app/page.tsx",
+      "score": 41,
+      "daysInactive": 0,
+      "maxCC": 9,
+      "avgCC": 3,
+      "functionCount": 4,
+      "lines": 45,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 45,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/clients-view.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.5,
+      "functionCount": 4,
+      "lines": 63,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/dashboard-view.tsx",
+      "score": 36,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 1.82,
+      "functionCount": 11,
+      "lines": 183,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/header.tsx",
+      "score": 32,
+      "daysInactive": 0,
+      "maxCC": 4,
+      "avgCC": 2,
+      "functionCount": 3,
+      "lines": 93,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/invoice-form.tsx",
+      "score": 39,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 1.68,
+      "functionCount": 22,
+      "lines": 313,
+      "commitCount": 2,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/revenue-chart.tsx",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.25,
+      "functionCount": 8,
+      "lines": 88,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/sidebar.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.67,
+      "functionCount": 3,
+      "lines": 73,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ledgerhub/tax-view.tsx",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 3,
+      "lines": 52,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/components/ui/button.tsx",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/eslint.config.mjs",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 18,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/lib/i18n.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 296,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/lib/lang-context.tsx",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 2,
+      "functionCount": 3,
+      "lines": 35,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/lib/ledgerhub-data.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 88,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/lib/utils.ts",
+      "score": 27,
+      "daysInactive": 0,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 6,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/next.config.mjs",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 11,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/next.config.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 7,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/postcss.config.mjs",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 8,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/scripts/create-customers-table.mjs",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 2.5,
+      "functionCount": 1,
+      "lines": 26,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/scripts/e2e-test.mjs",
+      "score": 46,
+      "daysInactive": 0,
+      "maxCC": 12,
+      "avgCC": 4.5,
+      "functionCount": 3,
+      "lines": 109,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 60,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "ledger-hub/tailwind.config.js",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 62,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.003965309487569762,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/app/api/chat/route.ts",
+      "score": 60,
+      "daysInactive": 5,
+      "maxCC": 25,
+      "avgCC": 4.8,
+      "functionCount": 15,
+      "lines": 366,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.7200881532217148,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/app/layout.tsx",
+      "score": 29,
+      "daysInactive": 6,
+      "maxCC": 2,
+      "avgCC": 2,
+      "functionCount": 1,
+      "lines": 54,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/app/page.tsx",
+      "score": 60,
+      "daysInactive": 5,
+      "maxCC": 25,
+      "avgCC": 3.08,
+      "functionCount": 24,
+      "lines": 528,
+      "commitCount": 3,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.7200881532217148,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/components/morphos/ActionCard.tsx",
+      "score": 34,
+      "daysInactive": 6,
+      "maxCC": 5,
+      "avgCC": 2,
+      "functionCount": 4,
+      "lines": 126,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 25,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/components/morphos/ClarificationCard.tsx",
+      "score": 29,
+      "daysInactive": 5,
+      "maxCC": 2,
+      "avgCC": 1.67,
+      "functionCount": 3,
+      "lines": 81,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.7200881532217148,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/components/morphos/CrisisSummary.tsx",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 2,
+      "lines": 81,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/components/morphos/GreenBadge.tsx",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 2,
+      "lines": 67,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/components/ui/button.tsx",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 58,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/lib/infra/sreConfig.ts",
+      "score": 38,
+      "daysInactive": 6,
+      "maxCC": 7,
+      "avgCC": 3.6,
+      "functionCount": 4,
+      "lines": 89,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.933625063419584,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/lib/types.ts",
+      "score": 25,
+      "daysInactive": 6,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 25,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/lib/utils.ts",
+      "score": 27,
+      "daysInactive": 6,
+      "maxCC": 1,
+      "avgCC": 1,
+      "functionCount": 1,
+      "lines": 6,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 5,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/next.config.mjs",
+      "score": 25,
+      "daysInactive": 6,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 12,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "morph-os-sre-agent/postcss.config.mjs",
+      "score": 25,
+      "daysInactive": 6,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 8,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0.9543093607305937,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    }
+  ]
+}

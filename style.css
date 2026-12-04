@@ -1,0 +1,222 @@
+/* NecroSpec Code Tomb: 2D dashboard, cyber-necro dark theme. Logical properties keep the
+   layout correct in right-to-left (Arabic). */
+:root {
+  color-scheme: dark;
+  --bg: #07080c;
+  --panel: #10131b;
+  --panel-edge: #1f2533;
+  --text: #d7dbe6;
+  --muted: #8a92a6;
+  /* State colours: strictly one per band, spectral green only after an exorcism. */
+  --healthy: #22c55e;
+  --aging: #f97316;
+  --cursed: #ef4444;
+  --ectoplasm: #7dffb2;
+  --focus: #9b8cff;
+  --font: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #141a2a 0%, var(--bg) 60%);
+  color: var(--text);
+  font: 15px/1.5 var(--font);
+}
+html[dir="rtl"] body { font-family: system-ui, "Segoe UI", Tahoma, var(--font); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.crypt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  border-block-end: 1px solid var(--panel-edge);
+}
+.crypt-header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.crypt-header h1 span { color: var(--ectoplasm); text-shadow: 0 0 12px rgba(125, 255, 178, 0.45); }
+.crypt-header__repo { margin: 0.25rem 0 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The brand yields space (its repository line is truncated) so the toolbar never deforms. */
+.crypt-header__brand { min-width: 0; flex: 1 1 auto; }
+
+/* Header toolbar: one line, every control 36px high, labels never wrap. */
+.crypt-header__actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: 0 0 auto; }
+.crypt-header__actions .exhume-open,
+.crypt-header__actions .disinter-project,
+.crypt-header__actions .view-toggle,
+.lang-switch button {
+  white-space: nowrap;
+  flex-shrink: 0;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+.crypt-header__actions .exhume-open[hidden],
+.crypt-header__actions .disinter-project[hidden] { display: none; }
+/* Long project names are truncated inside a bounded selector. */
+.crypt-header__actions .project-select {
+  height: 36px;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: 260px;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crypt-header__actions .project-select[hidden] { display: none; }
+/* Below the width where the brand and the full toolbar (disinter button shown) fit on one line,
+   the toolbar always takes its own row: the header height then never depends on the project. */
+@media (max-width: 1320px) {
+  .crypt-header { flex-wrap: wrap; row-gap: 0.75rem; }
+  .crypt-header__actions { flex-basis: 100%; justify-content: flex-end; }
+}
+@media (max-width: 720px) { .crypt-header__actions { flex-wrap: wrap; justify-content: flex-start; } }
+
+/* The language switch is a 36px group: its border is part of the height. */
+.lang-switch { display: flex; flex-shrink: 0; height: 36px; box-sizing: border-box; border: 1px solid var(--panel-edge); border-radius: 6px; overflow: hidden; }
+.lang-switch button { font: inherit; font-size: 0.8rem; cursor: pointer; height: 100%; border: 0; background: transparent; color: var(--muted); }
+.lang-switch button + button { border-inline-start: 1px solid var(--panel-edge); }
+.lang-switch button[aria-pressed="true"] { background: var(--panel); color: var(--ectoplasm); font-weight: 700; }
+
+.view-toggle {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--ectoplasm);
+  background: transparent;
+  color: var(--ectoplasm);
+  padding: 0.45rem 0.9rem;
+}
+.view-toggle:hover { background: rgba(125, 255, 178, 0.12); }
+.view-toggle[aria-pressed="true"] { background: var(--ectoplasm); color: var(--bg); }
+
+.source-banner {
+  margin: 0;
+  padding: 0.6rem 2rem;
+  background: var(--panel);
+  border-block-end: 1px solid var(--panel-edge);
+  color: var(--muted);
+}
+.source-banner[data-source="daemon"] { color: var(--healthy); }
+.source-banner[data-source="fallback"] { color: var(--aging); }
+.source-banner[data-source="error"] { color: var(--cursed); }
+.source-banner[data-source="project"] { color: var(--aging); }
+
+/* Crypt registry: project selector and exhumation modal. */
+.project-select, .exhume-open, .exhume button, .exhume input { font: inherit; font-size: 0.85rem; color: var(--text); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.exhume-open { cursor: pointer; border-color: var(--aging); color: var(--aging); }
+.exhume-open:hover:not(:disabled) { background: rgba(249, 115, 22, 0.12); }
+.exhume-open:disabled, .disinter-project:disabled { opacity: 0.55; cursor: not-allowed; }
+.disinter-project { font: inherit; font-size: 0.85rem; cursor: pointer; background: var(--panel); color: var(--cursed); border: 1px solid var(--cursed); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.disinter-project:hover:not(:disabled) { background: rgba(239, 68, 68, 0.12); }
+.exhume { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(3, 4, 8, 0.72); }
+.exhume[hidden] { display: none; }
+.exhume__panel { display: grid; gap: 0.6rem; width: min(32rem, calc(100% - 2rem)); padding: 1.25rem 1.5rem; background: var(--panel); border: 1.5px solid var(--aging); border-radius: 12px; box-shadow: 0 0 28px rgba(249, 115, 22, 0.25); }
+.exhume__panel h2 { margin: 0; font-size: 1.05rem; color: var(--aging); }
+.exhume__panel label { color: var(--muted); font-size: 0.85rem; }
+.exhume input { width: 100%; box-sizing: border-box; }
+.exhume__status { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--ectoplasm); }
+.exhume[aria-busy="true"] .exhume__status { animation: spectral-pulse 1.4s ease-in-out infinite; }
+.exhume__actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.exhume__actions button { cursor: pointer; }
+.exhume__actions button[type="submit"] { border-color: var(--aging); color: var(--aging); }
+@keyframes spectral-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .exhume[aria-busy="true"] .exhume__status { animation: none; } }
+
+main, .view-3d { padding: 1.5rem 2rem; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.stat { display: flex; flex-direction: column; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; }
+.stat__label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat__value { font-size: 1.9rem; font-weight: 700; }
+#total-score[data-band="healthy"] { color: var(--healthy); }
+#total-score[data-band="aging"] { color: var(--aging); }
+#total-score[data-band="cursed"] { color: var(--cursed); text-shadow: 0 0 14px rgba(239, 68, 68, 0.6); }
+
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
+.filters select { font: inherit; margin-inline-start: 0.5rem; background: var(--panel); color: var(--text); border: 1px solid var(--panel-edge); border-radius: 6px; padding: 0.3rem 0.5rem; }
+.filters__bands { display: flex; gap: 0.5rem; border: 0; margin: 0; padding: 0; }
+.filters__bands legend { float: inline-start; margin-inline-end: 0.5rem; color: var(--muted); }
+.filters__count { margin: 0; margin-inline-start: auto; color: var(--muted); }
+.chip { padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid currentColor; cursor: pointer; }
+.chip--healthy { color: var(--healthy); }
+.chip--aging { color: var(--aging); }
+.chip--cursed { color: var(--cursed); }
+
+.tomb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.tomb-grid__empty { color: var(--muted); }
+
+/* Each card carries its band colour; border, glow, badge and ritual button derive from it. */
+.stele--healthy { --band: var(--healthy); --band-glow: rgba(34, 197, 94, 0.22); }
+.stele--aging { --band: var(--aging); --band-glow: rgba(249, 115, 22, 0.25); }
+.stele--cursed { --band: var(--cursed); --band-glow: rgba(239, 68, 68, 0.32); }
+.stele--exorcised { --band: var(--ectoplasm); --band-glow: rgba(125, 255, 178, 0.35); }
+
+.stele {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: linear-gradient(180deg, #161b27 0%, var(--panel) 100%);
+  border: 1.5px solid var(--band, var(--panel-edge));
+  box-shadow: 0 0 16px var(--band-glow, transparent);
+  border-radius: 48% 48% 8px 8px / 22px 22px 8px 8px;
+}
+.stele__name { margin: 0.2rem 0 0; font-size: 1.05rem; word-break: break-all; }
+.stele__path { margin: 0; color: var(--muted); font-size: 0.8rem; word-break: break-all; }
+.stele__metrics { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.75rem; margin: 0.3rem 0; font-size: 0.85rem; }
+.stele__metrics dt { color: var(--muted); }
+.stele__metrics dd { margin: 0; word-break: break-all; }
+.stele__safe { color: var(--healthy); font-size: 0.85rem; }
+.stele__exorcise {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--band);
+  background: transparent;
+  color: var(--band);
+  padding: 0.45rem 0.9rem;
+}
+.stele__exorcise:hover:not(:disabled) { background: var(--band-glow); }
+.stele__exorcise:disabled { opacity: 0.55; cursor: not-allowed; }
+.stele__status { margin: 0; min-height: 1.2em; font-size: 0.8rem; word-break: break-all; }
+.stele--failed .stele__status { color: var(--cursed); }
+.stele--exorcised .stele__status { color: var(--ectoplasm); }
+
+.badge { align-self: flex-start; padding: 0.15rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+.badge--healthy { background: rgba(34, 197, 94, 0.15); color: var(--healthy); }
+.badge--aging { background: rgba(249, 115, 22, 0.15); color: var(--aging); }
+.badge--cursed { background: rgba(239, 68, 68, 0.18); color: var(--cursed); }
+
+/* Spectral release: green ectoplasm halo, only after a successful exorcism. */
+.stele--exorcised { animation: spectral-release 1.6s ease-out 1 both; }
+@keyframes spectral-release {
+  0% { box-shadow: 0 0 0 rgba(125, 255, 178, 0); transform: translateY(0); }
+  35% { box-shadow: 0 0 42px 10px rgba(125, 255, 178, 0.55); transform: translateY(-4px); }
+  100% { box-shadow: 0 0 16px 2px rgba(125, 255, 178, 0.35); transform: translateY(0); }
+}
+
+.view-3d__mount {
+  display: grid;
+  place-content: center;
+  min-height: 60vh;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--panel-edge);
+  border-radius: 12px;
+}
+
+.crypt-footer { padding: 1.5rem 2rem; color: var(--muted); font-size: 0.8rem; border-block-start: 1px solid var(--panel-edge); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stele--exorcised { animation: none; }
+}

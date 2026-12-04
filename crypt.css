@@ -1,0 +1,98 @@
+/* NecroSpec Code Tomb: 3D crypt view (canvas, tooltip, details panel, weather label). */
+
+/* Fixed-size stage: its size never depends on its content, so resizing the
+   renderer cannot feed back into the layout (no ResizeObserver loop). */
+.view-3d__mount {
+  position: relative;
+  overflow: hidden;
+  height: max(420px, 70vh);
+  min-height: 0;
+}
+
+.crypt-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+.crypt-canvas:active { cursor: grabbing; }
+
+.crypt-weather {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 1rem;
+  inset-block-end: 1rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  pointer-events: none;
+  background: rgba(7, 8, 12, 0.72);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.crypt-tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: 320px;
+  padding: 0.5rem 0.75rem;
+  pointer-events: none;
+  background: rgba(16, 19, 27, 0.92);
+  border: 1.5px solid var(--band, var(--panel-edge));
+  border-radius: 8px;
+  box-shadow: 0 0 18px var(--band-glow, transparent);
+  font-size: 0.8rem;
+  text-align: start;
+  color: var(--text);
+}
+/* The inspection ticket takes the colour of the hovered tombstone, like the 2D cards. */
+.crypt-tooltip[data-band="healthy"] { --band: var(--healthy); --band-glow: rgba(34, 197, 94, 0.3); }
+.crypt-tooltip[data-band="aging"] { --band: var(--aging); --band-glow: rgba(245, 158, 11, 0.45); }
+.crypt-tooltip[data-band="cursed"] { --band: var(--cursed); --band-glow: rgba(239, 68, 68, 0.5); }
+.crypt-tooltip[data-exorcised="true"] { --band: var(--ectoplasm); --band-glow: rgba(125, 255, 178, 0.35); }
+.crypt-tooltip p { margin: 0; }
+.crypt-tooltip p:first-child { font-weight: 700; color: var(--band, var(--text)); word-break: break-all; }
+
+.crypt-panel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  width: min(380px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+  text-align: start;
+}
+.crypt-panel__close {
+  display: block;
+  margin: 0 0 0.5rem;
+  margin-inline-start: auto;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Autopsy report of the inspected tombstone. */
+.autopsy { gap: 0.5rem; border-radius: 12px; background: rgba(12, 14, 20, 0.95); box-shadow: 0 0 22px var(--band-glow, transparent); }
+.autopsy .stele__name { color: var(--band); }
+.autopsy.stele--aging { --band-glow: rgba(245, 158, 11, 0.4); }
+.autopsy__kicker { margin: 0; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--band); }
+.autopsy__score { display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.35rem 0.6rem; }
+.autopsy__label { color: var(--muted); font-size: 0.85rem; }
+.autopsy__heading { margin: 0.4rem 0 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--band); }
+.autopsy__findings { margin: 0; padding-inline-start: 1.1rem; font-size: 0.82rem; line-height: 1.45; }
+.autopsy__plan { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--text); }
+.autopsy .stele__metrics { grid-template-columns: minmax(8rem, auto) 1fr; }
+
+.gauge { grid-column: 1 / -1; height: 0.55rem; border-radius: 999px; background: #1b1f2b; overflow: hidden; }
+.gauge__fill { height: 100%; border-radius: inherit; background: var(--band); box-shadow: 0 0 10px var(--band); }

@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-06-01T00:00:00.000Z",
+  "repository": "necro-code-tomb",
+  "totalScore": 24,
+  "summary": {
+    "fileCount": 31,
+    "totalLines": 2096,
+    "untestedCount": 17,
+    "maxScore": 90
+  },
+  "files": [
+    {
+      "path": "eslint.config.mjs",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 20,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "fixtures/agingModule.ts",
+      "score": 54,
+      "daysInactive": 182,
+      "maxCC": 11,
+      "avgCC": 11,
+      "functionCount": 1,
+      "lines": 33,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 24.93150684931507,
+        "complexity": 55,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "fixtures/cursedLegacySpaghetti.ts",
+      "score": 90,
+      "daysInactive": 547,
+      "maxCC": 34,
+      "avgCC": 34,
+      "functionCount": 1,
+      "lines": 61,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": false,
+      "breakdown": {
+        "age": 74.93150684931507,
+        "complexity": 100,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "fixtures/healthyService.ts",
+      "score": 7,
+      "daysInactive": 31,
+      "maxCC": 3,
+      "avgCC": 1.5,
+      "functionCount": 4,
+      "lines": 20,
+      "commitCount": 1,
+      "authorCount": 1,
+      "hasTest": true,
+      "breakdown": {
+        "age": 4.2465753424657535,
+        "complexity": 15,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "scripts/checkRules.ts",
+      "score": 11,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 3.14,
+      "functionCount": 6,
+      "lines": 85,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "scripts/gateHook.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 14,
+      "avgCC": 2.53,
+      "functionCount": 14,
+      "lines": 100,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 70,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/cli/index.ts",
+      "score": 37,
+      "daysInactive": 0,
+      "maxCC": 7,
+      "avgCC": 3.43,
+      "functionCount": 7,
+      "lines": 94,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/engine/astAnalyzer.ts",
+      "score": 18,
+      "daysInactive": 0,
+      "maxCC": 10,
+      "avgCC": 3.25,
+      "functionCount": 12,
+      "lines": 98,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 50,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/functionRanges.ts",
+      "score": 18,
+      "daysInactive": 0,
+      "maxCC": 10,
+      "avgCC": 4,
+      "functionCount": 20,
+      "lines": 192,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 50,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/gatekeeper.ts",
+      "score": 9,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 1.85,
+      "functionCount": 27,
+      "lines": 136,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/gitExec.ts",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.5,
+      "functionCount": 2,
+      "lines": 28,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/engine/gitScanner.ts",
+      "score": 12,
+      "daysInactive": 0,
+      "maxCC": 7,
+      "avgCC": 5,
+      "functionCount": 2,
+      "lines": 71,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 35,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/hauntScore.ts",
+      "score": 5,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.54,
+      "functionCount": 13,
+      "lines": 98,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 15,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/scan.ts",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.67,
+      "functionCount": 3,
+      "lines": 32,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/engine/sourceFiles.ts",
+      "score": 39,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 4.5,
+      "functionCount": 2,
+      "lines": 37,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 40,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/engine/stagedSnapshot.ts",
+      "score": 9,
+      "daysInactive": 0,
+      "maxCC": 5,
+      "avgCC": 2.4,
+      "functionCount": 10,
+      "lines": 100,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 25,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/stateExporter.ts",
+      "score": 5,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.5,
+      "functionCount": 6,
+      "lines": 38,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 15,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/stateGuard.ts",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 17,
+      "avgCC": 4.36,
+      "functionCount": 11,
+      "lines": 78,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 85,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/engine/types.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 65,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/server/context.ts",
+      "score": 37,
+      "daysInactive": 0,
+      "maxCC": 7,
+      "avgCC": 4.5,
+      "functionCount": 2,
+      "lines": 49,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 35,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/server/exorcise.ts",
+      "score": 14,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 2.57,
+      "functionCount": 7,
+      "lines": 86,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 40,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/server/http.ts",
+      "score": 36,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 2.56,
+      "functionCount": 9,
+      "lines": 101,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/server/index.ts",
+      "score": 32,
+      "daysInactive": 0,
+      "maxCC": 4,
+      "avgCC": 2,
+      "functionCount": 5,
+      "lines": 54,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 20,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/server/routes.ts",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.6,
+      "functionCount": 5,
+      "lines": 47,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "src/server/server.ts",
+      "score": 14,
+      "daysInactive": 0,
+      "maxCC": 8,
+      "avgCC": 2.42,
+      "functionCount": 12,
+      "lines": 111,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 40,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "src/server/validation.ts",
+      "score": 11,
+      "daysInactive": 0,
+      "maxCC": 6,
+      "avgCC": 4.25,
+      "functionCount": 4,
+      "lines": 45,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": true,
+      "breakdown": {
+        "age": 0,
+        "complexity": 30,
+        "testPenalty": 0
+      }
+    },
+    {
+      "path": "tests/helpers/gitRepo.ts",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.25,
+      "functionCount": 4,
+      "lines": 46,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "tests/helpers/httpClient.ts",
+      "score": 30,
+      "daysInactive": 0,
+      "maxCC": 3,
+      "avgCC": 1.5,
+      "functionCount": 6,
+      "lines": 45,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 15,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "tests/helpers/openapi.ts",
+      "score": 29,
+      "daysInactive": 0,
+      "maxCC": 2,
+      "avgCC": 1.33,
+      "functionCount": 3,
+      "lines": 24,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 10,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "tests/helpers/schemaValidator.ts",
+      "score": 51,
+      "daysInactive": 0,
+      "maxCC": 15,
+      "avgCC": 7.71,
+      "functionCount": 7,
+      "lines": 91,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 75,
+        "testPenalty": 100
+      }
+    },
+    {
+      "path": "vitest.config.ts",
+      "score": 25,
+      "daysInactive": 0,
+      "maxCC": 0,
+      "avgCC": 0,
+      "functionCount": 0,
+      "lines": 11,
+      "commitCount": 0,
+      "authorCount": 0,
+      "hasTest": false,
+      "breakdown": {
+        "age": 0,
+        "complexity": 0,
+        "testPenalty": 100
+      }
+    }
+  ]
+}
